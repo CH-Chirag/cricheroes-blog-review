@@ -112,8 +112,12 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <main id="main">
   <section class="ch-section--dense arch">
     <div class="ch-container">
-      <header class="arch-head arch-head--search">
-        <p class="ch-eyebrow">Search</p>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="ic" data-ic="right-arrow" data-s="16"></i>
+        <span aria-current="page">Search</span>
+      </nav>
+      <header class="arch-head">
         <h1>Results for “wear&nbsp;os”</h1>
         <p class="arch-head__count">3&nbsp;articles</p>
         <form class="search-form" role="search" action="search.html" method="get">

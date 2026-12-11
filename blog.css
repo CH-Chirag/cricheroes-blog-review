@@ -122,7 +122,7 @@ p, li, figcaption { text-wrap: pretty; }
     linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
 }
 .hero__text { width: 100%; max-width: var(--container-narrow); display: flex; flex-direction: column; align-items: center; gap: var(--sp-8); }
-.hero h1 { font-size: var(--ch-font-headline-lg); line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; color: var(--label-grey-high); animation: hero-in 0.5s ease both; }
+.hero h1 { font-size: var(--ch-font-headline-lg); line-height: 3rem; font-weight: 700; letter-spacing: -0.01em; color: var(--label-grey-high); animation: hero-in 0.5s ease both; }
 .hero__text p { max-width: 480px; font-size: var(--ch-font-body-lg); line-height: 1.6; text-wrap: balance; color: var(--label-grey-medium); animation: hero-in 0.5s ease 0.08s both; }
 /* The brand parabola (the Playbook's "state of flow" ellipses), the real file from the Design Book:
    one per page, at 30 % (50 % of the darker file in dark), fading out towards the page. Light and dark each have their own file. */
@@ -146,11 +146,10 @@ p, li, figcaption { text-wrap: pretty; }
 @keyframes hero-glow { from { opacity: 0.6; } to { opacity: 1; } }
 @media (max-width: 839px) {
   .hero { min-height: 224px; padding: var(--sp-32) var(--sp-24); }
-  .hero h1 { font-size: var(--ch-font-headline-md); }
 }
 @media (max-width: 599px) {
   .hero { min-height: 180px; padding: var(--sp-32) var(--sp-16); }
-  .hero h1 { font-size: var(--ch-font-headline-sm); }
+  .hero h1 { font-size: var(--ch-font-headline-sm); line-height: 2.25rem; }
   .hero__text p { font-size: var(--ch-font-body-md); }
 }
 @media (prefers-reduced-motion: reduce) { .hero h1, .hero__text p, .hero__flow img, .hero__glow { animation: none; } }
@@ -362,7 +361,7 @@ p, li, figcaption { text-wrap: pretty; }
 .post-head__cats { display: flex; flex-wrap: wrap; gap: var(--sp-8); }
 .post-head__cats .ch-chip:hover { background: var(--fill-secondary-low); }
 :root[data-theme="light"] .post-head__cats .ch-chip { color: var(--brand-secondary-60); }
-.post-head h1 { font-size: var(--ch-font-display-sm); line-height: 3.5rem; font-weight: 700; letter-spacing: -0.02em; }
+.post-head h1 { font-size: var(--ch-font-headline-lg); line-height: 3rem; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
 .post-head__lede { font-size: var(--ch-font-body-lg); line-height: 1.75rem; color: var(--label-grey-medium); max-width: 64ch; }
 .byline { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-16) var(--sp-24); margin-top: var(--sp-8); }
 .byline .post-head__cats { padding-left: var(--sp-24); border-left: 1px solid var(--fill-grey-low); }
@@ -373,10 +372,9 @@ p, li, figcaption { text-wrap: pretty; }
 a.byline__name:hover { color: var(--link); }
 .post-hero { aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; background: var(--fill-grey-muted); box-shadow: var(--elevation-2); }
 .post-hero img { width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 839px) { .post-head h1 { font-size: var(--ch-font-headline-lg); line-height: 3rem; } }
 @media (max-width: 599px) {
   .post-head { padding-bottom: var(--sp-24); }
-  .post-head h1 { font-size: var(--ch-font-headline-sm); line-height: 2.25rem; letter-spacing: -0.01em; }
+  .post-head h1 { font-size: var(--ch-font-headline-sm); line-height: 2.25rem; }
   .post-head__lede { font-size: var(--ch-font-body-md); line-height: 1.5rem; }
   .post-hero { border-radius: var(--radius-md); }
 }
@@ -386,9 +384,8 @@ a.byline__name:hover { color: var(--link); }
 .post-layout { display: grid; grid-template-columns: minmax(0, 1fr) var(--rail-width); column-gap: var(--sp-48); align-items: start; }
 .post-main { min-width: 0; }
 /* Title on the left, cover image on the right; contents and CTA start with the article text */
-.post-top { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: var(--sp-48); align-items: center; margin-bottom: var(--sp-32); }
+.post-top { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: var(--sp-48); align-items: start; margin-top: var(--sp-8); margin-bottom: var(--sp-32); }
 .post-top .post-head { max-width: none; padding-block: 0; }
-@media (min-width: 900px) and (max-width: 1319px) { .post-top .post-head h1 { font-size: var(--ch-font-headline-lg); line-height: 3rem; } }
 @media (max-width: 1199px) { .post-top { column-gap: var(--sp-32); } }
 @media (max-width: 899px) { .post-top { grid-template-columns: minmax(0, 1fr); row-gap: var(--sp-24); margin-bottom: var(--sp-24); } }
 .rail { position: sticky; top: calc(var(--nav-height) + var(--sp-24)); display: grid; gap: var(--sp-24); }
@@ -662,13 +659,12 @@ body:has(.float-bar) .ch-footer { padding-bottom: var(--sp-80); }
 .arch-head__count, .arch-head__role { font-size: var(--ch-font-label-md); line-height: 1.25rem; color: var(--label-grey-medium); }
 .arch-head__role { font-weight: 500; color: var(--label-grey-high); }
 .arch-head .search-form { width: 100%; max-width: none; margin: var(--sp-8) 0 0; }
-.arch-head--search { padding-top: var(--sp-24); }
 .arch-head--author { grid-template-columns: 96px minmax(0, 1fr); column-gap: var(--sp-24); align-items: start; }
 .arch-head--author .avatar { width: 96px; height: 96px; }
 .arch-head--author > div { display: grid; gap: var(--sp-8); }
-.arch-head--center { margin-inline: auto; justify-items: center; text-align: center; padding-block: var(--sp-48); }
+.arch-head--center { margin-inline: auto; justify-items: center; text-align: center; padding-block: var(--sp-48) 0; }
 .arch-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-12); margin-top: var(--sp-8); }
-.arch-grid { margin-top: var(--sp-24); }
+.arch nav + .arch-grid { margin-top: var(--sp-24); }
 .arch-more { margin-top: var(--sp-48); }
 .crumbs [aria-current="page"] { display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 599px) {
@@ -676,7 +672,7 @@ body:has(.float-bar) .ch-footer { padding-bottom: var(--sp-80); }
   .arch-head__desc { font-size: var(--ch-font-body-md); line-height: 1.5rem; }
   .arch-head--author { grid-template-columns: 64px minmax(0, 1fr); column-gap: var(--sp-16); }
   .arch-head--author .avatar { width: 64px; height: 64px; }
-  .arch-head--center { padding-block: var(--sp-32); }
+  .arch-head--center { padding-block: var(--sp-32) 0; }
   .arch-actions .ch-btn { flex: 1 1 100%; }
 }
 
@@ -695,3 +691,9 @@ body:has(.float-bar) .ch-footer { padding-bottom: var(--sp-80); }
 @media (max-width: 899px)  { .story-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-16); } }
 @media (max-width: 599px)  { .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-12); } .story__body { padding: var(--sp-12); } }
 @media (prefers-reduced-motion: reduce) { .story, .story__media img { transition: none; } .story:hover { transform: none; } .story:hover .story__media img { transform: none; } }
+
+/* ─── One page rhythm for every blog page ───
+   Breadcrumb starts 8 px under the header, the title 8 px under the breadcrumb,
+   one h1 size (40/48, 28/36 on phones), and 64 px (48 on phones) before the app section. */
+main > article, .arch { padding-top: var(--sp-8); }
+main > :last-child { padding-bottom: 0; }
