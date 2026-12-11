@@ -134,4 +134,14 @@
     var msg = form.querySelector('.form-msg');
     if (form.checkValidity()) { msg.hidden = false; form.reset(); }
   });
+
+  /* Search: clear button empties the field and keeps the cursor in it */
+  document.querySelectorAll('.search-clear').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var input = btn.parentNode.querySelector('.ch-input');
+      if (!input) return;
+      input.value = '';
+      input.focus();
+    });
+  });
 })();

@@ -697,3 +697,10 @@ body:has(.float-bar) .ch-footer { padding-bottom: var(--sp-80); }
    one h1 size (40/48, 28/36 on phones), and 64 px (48 on phones) before the app section. */
 main > article, .arch { padding-top: var(--sp-8); }
 main > :last-child { padding-bottom: 0; }
+
+/* Search field: our own clear button (library icon, grey) in place of the browser's blue cross */
+.search-field .ch-input { padding-right: var(--sp-48); }
+.search-field .ch-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
+.search-field .search-clear { position: absolute; right: var(--sp-4); top: 50%; transform: translateY(-50%); width: 40px; height: 40px; min-height: 0; padding: 0; border-radius: var(--radius-full); color: var(--icon-grey-high); }
+.search-clear .ic { position: static; transform: none; color: inherit; pointer-events: none; }
+.search-field:has(.ch-input:placeholder-shown) .search-clear { display: none; }
