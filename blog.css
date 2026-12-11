@@ -653,3 +653,45 @@ body:has(.float-bar) .ch-footer { padding-bottom: var(--sp-80); }
 @media (max-width: 599px) { .post-main, .comments { padding: var(--sp-16); } }
 /* Same gap between the article card, Keep reading, comments and the app section */
 .sec-comments { padding-block: 0; }
+
+/* ─── Archive pages: category, tag, author, search, 404 and web stories.
+   Same grid and cards as the list page; only the head changes. ─── */
+.arch-head { display: grid; gap: var(--sp-12); max-width: var(--container-reading); padding-block: var(--sp-8) var(--sp-24); }
+.arch-head h1 { font-size: var(--ch-font-headline-lg); line-height: 3rem; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+.arch-head__desc { font-size: var(--ch-font-body-lg); line-height: 1.75rem; color: var(--label-grey-medium); text-wrap: pretty; }
+.arch-head__count, .arch-head__role { font-size: var(--ch-font-label-md); line-height: 1.25rem; color: var(--label-grey-medium); }
+.arch-head__role { font-weight: 500; color: var(--label-grey-high); }
+.arch-head .search-form { width: 100%; max-width: none; margin: var(--sp-8) 0 0; }
+.arch-head--search { padding-top: var(--sp-24); }
+.arch-head--author { grid-template-columns: 96px minmax(0, 1fr); column-gap: var(--sp-24); align-items: start; }
+.arch-head--author .avatar { width: 96px; height: 96px; }
+.arch-head--author > div { display: grid; gap: var(--sp-8); }
+.arch-head--center { margin-inline: auto; justify-items: center; text-align: center; padding-block: var(--sp-48); }
+.arch-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-12); margin-top: var(--sp-8); }
+.arch-grid { margin-top: var(--sp-24); }
+.arch-more { margin-top: var(--sp-48); }
+.crumbs [aria-current="page"] { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 599px) {
+  .arch-head h1 { font-size: var(--ch-font-headline-sm); line-height: 2.25rem; }
+  .arch-head__desc { font-size: var(--ch-font-body-md); line-height: 1.5rem; }
+  .arch-head--author { grid-template-columns: 64px minmax(0, 1fr); column-gap: var(--sp-16); }
+  .arch-head--author .avatar { width: 64px; height: 64px; }
+  .arch-head--center { padding-block: var(--sp-32); }
+  .arch-actions .ch-btn { flex: 1 1 100%; }
+}
+
+/* Web stories: portrait covers (3:4 posters), title and date under the cover */
+.story-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-24); }
+.story { display: flex; flex-direction: column; height: 100%; background: var(--bg-primary); border-radius: var(--radius-md); box-shadow: var(--elevation-2); overflow: hidden; transition: box-shadow 200ms ease, transform 200ms ease; }
+.story:hover { box-shadow: var(--elevation-3); transform: translateY(calc(-1 * var(--sp-2))); }
+.story:focus-visible { outline: none; box-shadow: var(--focus-ring), var(--elevation-3); }
+.story__media { display: block; aspect-ratio: 3 / 4; overflow: hidden; background: var(--fill-grey-muted); }
+.story__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.story:hover .story__media img { transform: scale(1.05); }
+.story__body { display: grid; gap: var(--sp-8); padding: var(--sp-12) var(--sp-16) var(--sp-16); }
+.story__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: var(--ch-font-label-md); line-height: 1.25rem; font-weight: 500; color: var(--label-grey-high); }
+.story__date { font-size: var(--ch-font-label-sm); line-height: 1rem; color: var(--label-grey-medium); }
+@media (max-width: 1199px) { .story-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 899px)  { .story-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-16); } }
+@media (max-width: 599px)  { .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-12); } .story__body { padding: var(--sp-12); } }
+@media (prefers-reduced-motion: reduce) { .story, .story__media img { transition: none; } .story:hover { transform: none; } .story:hover .story__media img { transform: none; } }
