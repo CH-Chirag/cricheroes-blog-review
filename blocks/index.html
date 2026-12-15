@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Blog blocks · design review</title>
+<!-- CricHeroes page · archetype: landing (promo blocks inside blog articles) · 15 Dec 2026
+     Tokens: ds/tokens.css · Components: ds/base.css · Icons embedded from Design Book/icon-library.
+     Light + dark: the blog has both (approved for the blog redesign), so every block is built on tokens that flip with
+     :root[data-theme="dark"], the same switch blog.css uses.
+     v3 (user, 15 Dec 2026): 4 options per block, each a different design and layout, in light and dark.
+     Review layout: block title and notes on the left, the options on the right. -->
+<link rel="stylesheet" href="ds/tokens.css">
+<link rel="stylesheet" href="ds/base.css">
+<style>
+  /* ---------- Theme helpers (light / dark) ---------- */
+  :root { --chb-raised: var(--bg-primary); --chb-tile: var(--bg-primary); --chb-teal-text: var(--brand-secondary-60); --chb-ring-dark: 0 0 0 3px rgb(var(--rgb-secondary-30) / 0.6);
+    --chb-dark-surface: linear-gradient(135deg, var(--brand-black) 45%, var(--brand-secondary-80)); }
+  :root[data-theme="dark"] { --chb-raised: var(--bg-secondary); --chb-tile: var(--bg-tertiary); --chb-teal-text: var(--label-secondary-high); }
+  .chb-only-dark { display: none; }
+  :root[data-theme="dark"] .chb-only-dark { display: block; }
+  :root[data-theme="dark"] .chb-only-light { display: none; }
+  /* static dark surfaces get a hairline in dark mode so they don't melt into the page */
+  :root[data-theme="dark"] .chb-darkbox { box-shadow: inset 0 0 0 1px rgb(var(--rgb-white) / 0.10); }
+
+  /* ---------- Review page ---------- */
+  body { background: var(--bg-secondary); color: var(--label-grey-high); }
+  .rv { max-width: 1320px; margin: 0 auto; padding: 0 var(--sp-40) var(--sp-80); }
+  .rv__bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-16);
+    margin: 0 calc(var(--sp-40) * -1); padding: var(--sp-12) var(--sp-40); background: var(--bg-secondary); box-shadow: 0 1px 0 var(--fill-grey-low); }
+  .rv__brand { font-size: var(--ch-font-label-lg); line-height: 24px; font-weight: 700; }
+  .rv__jump { display: flex; gap: var(--sp-4); margin-left: auto; }
+  .rv__jump a, .rv__seg button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--sp-12); border-radius: var(--radius-sm);
+    font: 500 var(--ch-font-label-md)/20px var(--font-primary); color: var(--label-grey-high); text-decoration: none; }
+  .rv__jump a:hover { background: var(--fill-grey-low); }
+  .rv__seg { display: inline-flex; padding: var(--sp-4); gap: var(--sp-4); border-radius: var(--radius-md); background: var(--fill-grey-low); }
+  .rv__seg button { min-height: 36px; border: 0; background: none; cursor: pointer; gap: var(--sp-8); }
+  .rv__seg button[aria-pressed="true"] { background: var(--chb-raised); box-shadow: var(--elevation-2); color: var(--chb-teal-text); }
+  .rv__jump a:focus-visible, .rv__seg button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  .rv__intro { padding: var(--sp-40) 0 var(--sp-48); max-width: 760px; }
+  .rv__title { margin: 0 0 var(--sp-8); font-size: var(--ch-font-headline-md); line-height: 40px; font-weight: 700; }
+  .rv__lede { margin: 0; font-size: var(--ch-font-body-lg); line-height: 28px; color: var(--label-grey-medium); text-wrap: pretty; }
+  /* section: title on the left, options on the right */
+  .rv__sec { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--sp-48); scroll-margin-top: 72px; }
+  .rv__sec + .rv__sec { margin-top: var(--sp-80); padding-top: var(--sp-80); border-top: 1px solid var(--fill-grey-low); }
+  .rv__side { position: sticky; top: 96px; align-self: start; }
+  .rv__num { font-size: var(--ch-font-label-md); line-height: 20px; font-weight: 700; color: var(--chb-teal-text); }
+  .rv__name { margin: var(--sp-4) 0 var(--sp-8); font-size: var(--ch-font-headline-sm); line-height: 36px; font-weight: 700; }
+  .rv__note { margin: 0; font-size: var(--ch-font-body-sm); line-height: 22px; color: var(--label-grey-medium); text-wrap: pretty; }
+  .rv__note b { font-weight: 500; color: var(--label-grey-high); }
+  .rv__toc { display: grid; gap: var(--sp-2); margin: var(--sp-24) 0 0; padding: 0; list-style: none; }
+  .rv__toc a { display: flex; align-items: center; gap: var(--sp-12); min-height: 44px; padding: 0 var(--sp-12); border-radius: var(--radius-sm);
+    font-size: var(--ch-font-label-md); line-height: 20px; font-weight: 500; color: var(--label-grey-high); text-decoration: none; }
+  .rv__toc a:hover { background: var(--fill-grey-low); }
+  .rv__toc a:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  .rv__toc b { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: var(--radius-full);
+    background: var(--fill-secondary-low); color: var(--chb-teal-text); font-size: var(--ch-font-label-sm); }
+  .rv__opts { display: grid; gap: var(--sp-64); }
+  .rv__opt { scroll-margin-top: 80px; }
+  .rv__opthead { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-4) var(--sp-12); margin: 0 0 var(--sp-16); }
+  .rv__tag { display: inline-flex; align-items: center; height: 24px; padding: 0 var(--sp-8); border-radius: var(--radius-full);
+    background: var(--fill-secondary-low); color: var(--chb-teal-text); font-size: var(--ch-font-label-sm); line-height: 16px; font-weight: 700; }
+  .rv__optname { margin: 0; font-size: var(--ch-font-title-md); line-height: 28px; font-weight: 700; }
+  .rv__dl { display: inline-flex; align-items: center; gap: var(--sp-8); min-height: 44px; margin-left: auto; padding: 0 var(--sp-16); border-radius: var(--radius-sm);
+    background: var(--btn-bg-grey-prominent); color: var(--btn-label-grey-prominent); font: 500 var(--ch-font-label-md)/20px var(--font-primary); text-decoration: none; }
+  .rv__dl:hover { background: var(--fill-grey-high); }
+  .rv__dl:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  .rv__dl .ic { width: 16px; height: 16px; }
+  .rv__optidea { flex-basis: 100%; margin: 0; font-size: var(--ch-font-body-sm); line-height: 20px; color: var(--label-grey-medium); text-wrap: pretty; }
+  /* the block shown inside an article, the way it sits on the blog */
+  .rv__article { display: grid; gap: var(--sp-32); background: var(--bg-primary); border-radius: var(--radius-md); box-shadow: var(--elevation-2); padding: var(--sp-32); }
+  :root[data-theme="dark"] .rv__article { box-shadow: inset 0 0 0 1px var(--fill-grey-low); }
+  .rv__article > p { font-size: var(--ch-font-body-md); line-height: 26px; color: var(--label-grey-high); }
+  .rv__article > * { margin: 0; }
+  .rv__again { display: none; justify-self: start; align-items: center; min-height: 44px; padding: 0; border: 0; background: none;
+    font: 500 var(--ch-font-label-md)/20px var(--font-primary); color: var(--chb-teal-text); cursor: pointer; }
+  .rv__again:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-xs); }
+  @media (max-width: 1199px) {
+    .rv { padding: 0 var(--sp-24) var(--sp-64); }
+    .rv__bar { margin: 0 calc(var(--sp-24) * -1); padding: var(--sp-8) var(--sp-24); }
+    .rv__sec { grid-template-columns: minmax(0, 1fr); gap: var(--sp-24); max-width: 880px; margin-inline: auto; }
+    .rv__side { position: static; }
+    .rv__toc { display: none; }
+  }
+  @media (max-width: 599px) {
+    .rv { padding: 0 var(--sp-16) var(--sp-64); }
+    .rv__bar { margin: 0 calc(var(--sp-16) * -1); padding: var(--sp-8) var(--sp-16); }
+    .rv__brand, .rv__jump { display: none; }
+    .rv__seg { margin-left: auto; }
+    .rv__intro { padding: var(--sp-24) 0 var(--sp-32); }
+    .rv__title { font-size: var(--ch-font-headline-sm); line-height: 36px; }
+    .rv__lede { font-size: var(--ch-font-body-md); line-height: 24px; }
+    .rv__sec + .rv__sec { margin-top: var(--sp-48); padding-top: var(--sp-48); }
+    .rv__opts { gap: var(--sp-48); }
+    .rv__article { padding: var(--sp-16); gap: var(--sp-24); }
+  }
+
+  /* ---------- Shared parts ---------- */
+  .chb { position: relative; color: var(--label-grey-high); }
+  .chb-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8); height: 48px; padding: 0 var(--sp-24);
+    border: 0; border-radius: var(--radius-sm); background: var(--btn-bg-primary-prominent); color: var(--btn-label-primary-prominent);
+    font: 500 var(--ch-font-label-md)/20px var(--font-primary); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.15s ease; }
+  .chb-btn:hover { background: var(--brand-secondary-60); color: var(--btn-label-primary-prominent); }
+  /* light sweep (user, 15 Dec 2026): one soft pass every 4 s; off with reduced motion */
+  .chb-btn { position: relative; overflow: hidden; isolation: isolate; }
+  .chb-btn::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; transform: translateX(-120%);
+    background: linear-gradient(105deg, transparent 30%, rgb(var(--rgb-white) / 0.35) 50%, transparent 70%);
+    animation: chb-sweep 4s ease-in-out 1s infinite; }
+  @keyframes chb-sweep { 0% { transform: translateX(-120%); } 30%, 100% { transform: translateX(120%); } }
+  .chb-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  .chb-darkbox .chb-btn:focus-visible, :root[data-theme="dark"] .chb-btn:focus-visible { box-shadow: var(--chb-ring-dark); }
+  .chb-btn .ic { width: 20px; height: 20px; }
+  .chb-eyebrow { margin: 0; font-size: var(--ch-font-label-sm); line-height: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--chb-teal-text); }
+  .chb-darkbox .chb-eyebrow { color: rgb(var(--rgb-secondary-30)); }
+  .chb-h { margin: var(--sp-8) 0 0; font-size: var(--ch-font-headline-sm); line-height: 36px; font-weight: 700; color: var(--label-grey-high); text-wrap: balance; }
+  .chb-p { margin: var(--sp-8) 0 0; font-size: var(--ch-font-body-md); line-height: 24px; color: var(--label-grey-medium); text-wrap: pretty; }
+  .chb-darkbox .chb-h { color: var(--label-static-white-high); }
+  .chb-darkbox .chb-p { color: var(--label-static-white-medium); }
+  .chb-proof { margin: 0; font-size: var(--ch-font-label-md); line-height: 20px; font-weight: 500; color: var(--label-grey-medium); }
+  .chb-darkbox .chb-proof { color: var(--label-static-white-medium); }
+  .chb-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-12) var(--sp-24); margin-top: var(--sp-24); }
+  .chb-live { display: inline-flex; align-items: center; height: 24px; padding: 0 var(--sp-8); border-radius: var(--radius-full);
+    background: var(--fill-primary-low); color: var(--label-primary-high); font-size: var(--ch-font-label-sm); line-height: 16px; font-weight: 700; }
+  .chb-ball { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex: none; border-radius: var(--radius-full);
+    background: var(--fill-grey-low); color: var(--label-grey-high); font-size: var(--ch-font-label-sm); line-height: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .chb-ball--bd { background: var(--fill-secondary-low); color: var(--chb-teal-text); }
+  .chb-ball--w { background: var(--fill-primary-low); color: var(--label-primary-high); }
+  /* close button (quiz blocks) */
+  .chb-x { position: absolute; top: var(--sp-12); right: var(--sp-12); z-index: 2; display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius-full); background: none; color: var(--icon-grey-high); cursor: pointer; transition: background-color 0.15s ease; }
+  .chb-x:hover { background: var(--fill-grey-low); color: var(--icon-grey-prominent); }
+  .chb-x:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  .chb-x .ic { width: 20px; height: 20px; }
+  .chb[hidden] { display: none; }
+  /* answer buttons: shared states, each quiz option lays them out its own way */
+  .chb-opt { position: relative; display: flex; align-items: center; gap: var(--sp-8); width: 100%; min-height: 48px; padding: 0 var(--sp-12);
+    border: 0; border-radius: var(--radius-sm); background: var(--chb-tile); box-shadow: var(--elevation-2); color: var(--label-grey-high);
+    font: 500 var(--ch-font-label-md)/20px var(--font-primary); text-align: left; cursor: pointer; transition: box-shadow 0.15s ease, background-color 0.15s ease; }
+  :root[data-theme="dark"] .chb-opt { box-shadow: inset 0 0 0 1px var(--fill-grey-low); }
+  .chb-opt:hover:not(:disabled) { background: var(--fill-secondary-muted); }
+  .chb-opt:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  .chb-opt:disabled { cursor: default; }
+  .chb-opt .ic { display: none; width: 20px; height: 20px; flex: none; }
+  .chb-opt.is-right { background: var(--fill-secondary-low); box-shadow: none; color: var(--chb-teal-text); }
+  .chb-opt.is-right .chb-ok { display: inline-flex; }
+  .chb-opt.is-wrong { background: var(--fill-primary-low); box-shadow: none; color: var(--label-primary-high); }
+  .chb-opt.is-wrong .chb-no { display: inline-flex; }
+  .chb-opt.is-out { box-shadow: none; background: var(--fill-grey-muted); color: var(--label-grey-medium); }
+  .chb-msg { min-height: 20px; margin: var(--sp-12) 0 0; font-size: var(--ch-font-body-sm); line-height: 20px; font-weight: 500; color: var(--label-grey-high); }
+  .chb-msg:empty { display: none; }
+
+  /* media slot (stream blocks): a looping match clip or photo goes on top; the drawn frame shows until one is added */
+  .chb-media { position: relative; overflow: hidden; border-radius: var(--radius-md);
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 115%, rgb(var(--rgb-secondary) / 0.55), transparent 70%),
+      linear-gradient(180deg, rgb(var(--rgb-secondary) / 0.18), rgb(var(--rgb-black) / 0.4)),
+      var(--brand-secondary-80); }
+  .chb-media__pitch { position: absolute; left: 50%; bottom: 18%; width: 9%; height: 34%; transform: translateX(-50%) perspective(120px) rotateX(38deg);
+    border-radius: var(--radius-xs); background: rgb(var(--rgb-white) / 0.16); }
+  .chb-media__v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 49%; } /* portrait photo: keep batter, bowler and umpire in frame */
+  .chb-3d .chb-media__v { object-position: 50% 45%; }
+  .chb-media .chb-live { position: absolute; top: var(--sp-12); left: var(--sp-12); z-index: 2; background: var(--fill-primary-high); color: var(--label-static-white-high); }
+  .chb-media__play { position: absolute; top: 50%; left: 50%; z-index: 2; transform: translate(-50%, -50%); display: inline-flex; align-items: center; justify-content: center;
+    width: 56px; height: 56px; border-radius: var(--radius-full); background: rgb(var(--rgb-primary)); color: var(--icon-static-white); box-shadow: var(--elevation-3); }
+  .chb-media__play .ic { width: 24px; height: 24px; margin-left: var(--sp-2); }
+  .chb-bug { position: absolute; left: var(--sp-12); right: var(--sp-12); bottom: var(--sp-12); z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-8);
+    padding: var(--sp-8) var(--sp-12); border-radius: var(--radius-sm); background: rgb(var(--rgb-black) / 0.6);
+    font-size: var(--ch-font-label-sm); line-height: 16px; font-weight: 500; color: var(--label-static-white-high); font-variant-numeric: tabular-nums; }
+  .chb-bug b { font-weight: 700; }
+  .chb-bug span:last-child { color: var(--label-static-white-medium); }
+
+  /* =====================================================================
+     1A · Scorecard beside the copy (teal tint + parabola)
+     ===================================================================== */
+  .chb-1a { overflow: hidden; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) 272px; align-items: center; gap: var(--sp-32);
+    padding: var(--sp-32); border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--fill-secondary-muted), var(--fill-secondary-high)), var(--bg-primary); }
+  .chb-1a__arc { position: absolute; z-index: -1; right: -30%; top: -40%; width: 95%; height: auto; opacity: 0.8; pointer-events: none; } /* file is 50 % inside: 40 % on screen */
+  .chb-1a__list { display: grid; gap: var(--sp-8); margin: var(--sp-16) 0 0; padding: 0; list-style: none; }
+  .chb-1a__list li { display: flex; align-items: flex-start; gap: var(--sp-8); font-size: var(--ch-font-body-md); line-height: 24px; }
+  .chb-1a__list .ic { width: 20px; height: 20px; margin-top: var(--sp-2); flex: none; color: var(--icon-secondary-high); }
+  .chb-sc { background: var(--chb-raised); border-radius: var(--radius-md); box-shadow: var(--elevation-3); padding: var(--sp-16); }
+  .chb-sc__top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-8); }
+  .chb-sc__team { font-size: var(--ch-font-label-md); line-height: 20px; font-weight: 700; }
+  .chb-sc__score { margin-top: var(--sp-8); display: flex; align-items: baseline; gap: var(--sp-8); }
+  .chb-sc__runs { font-size: var(--ch-font-headline-md); line-height: 40px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .chb-sc__ov, .chb-sc__lbl { font-size: var(--ch-font-label-md); line-height: 20px; color: var(--label-grey-medium); }
+  .chb-sc__lbl { font-size: var(--ch-font-label-sm); line-height: 16px; }
+  .chb-sc__need { margin-top: var(--sp-2); font-size: var(--ch-font-label-sm); line-height: 16px; font-weight: 500; color: var(--chb-teal-text); }
+  .chb-sc__bat { display: grid; gap: var(--sp-4); margin: var(--sp-12) 0; padding: var(--sp-12) 0 0; border-top: 1px solid var(--fill-grey-low); }
+  .chb-sc__bat div { display: flex; justify-content: space-between; font-size: var(--ch-font-label-md); line-height: 20px; font-variant-numeric: tabular-nums; }
+  .chb-sc__bat span:last-child { color: var(--label-grey-medium); }
+  .chb-sc__balls { display: flex; gap: var(--sp-4); margin-top: var(--sp-4); }
+
+  /* =====================================================================
+     1B · Big number: the 49M+ stat leads, copy and button in a row
+     ===================================================================== */
+  .chb-1b { overflow: hidden; display: grid; grid-template-columns: 208px minmax(0, 1fr) auto; align-items: center; gap: var(--sp-32);
+    padding-right: var(--sp-32); border-radius: var(--radius-lg); background: var(--fill-secondary-muted); }
+  .chb-1b__stat { align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: var(--sp-4); padding: var(--sp-32) var(--sp-24);
+    background: linear-gradient(160deg, var(--brand-secondary), var(--brand-secondary-80)); }
+  .chb-1b__num { font-size: var(--ch-font-display-sm); line-height: 56px; font-weight: 700; letter-spacing: -0.02em; color: var(--label-static-white-high); }
+  .chb-1b__lbl { font-size: var(--ch-font-label-md); line-height: 20px; font-weight: 500; color: var(--label-static-white-high); }
+  .chb-1b__body { padding: var(--sp-32) 0; }
+  .chb-1b .chb-h { font-size: var(--ch-font-title-lg); line-height: 32px; margin-top: var(--sp-4); }
+
+  /* =====================================================================
+     1C · This over: centred on the dark surface, six balls lead
+     ===================================================================== */
+  .chb-1c { display: flex; flex-direction: column; align-items: center; text-align: center; padding: var(--sp-40) var(--sp-32);
+    border-radius: var(--radius-lg); background: var(--chb-dark-surface); }
+  .chb-1c__over { display: flex; flex-direction: column; align-items: center; gap: var(--sp-8); margin-bottom: var(--sp-24); }
+  .chb-1c__balls { display: flex; gap: var(--sp-8); }
+  .chb-1c .chb-ball { width: 48px; height: 48px; font-size: var(--ch-font-label-lg); background: rgb(var(--rgb-white) / 0.12); color: var(--label-static-white-high); }
+  .chb-1c .chb-ball--bd { background: rgb(var(--rgb-secondary) / 0.36); color: rgb(var(--rgb-secondary-30)); }
+  .chb-1c .chb-ball--w { background: var(--brand-primary); color: var(--label-static-white-high); }
+  .chb-1c__lbl { font-size: var(--ch-font-label-sm); line-height: 16px; font-weight: 500; color: var(--label-static-white-medium); }
+  .chb-1c .chb-p { max-width: 480px; }
+  .chb-1c .chb-foot { flex-direction: column; gap: var(--sp-12); }
+
+  /* =====================================================================
+     1D · Scoring keypad: a phone with the scoring keys, cut by the card edge
+     ===================================================================== */
+  .chb-1d { overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) 248px; gap: var(--sp-32); padding: var(--sp-32) var(--sp-32) 0;
+    border-radius: var(--radius-lg); background: var(--fill-secondary-muted); }
+  .chb-1d__copy { padding-bottom: var(--sp-32); align-self: center; }
+  .chb-phone { align-self: end; padding: var(--sp-16) var(--sp-16) var(--sp-20); border-radius: var(--radius-xl) var(--radius-xl) 0 0; background: var(--chb-raised); box-shadow: var(--elevation-4); }
+  .chb-phone__notch { width: 64px; height: 4px; margin: 0 auto var(--sp-16); border-radius: var(--radius-full); background: var(--fill-grey-high); }
+  .chb-phone__teams { font-size: var(--ch-font-label-sm); line-height: 16px; color: var(--label-grey-medium); }
+  .chb-phone__score { display: flex; align-items: baseline; justify-content: space-between; margin-top: var(--sp-4); }
+  .chb-phone__score b { font-size: var(--ch-font-headline-sm); line-height: 36px; font-variant-numeric: tabular-nums; }
+  .chb-phone__score span { font-size: var(--ch-font-label-sm); line-height: 16px; color: var(--label-grey-medium); }
+  .chb-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-8); margin-top: var(--sp-16); }
+  .chb-key { display: flex; align-items: center; justify-content: center; height: 44px; border-radius: var(--radius-sm); background: var(--fill-grey-low);
+    font-size: var(--ch-font-label-lg); line-height: 24px; font-weight: 700; }
+  .chb-key--bd { background: var(--fill-secondary-low); color: var(--chb-teal-text); }
+  .chb-key--w { background: var(--fill-primary-low); color: var(--label-primary-high); }
+  .chb-key--x { font-size: var(--ch-font-label-md); font-weight: 500; color: var(--label-grey-medium); }
+
+  /* shared quiz parts */
+  .chb-badge { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: none; border-radius: var(--radius-full);
+    background: var(--fill-secondary-low); color: var(--chb-teal-text); }
+  .chb-badge .ic { width: 24px; height: 24px; }
+  .chb-q { margin: var(--sp-8) 0 0; font-size: var(--ch-font-title-lg); line-height: 32px; font-weight: 700; text-wrap: balance; }
+  .chb-hint { margin: var(--sp-4) 0 0; font-size: var(--ch-font-body-sm); line-height: 20px; color: var(--label-grey-medium); }
+  .chb-btn--grey { background: var(--btn-bg-grey-prominent); color: var(--btn-label-grey-prominent); }
+  .chb-btn--grey:hover { background: var(--fill-grey-high); color: var(--btn-label-grey-prominent); }
+  .chb-btn--grey::after { display: none; }
+  .chb-btn--grey[hidden] { display: none; }
+
+  /* =====================================================================
+     2A · Guess on the pitch: drag the ball to your guess, then check
+     ===================================================================== */
+  .chb-qa { padding: var(--sp-32); border-radius: var(--radius-lg); background: var(--fill-secondary-muted); }
+  .chb-qa__top { display: flex; align-items: flex-start; gap: var(--sp-16); padding-right: var(--sp-48); }
+  .chb-qa__read { display: flex; align-items: baseline; justify-content: center; gap: var(--sp-8); margin: var(--sp-24) 0 var(--sp-4); font-variant-numeric: tabular-nums; }
+  .chb-qa__num { font-size: var(--ch-font-display-sm); line-height: 56px; font-weight: 700; color: var(--chb-teal-text); }
+  .chb-qa__unit { font-size: var(--ch-font-title-sm); line-height: 26px; font-weight: 500; color: var(--label-grey-medium); }
+  .chb-qa.is-wrong .chb-qa__num { color: var(--label-primary-high); }
+  .chb-qa__pitch { position: relative; padding: var(--sp-8) var(--sp-16) var(--sp-32); border-radius: var(--radius-md); background: var(--chb-tile); }
+  .chb-range { --p: 30%; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; -webkit-appearance: none; appearance: none; }
+  .chb-range:disabled { cursor: default; }
+  .chb-range::-webkit-slider-runnable-track { height: 12px; border-radius: var(--radius-full);
+    background: linear-gradient(90deg, rgb(var(--rgb-secondary)) var(--p), var(--fill-grey-low) var(--p)); }
+  .chb-range::-moz-range-track { height: 12px; border-radius: var(--radius-full); background: var(--fill-grey-low); }
+  .chb-range::-moz-range-progress { height: 12px; border-radius: var(--radius-full); background: rgb(var(--rgb-secondary)); }
+  .chb-range::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; margin-top: calc(var(--sp-12) / 2 - var(--sp-16)); border: 4px solid var(--brand-white); border-radius: var(--radius-full);
+    background: var(--brand-primary); box-shadow: var(--elevation-3); }
+  .chb-range::-moz-range-thumb { width: 24px; height: 24px; border: 4px solid var(--brand-white); border-radius: var(--radius-full); background: var(--brand-primary); box-shadow: var(--elevation-3); }
+  .chb-range:focus-visible { outline: none; }
+  .chb-range:focus-visible::-webkit-slider-thumb { box-shadow: var(--focus-ring), var(--elevation-3); }
+  .chb-range:focus-visible::-moz-range-thumb { box-shadow: var(--focus-ring), var(--elevation-3); }
+  .chb-qa__ticks { position: absolute; left: var(--sp-32); right: var(--sp-32); bottom: var(--sp-8); height: 16px; }
+  .chb-qa__ticks span { position: absolute; top: 0; transform: translateX(-50%); font-size: var(--ch-font-label-sm); line-height: 16px; color: var(--label-grey-medium); font-variant-numeric: tabular-nums; }
+  .chb-qa.is-done .chb-qa__ticks .is-key { font-weight: 700; color: var(--chb-teal-text); }
+  .chb-qa__crease { position: absolute; top: var(--sp-12); bottom: var(--sp-32); width: 2px; background: var(--fill-grey-high); }
+  .chb-qa .chb-foot { justify-content: center; }
+  .chb-qa .chb-msg { text-align: center; }
+
+  /* =====================================================================
+     2B · You're the umpire: a match moment, then Out or Not out
+     ===================================================================== */
+  .chb-qb { overflow: hidden; border-radius: var(--radius-lg); background: var(--fill-secondary-muted); }
+  .chb-qb__top { padding: var(--sp-32) var(--sp-80) var(--sp-32) var(--sp-32); background: linear-gradient(135deg, var(--brand-secondary-80), var(--brand-secondary)); color: var(--label-static-white-high); }
+  .chb-qb__top .chb-eyebrow { color: var(--brand-secondary-10); }
+  .chb-qb__scene { margin: var(--sp-12) 0 0; font-size: var(--ch-font-body-lg); line-height: 28px; color: var(--label-static-white-high); text-wrap: pretty; max-width: 560px; }
+  .chb-qb__ask { margin: var(--sp-12) 0 0; font-size: var(--ch-font-headline-sm); line-height: 36px; font-weight: 700; color: var(--label-static-white-high); }
+  .chb-qb__bottom { padding: var(--sp-24) var(--sp-32) var(--sp-32); }
+  .chb-qb__calls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-12); margin: 0; padding: 0; list-style: none; }
+  .chb-qb .chb-opt { justify-content: center; min-height: 64px; border-radius: var(--radius-md); font-size: var(--ch-font-title-sm); line-height: 26px; font-weight: 700; }
+  .chb-qb .chb-x { color: var(--icon-static-white); }
+  .chb-qb .chb-x:hover { background: rgb(var(--rgb-white) / 0.16); color: var(--icon-static-white); }
+  .chb-qb .chb-x:focus-visible { box-shadow: var(--chb-ring-dark); }
+
+  /* =====================================================================
+     2C · Quiz of the day: a match ticket with a torn stub
+     ===================================================================== */
+  .chb-qc { --stub: 168px; overflow: hidden; display: grid; grid-template-columns: var(--stub) minmax(0, 1fr); border-radius: var(--radius-lg); background: var(--bg-secondary); }
+  .chb-qc::before, .chb-qc::after { content: ""; position: absolute; left: calc(var(--stub) - 12px); z-index: 1; width: 24px; height: 24px; border-radius: var(--radius-full); background: var(--bg-primary); }
+  .chb-qc::before { top: -12px; }
+  .chb-qc::after { bottom: -12px; }
+  .chb-qc__stub { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-4); padding: var(--sp-24) var(--sp-16);
+    background: var(--fill-secondary-high); border-right: 2px dashed var(--bg-primary); text-align: center; }
+  .chb-qc__stub .chb-eyebrow { color: var(--chb-teal-text); }
+  .chb-qc__day { font-size: var(--ch-font-display-sm); line-height: 56px; font-weight: 700; color: var(--label-grey-high); font-variant-numeric: tabular-nums; }
+  .chb-qc__mon { font-size: var(--ch-font-label-lg); line-height: 24px; font-weight: 500; color: var(--label-grey-high); }
+  .chb-qc__main { position: relative; padding: var(--sp-24) var(--sp-32) var(--sp-32); }
+  .chb-qc .chb-q { margin-top: 0; padding-right: var(--sp-40); }
+  .chb-qc__chips { display: flex; flex-wrap: wrap; gap: var(--sp-8); margin: var(--sp-16) 0 0; padding: 0; list-style: none; }
+  .chb-qc .chb-opt { width: auto; min-height: 44px; padding: 0 var(--sp-20); border-radius: var(--radius-full); }
+
+  /* =====================================================================
+     2D · Certificate: no question, the reward leads
+     ===================================================================== */
+  .chb-2d { overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) 280px; align-items: center; gap: var(--sp-32); padding: var(--sp-32);
+    border-radius: var(--radius-lg); background: var(--chb-dark-surface); }
+  .chb-2d__list li { color: var(--label-static-white-high); }
+  .chb-2d__list .chb-badge { background: rgb(var(--rgb-white) / 0.12); color: rgb(var(--rgb-secondary-30)); }
+  .chb-2d .chb-x { color: var(--icon-static-white); }
+  .chb-2d .chb-x:hover { background: rgb(var(--rgb-white) / 0.16); color: var(--icon-static-white); }
+  .chb-2d .chb-x:focus-visible { box-shadow: var(--chb-ring-dark); }
+  .chb-2d__list { display: grid; gap: var(--sp-12); margin: var(--sp-16) 0 0; padding: 0; list-style: none; }
+  .chb-2d__list li { display: flex; align-items: center; gap: var(--sp-12); font-size: var(--ch-font-body-md); line-height: 24px; }
+  .chb-2d__list .chb-badge { width: 32px; height: 32px; }
+  .chb-2d__list .chb-badge .ic { width: 20px; height: 20px; }
+  .chb-cert { position: relative; transform: rotate(-3deg); padding: var(--sp-8); border-radius: var(--radius-md); background: var(--brand-white); box-shadow: var(--elevation-4); color: var(--label-static-black-high); }
+  .chb-cert .chb-badge { background: var(--brand-secondary-10); color: var(--brand-secondary-60); }
+  .chb-cert .chb-cert__s, .chb-cert .chb-cert__name, .chb-cert .chb-cert__foot { color: var(--label-static-black-medium); }
+  .chb-cert__in { display: flex; flex-direction: column; align-items: center; gap: var(--sp-4); padding: var(--sp-24) var(--sp-16); text-align: center;
+    border: 1px dashed var(--brand-secondary-30); border-radius: var(--radius-sm); }
+  .chb-cert .chb-badge { width: 48px; height: 48px; margin-bottom: var(--sp-8); }
+  .chb-cert .chb-badge .ic { width: 32px; height: 32px; }
+  .chb-cert__t { font-size: var(--ch-font-title-sm); line-height: 26px; font-weight: 700; }
+  .chb-cert__s { font-size: var(--ch-font-label-sm); line-height: 16px; color: var(--label-grey-medium); }
+  .chb-cert__name { width: 70%; margin: var(--sp-16) 0 var(--sp-4); padding-bottom: var(--sp-4); border-bottom: 1px solid var(--label-static-black-muted);
+    font-size: var(--ch-font-label-md); line-height: 20px; font-weight: 500; color: var(--label-grey-medium); }
+  .chb-cert__foot { display: flex; justify-content: space-between; width: 100%; margin-top: var(--sp-12); font-size: var(--ch-font-label-sm); line-height: 16px; color: var(--label-grey-medium); }
+  .chb-2d .chb-x { top: var(--sp-8); right: var(--sp-8); }
+  .chb-2d .chb-cert { margin: var(--sp-24) var(--sp-16) 0 0; }
+
+  /* =====================================================================
+     3A · Video beside the copy, on the DS dark gradient
+     ===================================================================== */
+  .chb-3a { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: var(--sp-32); padding: var(--sp-24);
+    border-radius: var(--radius-lg); background: var(--chb-dark-surface); }
+  .chb-3a .chb-media { aspect-ratio: 16 / 9; }
+
+  /* =====================================================================
+     3B · The video is the card: copy over the picture
+     ===================================================================== */
+  .chb-3b { overflow: hidden; border-radius: var(--radius-lg); }
+  .chb-3b .chb-media { aspect-ratio: 16 / 9; border-radius: 0; }
+  .chb-3b__scrim { position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(0deg, rgb(var(--rgb-black) / 0.88) 0%, rgb(var(--rgb-black) / 0.5) 45%, transparent 75%); }
+  .chb-3b .chb-media__play { top: 38%; }
+  .chb-3b__copy { position: absolute; left: var(--sp-32); right: var(--sp-32); bottom: var(--sp-32); z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-24); }
+  .chb-3b__copy .chb-p { max-width: 400px; }
+
+  /* =====================================================================
+     3C · Three steps, light, no picture
+     ===================================================================== */
+  .chb-3c { padding: var(--sp-32); border-radius: var(--radius-lg); background: var(--bg-secondary); }
+  .chb-3c__head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-24); }
+  .chb-3c__steps { counter-reset: st; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-16); margin: var(--sp-24) 0 0; padding: 0; list-style: none; }
+  .chb-3c__steps li { display: flex; flex-direction: column; gap: var(--sp-12); padding: var(--sp-20); border-radius: var(--radius-md); background: var(--chb-tile); }
+  .chb-3c__top { display: flex; align-items: center; justify-content: space-between; }
+  .chb-3c__top .chb-badge { width: 48px; height: 48px; }
+  .chb-3c__n { font-size: var(--ch-font-label-sm); line-height: 16px; font-weight: 700; color: var(--chb-teal-text); }
+  .chb-3c__t { margin: 0; font-size: var(--ch-font-label-lg); line-height: 24px; font-weight: 700; }
+  .chb-3c__d { margin: var(--sp-4) 0 0; font-size: var(--ch-font-body-sm); line-height: 20px; color: var(--label-grey-medium); text-wrap: pretty; }
+
+  /* =====================================================================
+     3D · Wide shot on top, the score on screen, copy centred below
+     ===================================================================== */
+  .chb-3d { overflow: hidden; border-radius: var(--radius-lg); background: var(--fill-secondary-muted); text-align: center; }
+  .chb-3d .chb-media { aspect-ratio: 21 / 8; border-radius: 0; }
+  .chb-3d__bug { position: absolute; left: 50%; bottom: var(--sp-16); z-index: 1; transform: translateX(-50%); display: flex; align-items: stretch;
+    overflow: hidden; border-radius: var(--radius-sm); box-shadow: var(--elevation-4); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chb-3d__bug > span { display: flex; align-items: center; gap: var(--sp-8); padding: var(--sp-8) var(--sp-16); font-size: var(--ch-font-label-md); line-height: 20px; }
+  .chb-3d__bug .t { background: var(--brand-secondary); color: var(--label-static-white-high); font-weight: 700; }
+  .chb-3d__bug .s { background: var(--brand-black); color: var(--label-static-white-high); font-weight: 700; }
+  .chb-3d__bug .s small { font-size: var(--ch-font-label-sm); font-weight: 500; color: var(--label-static-white-medium); }
+  .chb-3d__bug .n { background: var(--brand-white); color: var(--label-static-black-high); font-weight: 500; }
+  .chb-3d__copy { display: flex; flex-direction: column; align-items: center; padding: var(--sp-32) var(--sp-32) var(--sp-40); }
+  .chb-3d .chb-p { max-width: 520px; }
+  .chb-3d .chb-btn { margin-top: var(--sp-24); }
+
+  /* ---------- Tablet ---------- */
+  @media (max-width: 839px) {
+    .chb-1a, .chb-1d, .chb-2d, .chb-3a { grid-template-columns: minmax(0, 1fr); }
+    .chb-sc { max-width: 360px; }
+    .chb-1b { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; }
+    .chb-1b__stat { flex-direction: row; align-items: center; gap: var(--sp-16); padding: var(--sp-16) var(--sp-24); }
+    .chb-1b__body { padding: var(--sp-24) var(--sp-24) var(--sp-16); }
+    .chb-1b > .chb-btn { margin: 0 var(--sp-24) var(--sp-24); justify-self: start; }
+    .chb-1d { padding: var(--sp-32) var(--sp-24) 0; gap: 0; }
+    .chb-1d__copy { padding-bottom: var(--sp-24); }
+    .chb-phone { justify-self: center; width: 248px; }
+    .chb-qb__top { padding-right: var(--sp-64); }
+    .chb-qc { --stub: 0px; grid-template-columns: minmax(0, 1fr); }
+    .chb-qc::before, .chb-qc::after { top: 60px; bottom: auto; }
+    .chb-qc::before { left: -12px; }
+    .chb-qc::after { left: auto; right: -12px; }
+    .chb-qc__stub { flex-direction: row; justify-content: flex-start; gap: var(--sp-12); height: 72px; padding: 0 var(--sp-24); border-right: 0; border-bottom: 2px dashed var(--bg-primary); }
+    .chb-qc__day { font-size: var(--ch-font-headline-md); line-height: 40px; }
+    .chb-qc__stub .chb-eyebrow { order: 3; margin-left: auto; padding-right: var(--sp-32); }
+    .chb-qc__main { padding: var(--sp-20) var(--sp-24) var(--sp-24); }
+    .chb-cert, .chb-2d .chb-cert { max-width: 280px; justify-self: center; margin: 0; }
+    .chb-3b .chb-media { aspect-ratio: 4 / 3; }
+    .chb-3c__head { flex-direction: column; align-items: flex-start; }
+    .chb-3c__steps { grid-template-columns: minmax(0, 1fr); }
+    .chb-3c__steps li { flex-direction: row; align-items: center; gap: var(--sp-16); padding: var(--sp-16); }
+    .chb-3c__top { flex-direction: column-reverse; gap: var(--sp-4); }
+    .chb-3d .chb-media { aspect-ratio: 16 / 9; }
+  }
+  /* ---------- Phones ---------- */
+  @media (max-width: 599px) {
+    .chb-h { font-size: var(--ch-font-title-lg); line-height: 32px; }
+    .chb-1a, .chb-1c, .chb-3a { padding: var(--sp-24) var(--sp-16); }
+    .chb-1a__arc { right: -70%; top: -10%; width: 180%; }
+    .chb-sc { max-width: none; }
+    .chb-btn { width: 100%; }
+    .chb-foot .chb-proof { width: 100%; text-align: center; }
+    .chb-1b__num { font-size: var(--ch-font-headline-lg); line-height: 48px; }
+    .chb-1b__body { padding: var(--sp-20) var(--sp-16) var(--sp-16); }
+    .chb-1b__stat { padding: var(--sp-12) var(--sp-16); }
+    .chb-1b > .chb-btn { margin: 0 var(--sp-16) var(--sp-16); justify-self: stretch; width: auto; }
+    .chb-1c .chb-ball { width: 36px; height: 36px; font-size: var(--ch-font-label-md); }
+    .chb-1c__balls { gap: var(--sp-8); }
+    .chb-1c .chb-foot { align-self: stretch; }
+    .chb-1d { padding: var(--sp-24) var(--sp-16) 0; }
+    .chb-q { font-size: var(--ch-font-title-md); line-height: 28px; }
+    .chb-qa { padding: var(--sp-24) var(--sp-16); }
+    .chb-qa__top { padding-right: var(--sp-32); }
+    .chb-qa__top .chb-badge { display: none; }
+    .chb-qa .chb-x, .chb-qb .chb-x { top: var(--sp-8); right: var(--sp-8); }
+    .chb-qa__pitch { padding-inline: var(--sp-8); }
+    .chb-qa__ticks { left: var(--sp-24); right: var(--sp-24); }
+    .chb-qa__ticks span:nth-child(even) { display: none; }
+    .chb-qb__top { padding: var(--sp-24) var(--sp-48) var(--sp-24) var(--sp-16); }
+    .chb-qb__scene { font-size: var(--ch-font-body-md); line-height: 24px; }
+    .chb-qb__ask { font-size: var(--ch-font-title-lg); line-height: 32px; }
+    .chb-qb__bottom { padding: var(--sp-16) var(--sp-16) var(--sp-24); }
+    .chb-qc__stub { padding: 0 var(--sp-16); }
+    .chb-qc__main { padding: var(--sp-16) var(--sp-16) var(--sp-24); }
+    .chb-qc__chips { flex-direction: column; }
+    .chb-qc .chb-opt { width: 100%; }
+    .chb-2d { padding: var(--sp-24) var(--sp-16) var(--sp-32); }
+    .chb-cert { width: 88%; }
+    .chb-3a { padding: var(--sp-16) var(--sp-16) var(--sp-24); }
+    .chb-3b .chb-media { aspect-ratio: 3 / 4; }
+    .chb-3b .chb-media__play { top: 30%; }
+    .chb-3b__copy { left: var(--sp-16); right: var(--sp-16); bottom: var(--sp-16); flex-direction: column; align-items: stretch; }
+    .chb-3c { padding: var(--sp-24) var(--sp-16); }
+    .chb-3c .chb-btn { order: 3; }
+    .chb-3d__bug .n { display: none; }
+    .chb-3d__copy { padding: var(--sp-24) var(--sp-16) var(--sp-32); }
+  }
+  @media (prefers-reduced-motion: reduce) { .chb-btn, .chb-opt, .chb-x { transition: none; } .chb-btn::after { animation: none; display: none; } }
+</style>
+</head>
+<body>
+<!-- ch-icons:start --><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="ic-award-Stroke-20" viewBox="2384.25 1114.72 16.05 16.05"><g> <path d="M2395.39 1128.73V1126.99C2395.39 1126.9 2395.31 1126.82 2395.22 1126.82H2389.33C2389.24 1126.82 2389.17 1126.9 2389.17 1126.99V1128.73C2389.17 1129 2388.94 1129.23 2388.66 1129.23C2388.39 1129.23 2388.16 1129 2388.16 1128.73V1126.99C2388.16 1126.34 2388.69 1125.82 2389.33 1125.82H2395.22C2395.86 1125.82 2396.39 1126.34 2396.39 1126.99V1128.73C2396.39 1129 2396.16 1129.23 2395.89 1129.23C2395.61 1129.23 2395.39 1129 2395.39 1128.73Z" fill="currentColor" /> <path d="M2397.09 1128.23C2397.37 1128.23 2397.59 1128.45 2397.59 1128.73C2397.59 1129 2397.37 1129.23 2397.09 1129.23H2387.46C2387.18 1129.23 2386.96 1129 2386.96 1128.73C2386.96 1128.45 2387.18 1128.23 2387.46 1128.23H2397.09Z" fill="currentColor" /> <path d="M2394.96 1116.51C2395.8 1116.27 2396.61 1117 2396.44 1117.86L2394.8 1126.37V1126.37C2394.75 1126.63 2394.52 1126.82 2394.25 1126.82H2390.29C2390.02 1126.82 2389.79 1126.62 2389.74 1126.35L2388.77 1120.63C2388.56 1119.38 2389.32 1118.16 2390.54 1117.8L2394.96 1116.51ZM2395.24 1117.48L2390.82 1118.77C2390.09 1118.98 2389.63 1119.71 2389.76 1120.46L2390.67 1125.82H2393.89L2395.46 1117.67C2395.48 1117.55 2395.36 1117.44 2395.24 1117.48Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-award-Stroke-32" viewBox="2379.43 1146.85 25.68 25.68"><g> <path d="M2397.25 1169.25V1166.47C2397.25 1166.32 2397.13 1166.2 2396.98 1166.2H2387.57C2387.42 1166.2 2387.3 1166.32 2387.3 1166.47V1169.25C2387.3 1169.7 2386.94 1170.06 2386.5 1170.06C2386.05 1170.06 2385.69 1169.7 2385.69 1169.25V1166.47C2385.69 1165.44 2386.53 1164.6 2387.57 1164.6H2396.98C2398.02 1164.6 2398.86 1165.44 2398.86 1166.47V1169.25C2398.86 1169.7 2398.5 1170.06 2398.05 1170.06C2397.61 1170.06 2397.25 1169.7 2397.25 1169.25Z" fill="currentColor" /> <path d="M2399.98 1168.45C2400.42 1168.45 2400.78 1168.81 2400.78 1169.25C2400.78 1169.7 2400.42 1170.06 2399.98 1170.06H2384.57C2384.13 1170.06 2383.77 1169.7 2383.77 1169.25C2383.77 1168.81 2384.13 1168.45 2384.57 1168.45H2399.98Z" fill="currentColor" /> <path d="M2396.58 1149.71C2397.92 1149.32 2399.2 1150.49 2398.94 1151.87L2396.32 1165.48L2396.32 1165.48C2396.24 1165.9 2395.87 1166.2 2395.44 1166.2H2389.11C2388.67 1166.2 2388.29 1165.89 2388.22 1165.46L2386.67 1156.3C2386.33 1154.29 2387.54 1152.35 2389.5 1151.78L2396.58 1149.71ZM2397.03 1151.25L2389.95 1153.32C2388.77 1153.66 2388.04 1154.83 2388.25 1156.03L2389.7 1164.6H2394.86L2397.36 1151.56C2397.4 1151.37 2397.22 1151.2 2397.03 1151.25Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-camera-Stroke-24" viewBox="2146.71 3614.09 19.26 19.26"><g> <path d="M2163.76 3620.51C2163.76 3619.96 2163.31 3619.51 2162.76 3619.51H2162.73C2162.06 3619.51 2161.42 3619.21 2161 3618.68L2160.36 3617.88C2160.17 3617.64 2159.88 3617.5 2159.58 3617.5H2157.11C2156.81 3617.5 2156.52 3617.64 2156.33 3617.88L2155.69 3618.68C2155.27 3619.21 2154.63 3619.51 2153.96 3619.51H2149.92C2149.36 3619.51 2148.92 3619.96 2148.92 3620.51V3628.94C2148.92 3629.49 2149.36 3629.94 2149.92 3629.94H2162.76C2163.31 3629.94 2163.76 3629.49 2163.76 3628.94V3620.51ZM2164.97 3628.94C2164.97 3630.16 2163.98 3631.15 2162.76 3631.15H2149.92C2148.7 3631.15 2147.71 3630.16 2147.71 3628.94V3620.51C2147.71 3619.3 2148.7 3618.31 2149.92 3618.31H2153.96C2154.27 3618.31 2154.55 3618.17 2154.75 3617.93L2155.39 3617.13C2155.81 3616.61 2156.44 3616.3 2157.11 3616.3H2159.58C2160.25 3616.3 2160.88 3616.61 2161.3 3617.13L2161.94 3617.93C2162.13 3618.17 2162.42 3618.31 2162.73 3618.31H2162.76C2163.98 3618.31 2164.97 3619.3 2164.97 3620.51V3628.94Z" fill="currentColor" /> <path d="M2152.33 3620.71C2152.66 3620.71 2152.93 3620.98 2152.93 3621.32C2152.93 3621.65 2152.66 3621.92 2152.33 3621.92H2150.72C2150.39 3621.92 2150.12 3621.65 2150.12 3621.32C2150.12 3620.98 2150.39 3620.71 2150.72 3620.71H2152.33Z" fill="currentColor" /> <path d="M2160.98 3624.53C2160.98 3623.09 2159.81 3621.92 2158.37 3621.92C2156.93 3621.92 2155.76 3623.09 2155.76 3624.53C2155.76 3625.97 2156.93 3627.13 2158.37 3627.13C2159.81 3627.13 2160.98 3625.97 2160.98 3624.53ZM2162.18 3624.53C2162.18 3626.63 2160.47 3628.34 2158.37 3628.34C2156.26 3628.34 2154.56 3626.63 2154.56 3624.53C2154.56 3622.42 2156.26 3620.71 2158.37 3620.71C2160.47 3620.71 2162.18 3622.42 2162.18 3624.53Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-close-without-circle-Stroke-20" viewBox="251.92 83.39 16.05 16.05"><g> <path d="M256.28 94.3741L259.236 91.4182L256.281 88.4629C256.085 88.267 256.085 87.9494 256.281 87.7535C256.476 87.5578 256.794 87.5577 256.99 87.7535L259.945 90.7089L262.901 87.7535C263.096 87.5577 263.414 87.5578 263.61 87.7535C263.806 87.9494 263.806 88.267 263.61 88.4629L260.655 91.4182L263.61 94.3741C263.806 94.5699 263.806 94.8876 263.61 95.0834C263.415 95.2792 263.097 95.2791 262.901 95.0834L259.945 92.1275L256.989 95.0834C256.793 95.2791 256.476 95.2792 256.28 95.0834C256.084 94.8876 256.084 94.5699 256.28 94.3741Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-download-Stroke-16" viewBox="2623.39 2364.39 12.84 12.84"><g> <path d="M2624.6 2374.55V2373.48C2624.6 2373.26 2624.78 2373.08 2625 2373.08C2625.22 2373.08 2625.4 2373.26 2625.4 2373.48V2374.55C2625.4 2374.92 2625.7 2375.22 2626.07 2375.22H2633.56C2633.93 2375.22 2634.23 2374.92 2634.23 2374.55V2373.48C2634.23 2373.26 2634.41 2373.08 2634.63 2373.08C2634.85 2373.08 2635.03 2373.26 2635.03 2373.48V2374.55C2635.03 2375.37 2634.38 2376.03 2633.56 2376.03H2626.07C2625.26 2376.03 2624.6 2375.37 2624.6 2374.55Z" fill="currentColor" /> <path d="M2629.42 2365.99C2629.42 2365.77 2629.6 2365.59 2629.82 2365.59C2630.04 2365.59 2630.22 2365.77 2630.22 2365.99V2372.15C2630.45 2371.97 2630.7 2371.77 2630.87 2371.6C2631.09 2371.38 2631.34 2371.06 2631.55 2370.79C2631.65 2370.66 2631.74 2370.54 2631.8 2370.45C2631.83 2370.41 2631.85 2370.37 2631.87 2370.35C2631.88 2370.34 2631.89 2370.33 2631.89 2370.32C2631.89 2370.32 2631.89 2370.32 2631.89 2370.32C2631.89 2370.31 2631.9 2370.31 2631.9 2370.31C2632.02 2370.13 2632.27 2370.09 2632.45 2370.21C2632.61 2370.32 2632.67 2370.53 2632.59 2370.7L2632.56 2370.77L2632.55 2370.77C2632.55 2370.77 2632.55 2370.77 2632.55 2370.77C2632.55 2370.77 2632.55 2370.78 2632.55 2370.78C2632.54 2370.79 2632.54 2370.8 2632.53 2370.81C2632.51 2370.84 2632.48 2370.87 2632.45 2370.92C2632.39 2371.01 2632.29 2371.13 2632.19 2371.28C2631.98 2371.55 2631.7 2371.91 2631.44 2372.16C2631.12 2372.48 2630.65 2372.84 2630.36 2373.06C2630.04 2373.29 2629.6 2373.29 2629.28 2373.06C2628.98 2372.84 2628.51 2372.48 2628.2 2372.16C2627.94 2371.91 2627.66 2371.55 2627.45 2371.28C2627.34 2371.13 2627.25 2371.01 2627.19 2370.92C2627.15 2370.87 2627.13 2370.84 2627.11 2370.81C2627.1 2370.8 2627.09 2370.79 2627.09 2370.78C2627.09 2370.78 2627.08 2370.77 2627.08 2370.77C2627.08 2370.77 2627.08 2370.77 2627.08 2370.77L2627.08 2370.77C2626.95 2370.59 2627 2370.34 2627.18 2370.21C2627.36 2370.09 2627.61 2370.13 2627.74 2370.31C2627.74 2370.31 2627.74 2370.31 2627.74 2370.32C2627.74 2370.32 2627.74 2370.32 2627.75 2370.32C2627.75 2370.33 2627.76 2370.34 2627.77 2370.35C2627.78 2370.37 2627.81 2370.41 2627.84 2370.45C2627.9 2370.54 2627.99 2370.66 2628.09 2370.79C2628.3 2371.06 2628.55 2371.38 2628.76 2371.6C2628.94 2371.77 2629.19 2371.97 2629.42 2372.15V2365.99Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-leather-ball-Stroke-20" viewBox="2621.79 851.26 16.05 16.05"><g> <path d="M2635.34 859.285C2635.34 856.238 2632.87 853.768 2629.82 853.768C2626.77 853.768 2624.3 856.238 2624.3 859.285C2624.3 862.332 2626.77 864.803 2629.82 864.803C2632.87 864.803 2635.34 862.332 2635.34 859.285ZM2636.34 859.285C2636.34 862.886 2633.42 865.806 2629.82 865.806C2626.22 865.806 2623.3 862.886 2623.3 859.285C2623.3 855.684 2626.22 852.765 2629.82 852.765C2633.42 852.765 2636.34 855.684 2636.34 859.285Z" fill="currentColor" /> <path d="M2629.32 865.304V853.266C2629.32 852.989 2629.54 852.765 2629.82 852.765C2630.1 852.765 2630.32 852.989 2630.32 853.266V865.304C2630.32 865.581 2630.1 865.806 2629.82 865.806C2629.54 865.806 2629.32 865.581 2629.32 865.304Z" fill="currentColor" /> <path d="M2627.31 864.97V864.259C2627.31 863.982 2627.53 863.758 2627.81 863.758C2628.09 863.758 2628.31 863.982 2628.31 864.259V864.97C2628.31 865.247 2628.09 865.471 2627.81 865.471C2627.53 865.471 2627.31 865.247 2627.31 864.97ZM2627.31 862.838V861.417C2627.31 861.14 2627.53 860.915 2627.81 860.915C2628.09 860.915 2628.31 861.14 2628.31 861.417V862.838C2628.31 863.115 2628.09 863.34 2627.81 863.34C2627.53 863.34 2627.31 863.115 2627.31 862.838ZM2627.31 859.996V858.575C2627.31 858.298 2627.53 858.073 2627.81 858.073C2628.09 858.073 2628.31 858.298 2628.31 858.575V859.996C2628.31 860.273 2628.09 860.497 2627.81 860.497C2627.53 860.497 2627.31 860.273 2627.31 859.996ZM2627.31 857.153V855.732C2627.31 855.455 2627.53 855.231 2627.81 855.231C2628.09 855.231 2628.31 855.455 2628.31 855.732V857.153C2628.31 857.43 2628.09 857.655 2627.81 857.655C2627.53 857.655 2627.31 857.43 2627.31 857.153ZM2627.31 854.312V853.601C2627.31 853.324 2627.53 853.099 2627.81 853.099C2628.09 853.099 2628.31 853.324 2628.31 853.601V854.312C2628.31 854.589 2628.09 854.813 2627.81 854.813C2627.53 854.813 2627.31 854.589 2627.31 854.312Z" fill="currentColor" /> <path d="M2631.32 864.97V864.259C2631.32 863.982 2631.55 863.758 2631.82 863.758C2632.1 863.758 2632.33 863.982 2632.33 864.259V864.97C2632.33 865.247 2632.1 865.471 2631.82 865.471C2631.55 865.471 2631.32 865.247 2631.32 864.97ZM2631.32 862.838V861.417C2631.32 861.14 2631.55 860.915 2631.82 860.915C2632.1 860.915 2632.33 861.14 2632.33 861.417V862.838C2632.33 863.115 2632.1 863.34 2631.82 863.34C2631.55 863.34 2631.32 863.115 2631.32 862.838ZM2631.32 859.996V858.575C2631.32 858.298 2631.55 858.073 2631.82 858.073C2632.1 858.073 2632.33 858.298 2632.33 858.575V859.996C2632.33 860.273 2632.1 860.497 2631.82 860.497C2631.55 860.497 2631.32 860.273 2631.32 859.996ZM2631.32 857.153V855.732C2631.32 855.455 2631.55 855.231 2631.82 855.231C2632.1 855.231 2632.33 855.455 2632.33 855.732V857.153C2632.33 857.43 2632.1 857.655 2631.82 857.655C2631.55 857.655 2631.32 857.43 2631.32 857.153ZM2631.32 854.312V853.601C2631.32 853.324 2631.55 853.099 2631.82 853.099C2632.1 853.099 2632.33 853.324 2632.33 853.601V854.312C2632.33 854.589 2632.1 854.813 2631.82 854.813C2631.55 854.813 2631.32 854.589 2631.32 854.312Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-leather-ball-Stroke-24" viewBox="2620.18 787.06 19.26 19.26"><g> <path d="M2636.44 796.69C2636.44 793.033 2633.47 790.069 2629.82 790.069C2626.16 790.069 2623.2 793.033 2623.2 796.69C2623.2 800.346 2626.16 803.31 2629.82 803.31C2633.47 803.31 2636.44 800.346 2636.44 796.69ZM2637.64 796.69C2637.64 801.011 2634.14 804.514 2629.82 804.514C2625.5 804.514 2621.99 801.011 2621.99 796.69C2621.99 792.368 2625.5 788.865 2629.82 788.865C2634.14 788.865 2637.64 792.368 2637.64 796.69Z" fill="currentColor" /> <path d="M2629.22 803.912V789.467C2629.22 789.135 2629.49 788.865 2629.82 788.865C2630.15 788.865 2630.42 789.135 2630.42 789.467V803.912C2630.42 804.245 2630.15 804.514 2629.82 804.514C2629.49 804.514 2629.22 804.245 2629.22 803.912Z" fill="currentColor" /> <path d="M2626.81 803.511V802.658C2626.81 802.326 2627.08 802.056 2627.41 802.056C2627.74 802.056 2628.01 802.326 2628.01 802.658V803.511C2628.01 803.843 2627.74 804.113 2627.41 804.113C2627.08 804.113 2626.81 803.843 2626.81 803.511ZM2626.81 800.953V799.248C2626.81 798.915 2627.08 798.646 2627.41 798.646C2627.74 798.646 2628.01 798.915 2628.01 799.248V800.953C2628.01 801.285 2627.74 801.555 2627.41 801.555C2627.08 801.555 2626.81 801.285 2626.81 800.953ZM2626.81 797.542V795.837C2626.81 795.505 2627.08 795.235 2627.41 795.235C2627.74 795.235 2628.01 795.505 2628.01 795.837V797.542C2628.01 797.875 2627.74 798.144 2627.41 798.144C2627.08 798.144 2626.81 797.875 2626.81 797.542ZM2626.81 794.132V792.426C2626.81 792.094 2627.08 791.824 2627.41 791.824C2627.74 791.824 2628.01 792.094 2628.01 792.426V794.132C2628.01 794.464 2627.74 794.734 2627.41 794.734C2627.08 794.734 2626.81 794.464 2626.81 794.132ZM2626.81 790.721V789.868C2626.81 789.536 2627.08 789.266 2627.41 789.266C2627.74 789.266 2628.01 789.536 2628.01 789.868V790.721C2628.01 791.053 2627.74 791.323 2627.41 791.323C2627.08 791.323 2626.81 791.053 2626.81 790.721Z" fill="currentColor" /> <path d="M2631.62 803.511V802.658C2631.62 802.326 2631.89 802.056 2632.23 802.056C2632.56 802.056 2632.83 802.326 2632.83 802.658V803.511C2632.83 803.843 2632.56 804.113 2632.23 804.113C2631.89 804.113 2631.62 803.843 2631.62 803.511ZM2631.62 800.953V799.248C2631.62 798.915 2631.89 798.646 2632.23 798.646C2632.56 798.646 2632.83 798.915 2632.83 799.248V800.953C2632.83 801.285 2632.56 801.555 2632.23 801.555C2631.89 801.555 2631.62 801.285 2631.62 800.953ZM2631.62 797.542V795.837C2631.62 795.505 2631.89 795.235 2632.23 795.235C2632.56 795.235 2632.83 795.505 2632.83 795.837V797.542C2632.83 797.875 2632.56 798.144 2632.23 798.144C2631.89 798.144 2631.62 797.875 2631.62 797.542ZM2631.62 794.132V792.426C2631.62 792.094 2631.89 791.824 2632.23 791.824C2632.56 791.824 2632.83 792.094 2632.83 792.426V794.132C2632.83 794.464 2632.56 794.734 2632.23 794.734C2631.89 794.734 2631.62 794.464 2631.62 794.132ZM2631.62 790.721V789.868C2631.62 789.536 2631.89 789.266 2632.23 789.266C2632.56 789.266 2632.83 789.536 2632.83 789.868V790.721C2632.83 791.053 2632.56 791.323 2632.23 791.323C2631.89 791.323 2631.62 791.053 2631.62 790.721Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-live-Stroke-24" viewBox="1198.94 1050.48 19.26 19.26"><g> <path d="M1211.99 1056.5C1211.99 1055.5 1211.18 1054.7 1210.18 1054.7H1202.96C1201.96 1054.7 1201.15 1055.5 1201.15 1056.5V1063.72C1201.15 1064.72 1201.96 1065.53 1202.96 1065.53H1210.18C1211.18 1065.53 1211.99 1064.72 1211.99 1063.72V1056.5ZM1213.19 1063.72C1213.19 1065.39 1211.84 1066.73 1210.18 1066.73H1202.96C1201.3 1066.73 1199.95 1065.39 1199.95 1063.72V1056.5C1199.95 1054.84 1201.3 1053.49 1202.96 1053.49H1210.18C1211.84 1053.49 1213.19 1054.84 1213.19 1056.5V1063.72Z" fill="currentColor" /> <path d="M1217.2 1063.56C1217.2 1064.2 1216.68 1064.73 1216.03 1064.73C1215.72 1064.73 1215.43 1064.6 1215.21 1064.38L1212.63 1061.81C1212.22 1061.4 1211.99 1060.84 1211.99 1060.25V1059.98C1211.99 1059.39 1212.22 1058.83 1212.63 1058.41L1215.21 1055.84L1215.29 1055.76C1215.5 1055.59 1215.76 1055.5 1216.03 1055.5L1216.15 1055.5C1216.74 1055.56 1217.2 1056.06 1217.2 1056.67V1063.56ZM1213.19 1060.25C1213.19 1060.52 1213.3 1060.77 1213.48 1060.96L1216 1063.48V1056.75L1213.48 1059.27C1213.3 1059.45 1213.19 1059.71 1213.19 1059.98V1060.25Z" fill="currentColor" /> <path d="M1206.57 1058.31C1207.57 1058.31 1208.38 1059.12 1208.38 1060.11C1208.38 1061.11 1207.57 1061.92 1206.57 1061.92C1205.57 1061.92 1204.76 1061.11 1204.76 1060.11C1204.76 1059.12 1205.57 1058.31 1206.57 1058.31Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-play-Solid-24" viewBox="292.92 2329.07 19.26 19.26"><g> <path d="M302.545 2330.88C306.867 2330.88 310.37 2334.39 310.37 2338.71C310.37 2343.03 306.867 2346.53 302.545 2346.53C298.224 2346.53 294.721 2343.03 294.721 2338.71C294.721 2334.39 298.224 2330.88 302.545 2330.88ZM301.901 2336.76C301.368 2336.49 300.74 2336.88 300.74 2337.48V2339.94C300.74 2340.53 301.368 2340.92 301.901 2340.66L304.36 2339.43C304.951 2339.13 304.951 2338.29 304.36 2337.99L301.901 2336.76Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-right-arrow-Stroke-20" viewBox="253.56 848.05 16.05 16.05"><path d="M259.226 851.741C259.403 851.529 259.72 851.5 259.933 851.677L259.936 851.68C259.938 851.682 259.941 851.684 259.944 851.687C259.952 851.694 259.964 851.704 259.979 851.716C260.009 851.741 260.052 851.778 260.107 851.824C260.218 851.918 260.376 852.052 260.566 852.215C260.944 852.54 261.449 852.983 261.956 853.447C262.461 853.91 262.975 854.402 263.365 854.825C263.559 855.036 263.733 855.239 263.861 855.421C263.925 855.511 263.985 855.607 264.031 855.703C264.073 855.789 264.125 855.922 264.125 856.075C264.125 856.228 264.073 856.361 264.031 856.447C263.985 856.543 263.925 856.639 263.861 856.73C263.733 856.911 263.559 857.115 263.365 857.325C262.975 857.748 262.461 858.24 261.956 858.703C261.449 859.167 260.944 859.61 260.565 859.936C260.376 860.099 260.218 860.233 260.107 860.326C260.052 860.373 260.009 860.409 259.979 860.434C259.964 860.447 259.952 860.457 259.944 860.463C259.941 860.466 259.938 860.469 259.936 860.47L259.933 860.473C259.72 860.651 259.403 860.622 259.226 860.409C259.048 860.196 259.077 859.879 259.29 859.702H259.291C259.291 859.702 259.292 859.701 259.293 859.7C259.295 859.698 259.298 859.696 259.301 859.694C259.308 859.687 259.319 859.677 259.334 859.665C259.363 859.641 259.406 859.605 259.46 859.56C259.569 859.468 259.725 859.335 259.911 859.175C260.285 858.853 260.783 858.418 261.279 857.963C261.777 857.507 262.267 857.037 262.629 856.645C262.81 856.448 262.95 856.281 263.042 856.151C263.062 856.123 263.075 856.096 263.088 856.075C263.075 856.054 263.062 856.028 263.042 855.999C262.95 855.87 262.81 855.703 262.629 855.505C262.267 855.113 261.777 854.644 261.279 854.187C260.783 853.733 260.285 853.297 259.911 852.976C259.725 852.815 259.569 852.683 259.46 852.591C259.406 852.545 259.363 852.509 259.334 852.485C259.319 852.473 259.308 852.463 259.301 852.457C259.298 852.454 259.295 852.452 259.293 852.451L259.291 852.448C259.078 852.271 259.048 851.954 259.226 851.741Z" fill="currentColor" /></symbol>
+<symbol id="ic-share-Stroke-20" viewBox="2387.48 857.68 16.05 16.05"><path d="M2396.57 860.561C2396.76 860.483 2396.97 860.526 2397.12 860.669L2401.8 865.351C2401.99 865.547 2401.99 865.864 2401.8 866.06L2397.12 870.741C2396.97 870.884 2396.76 870.928 2396.57 870.85C2396.38 870.772 2396.26 870.59 2396.26 870.387V867.909H2394.27C2392.92 867.909 2391.85 868.569 2391.1 869.265C2390.72 869.612 2390.44 869.959 2390.24 870.22C2390.15 870.35 2390.08 870.457 2390.03 870.53C2390.01 870.567 2389.99 870.595 2389.98 870.613C2389.97 870.622 2389.97 870.628 2389.97 870.632C2389.96 870.633 2389.96 870.635 2389.96 870.635C2389.85 870.833 2389.62 870.929 2389.4 870.871C2389.18 870.813 2389.03 870.614 2389.03 870.387V868.259C2389.03 865.632 2391.16 863.501 2393.78 863.501H2396.26V861.024C2396.26 860.821 2396.38 860.638 2396.57 860.561ZM2390.03 868.918C2390.15 868.791 2390.28 868.659 2390.42 868.529C2391.28 867.736 2392.58 866.906 2394.27 866.906H2396.76C2397.04 866.906 2397.26 867.131 2397.26 867.407V869.175L2400.73 865.705L2397.26 862.236V864.003C2397.26 864.28 2397.04 864.504 2396.76 864.504H2393.78C2391.71 864.505 2390.03 866.186 2390.03 868.259V868.918Z" fill="currentColor" /></symbol>
+<symbol id="ic-share-Stroke-24" viewBox="2385.85 793.48 19.26 19.26"><path d="M2396.8 796.937C2397.03 796.843 2397.28 796.893 2397.46 797.064L2403.13 802.682C2403.25 802.795 2403.31 802.949 2403.31 803.11C2403.31 803.27 2403.25 803.425 2403.13 803.538L2397.46 809.155C2397.28 809.326 2397.03 809.376 2396.8 809.283C2396.58 809.189 2396.43 808.97 2396.43 808.727V805.755H2394.01C2392.37 805.755 2391.08 806.548 2390.16 807.384C2389.71 807.8 2389.36 808.217 2389.13 808.53C2389.01 808.686 2388.92 808.814 2388.86 808.902C2388.84 808.946 2388.81 808.979 2388.8 809.001C2388.79 809.012 2388.79 809.02 2388.79 809.024C2388.79 809.027 2388.78 809.028 2388.78 809.029V809.028C2388.65 809.264 2388.37 809.379 2388.11 809.309C2387.84 809.238 2387.66 809 2387.66 808.727V806.174C2387.66 803.015 2390.25 800.465 2393.42 800.465H2396.43V797.492C2396.43 797.249 2396.58 797.03 2396.8 796.937ZM2388.87 806.976C2389.01 806.819 2389.17 806.657 2389.35 806.496C2390.39 805.545 2391.96 804.551 2394.01 804.551H2397.03C2397.37 804.551 2397.64 804.82 2397.64 805.153V807.284L2401.85 803.11L2397.64 798.934V801.067C2397.64 801.399 2397.37 801.668 2397.03 801.668H2393.42C2390.9 801.668 2388.87 803.692 2388.87 806.174V806.976Z" fill="currentColor" /></symbol>
+<symbol id="ic-tick-mark-Stroke-20" viewBox="1911.57 3678.29 16.05 16.05"><g> <path d="M1925.12 3686.32C1925.12 3683.27 1922.65 3680.8 1919.6 3680.8C1916.55 3680.8 1914.08 3683.27 1914.08 3686.32C1914.08 3689.37 1916.55 3691.84 1919.6 3691.84C1922.65 3691.84 1925.12 3689.37 1925.12 3686.32ZM1926.12 3686.32C1926.12 3689.92 1923.2 3692.84 1919.6 3692.84C1916 3692.84 1913.08 3689.92 1913.08 3686.32C1913.08 3682.72 1916 3679.8 1919.6 3679.8C1923.2 3679.8 1926.12 3682.72 1926.12 3686.32Z" fill="currentColor" /> <path d="M1921.64 3684.17C1921.84 3683.97 1922.15 3683.96 1922.35 3684.15C1922.55 3684.34 1922.56 3684.66 1922.37 3684.86C1921.5 3685.76 1920.66 3686.66 1920.04 3687.34C1919.73 3687.67 1919.47 3687.96 1919.29 3688.15C1919.2 3688.25 1919.13 3688.33 1919.08 3688.38C1919.06 3688.41 1919.04 3688.43 1919.03 3688.44C1919.02 3688.45 1919.02 3688.45 1919.01 3688.46L1919.01 3688.46C1918.83 3688.66 1918.53 3688.68 1918.32 3688.52C1918.32 3688.51 1918.31 3688.51 1918.3 3688.5C1918.3 3688.5 1918.29 3688.49 1918.29 3688.49C1918.28 3688.48 1918.28 3688.48 1918.27 3688.48C1918.26 3688.47 1918.26 3688.47 1918.25 3688.46C1918.25 3688.46 1918.25 3688.46 1918.25 3688.46C1918.24 3688.45 1918.24 3688.45 1918.24 3688.45C1918.23 3688.44 1918.23 3688.45 1918.22 3688.44C1918.22 3688.43 1918.21 3688.43 1918.21 3688.42C1918.19 3688.41 1918.2 3688.42 1918.19 3688.41L1918.12 3688.35C1918.12 3688.35 1918.12 3688.35 1918.11 3688.35L1918.1 3688.34C1918.06 3688.31 1918.12 3688.35 1918.08 3688.32C1918.07 3688.31 1918.08 3688.33 1918.07 3688.31C1918.06 3688.31 1918.06 3688.31 1918.06 3688.31L1918.05 3688.29C1918.04 3688.29 1918.04 3688.29 1918.04 3688.29C1918.03 3688.28 1918.03 3688.28 1918.02 3688.28C1918.02 3688.27 1918.02 3688.27 1918.02 3688.27C1918.01 3688.27 1918.01 3688.27 1918.01 3688.26L1917.95 3688.22C1917.94 3688.21 1917.86 3688.14 1917.84 3688.13C1917.82 3688.11 1917.82 3688.11 1917.79 3688.09L1917.78 3688.08C1917.78 3688.08 1917.78 3688.08 1917.77 3688.08C1917.77 3688.08 1917.77 3688.07 1917.77 3688.07C1917.76 3688.06 1917.76 3688.06 1917.74 3688.05C1917.7 3688.02 1917.69 3688.01 1917.65 3687.98C1917.62 3687.95 1917.67 3688 1917.64 3687.97C1917.62 3687.95 1917.65 3687.98 1917.63 3687.96L1917.6 3687.93C1917.59 3687.93 1917.59 3687.93 1917.59 3687.93L1917.58 3687.92C1917.57 3687.92 1917.57 3687.91 1917.57 3687.91L1917.52 3687.88C1917.51 3687.86 1917.53 3687.88 1917.52 3687.87C1917.51 3687.87 1917.51 3687.87 1917.51 3687.86L1917.5 3687.85C1917.48 3687.84 1917.5 3687.86 1917.49 3687.85C1917.47 3687.83 1917.48 3687.84 1917.47 3687.83C1917.46 3687.82 1917.46 3687.82 1917.45 3687.81L1917.41 3687.79C1917.4 3687.78 1917.4 3687.78 1917.4 3687.77C1917.37 3687.75 1917.4 3687.78 1917.38 3687.76C1917.38 3687.76 1917.38 3687.76 1917.38 3687.76C1917.37 3687.75 1917.37 3687.75 1917.37 3687.75C1917.37 3687.75 1917.36 3687.75 1917.36 3687.75C1917.35 3687.74 1917.36 3687.75 1917.35 3687.74L1917.31 3687.71C1917.27 3687.68 1917.32 3687.71 1917.29 3687.68C1917.26 3687.67 1917.29 3687.69 1917.27 3687.67C1917.26 3687.66 1917.28 3687.68 1917.26 3687.67C1917.26 3687.66 1917.26 3687.67 1917.26 3687.66C1917.23 3687.64 1917.26 3687.66 1917.23 3687.64L1917.22 3687.63C1917.22 3687.63 1917.22 3687.63 1917.22 3687.63C1917.21 3687.62 1917.21 3687.62 1917.2 3687.62C1917.19 3687.61 1917.19 3687.61 1917.18 3687.6C1917.17 3687.59 1917.16 3687.58 1917.16 3687.58C1917.14 3687.57 1917.16 3687.58 1917.14 3687.57C1917.14 3687.57 1917.14 3687.57 1917.14 3687.57C1917.14 3687.57 1917.14 3687.57 1917.14 3687.57C1917.13 3687.56 1917.15 3687.57 1917.13 3687.56C1917.13 3687.56 1917.13 3687.56 1917.13 3687.56C1917.12 3687.55 1917.13 3687.56 1917.12 3687.55C1917.12 3687.55 1917.12 3687.55 1917.12 3687.55C1917.12 3687.55 1917.12 3687.55 1917.12 3687.55C1917.12 3687.55 1917.11 3687.55 1917.11 3687.55C1917.1 3687.54 1917.11 3687.55 1917.1 3687.54C1917.1 3687.54 1917.1 3687.54 1917.1 3687.53C1917.1 3687.53 1917.1 3687.53 1917.1 3687.53C1917.09 3687.53 1917.1 3687.54 1917.09 3687.53C1917.07 3687.51 1917.08 3687.52 1917.06 3687.5C1917.04 3687.48 1916.95 3687.42 1916.95 3687.42C1916.93 3687.4 1916.91 3687.38 1916.9 3687.37C1916.89 3687.36 1916.89 3687.36 1916.88 3687.36C1916.88 3687.36 1916.88 3687.36 1916.88 3687.36H1916.88C1916.66 3687.18 1916.63 3686.87 1916.8 3686.65C1916.97 3686.43 1917.29 3686.4 1917.51 3686.57L1917.51 3686.58C1917.52 3686.59 1917.5 3686.57 1917.53 3686.59C1917.57 3686.62 1917.53 3686.59 1917.58 3686.63C1917.61 3686.65 1917.58 3686.63 1917.6 3686.65L1917.61 3686.66L1917.61 3686.66L1917.61 3686.66L1917.62 3686.66L1917.62 3686.66L1917.62 3686.66L1917.62 3686.66C1917.63 3686.67 1917.62 3686.67 1917.63 3686.67C1917.66 3686.7 1917.62 3686.66 1917.65 3686.69C1917.66 3686.69 1917.66 3686.7 1917.66 3686.7C1917.66 3686.7 1917.67 3686.7 1917.67 3686.7L1917.68 3686.71C1917.68 3686.72 1917.68 3686.71 1917.69 3686.72C1917.68 3686.72 1917.68 3686.72 1917.69 3686.72C1917.69 3686.72 1917.69 3686.72 1917.69 3686.72C1917.69 3686.72 1917.69 3686.72 1917.69 3686.73L1917.7 3686.73L1917.71 3686.74L1917.71 3686.74L1917.73 3686.75C1917.73 3686.75 1917.73 3686.75 1917.73 3686.76C1917.74 3686.76 1917.73 3686.75 1917.74 3686.76C1917.74 3686.76 1917.74 3686.76 1917.74 3686.76C1917.74 3686.76 1917.74 3686.76 1917.74 3686.76C1917.76 3686.77 1917.73 3686.76 1917.75 3686.77L1917.75 3686.77C1917.75 3686.77 1917.75 3686.77 1917.76 3686.78C1917.76 3686.78 1917.76 3686.78 1917.76 3686.78L1917.78 3686.8C1917.79 3686.8 1917.8 3686.81 1917.81 3686.82C1917.81 3686.82 1917.85 3686.85 1917.86 3686.86C1917.87 3686.86 1917.86 3686.86 1917.87 3686.87C1917.89 3686.88 1917.87 3686.87 1917.88 3686.88C1917.89 3686.88 1917.89 3686.88 1917.9 3686.89C1917.9 3686.89 1917.91 3686.9 1917.91 3686.9C1917.91 3686.9 1917.91 3686.9 1917.91 3686.9C1917.92 3686.91 1917.93 3686.92 1917.94 3686.93L1917.97 3686.95C1917.98 3686.95 1917.98 3686.95 1917.98 3686.96C1917.99 3686.96 1917.99 3686.96 1917.99 3686.96C1917.99 3686.96 1917.99 3686.97 1918 3686.97C1918 3686.97 1918 3686.97 1918 3686.97C1918 3686.97 1918 3686.97 1918 3686.97C1918 3686.97 1918.01 3686.98 1918.01 3686.98C1918.02 3686.98 1918.01 3686.98 1918.02 3686.98L1918.04 3687C1918.04 3687.01 1918.04 3687.01 1918.05 3687.01C1918.05 3687.01 1918.05 3687.01 1918.05 3687.01C1918.05 3687.01 1918.05 3687.01 1918.05 3687.01L1918.06 3687.02C1918.07 3687.02 1918.07 3687.02 1918.07 3687.03L1918.08 3687.03C1918.08 3687.03 1918.08 3687.04 1918.08 3687.04L1918.09 3687.04C1918.09 3687.05 1918.09 3687.05 1918.1 3687.05L1918.11 3687.06C1918.12 3687.07 1918.18 3687.12 1918.19 3687.13C1918.2 3687.13 1918.27 3687.19 1918.28 3687.2C1918.29 3687.21 1918.29 3687.2 1918.3 3687.21C1918.32 3687.23 1918.3 3687.21 1918.31 3687.22C1918.32 3687.23 1918.32 3687.23 1918.33 3687.23C1918.33 3687.23 1918.33 3687.24 1918.33 3687.24C1918.33 3687.24 1918.34 3687.24 1918.34 3687.24C1918.34 3687.25 1918.34 3687.25 1918.35 3687.25C1918.35 3687.25 1918.35 3687.25 1918.35 3687.26C1918.36 3687.26 1918.36 3687.26 1918.36 3687.26C1918.36 3687.26 1918.36 3687.26 1918.37 3687.27C1918.37 3687.27 1918.37 3687.27 1918.37 3687.27C1918.41 3687.3 1918.39 3687.28 1918.42 3687.31C1918.44 3687.32 1918.46 3687.34 1918.47 3687.35C1918.49 3687.36 1918.56 3687.42 1918.58 3687.44L1918.58 3687.44C1918.76 3687.24 1919.01 3686.97 1919.3 3686.66C1919.93 3685.98 1920.77 3685.07 1921.64 3684.17Z" fill="currentColor" /> </g></symbol>
+</svg>
+<script>
+/* CricHeroes icon loader (ch-master): <i class="ic" data-ic="slug" data-s="20" data-t="Stroke"></i> -> sprite symbol */
+window.CHIcons = { hydrate: function (root) {
+  (root || document).querySelectorAll('i.ic[data-ic]:not([data-done])').forEach(function (el) {
+    var s = el.dataset.s || '20', t = el.dataset.t || 'Stroke', id = 'ic-' + el.dataset.ic + '-' + t + '-' + s;
+    if (!document.getElementById(id)) { console.warn('CHIcons: not embedded', id); return; }
+    el.dataset.done = '1';
+    el.setAttribute('aria-hidden', 'true');
+    if (!el.style.width) { el.style.width = s + 'px'; el.style.height = s + 'px'; }
+    el.innerHTML = '<svg width="100%" height="100%" focusable="false"><use href="#' + id + '"/></svg>';
+  });
+} };
+document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', function () { CHIcons.hydrate(); }) : CHIcons.hydrate();
+</script><!-- ch-icons:end -->
+<main class="rv" id="main">
+  <div class="rv__bar">
+    <span class="rv__brand">Blog blocks · v3</span>
+    <nav class="rv__jump" aria-label="Blocks"><a href="#scoring">Scoring</a><a href="#quiz">Quiz</a><a href="#stream">Streaming</a></nav>
+    <div class="rv__seg" role="group" aria-label="Theme">
+      <button type="button" data-theme-set="light" aria-pressed="true">Light</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+  <header class="rv__intro">
+    <h1 class="rv__title">Blog blocks</h1>
+    <p class="rv__lede">Four options for each block, each with its own design and layout. Switch between light and dark at the top: the blocks follow the blog's theme. Every option is shown inside an article, the way readers will see it. <b>Download</b> gives the block's ready-to-paste code and a demo&nbsp;page.</p>
+  </header>
+
+  <!-- ============================== 1 · SCORING ============================== -->
+  <section class="rv__sec" id="scoring" aria-labelledby="s1">
+    <div class="rv__side">
+      <span class="rv__num">Block 1</span>
+      <h2 class="rv__name" id="s1">Scoring card</h2>
+      <p class="rv__note">Replaces the grey "Score all your matches" block. <b>Job:</b> get readers to score their next match in the app. Button: "Start scoring".</p>
+      <ul class="rv__toc">
+        <li><a href="#s1a"><b>A</b>Scorecard beside the copy</a></li>
+        <li><a href="#s1b"><b>B</b>Big number</a></li>
+        <li><a href="#s1c"><b>C</b>This over, centred</a></li>
+        <li><a href="#s1d"><b>D</b>Scoring keypad</a></li>
+      </ul>
+    </div>
+    <div class="rv__opts">
+
+      <article class="rv__opt" id="s1a">
+        <div class="rv__opthead"><span class="rv__tag">Option A</span><h3 class="rv__optname">Scorecard beside the copy</h3><a class="rv__dl" href="downloads/scoring-option-a.zip" download>Download<i class="ic" data-ic="download" data-s="16"></i></a>
+          <p class="rv__optidea">A live scorecard shows what scoring looks like. Teal tint with one parabola. Tablet and phone: the scorecard moves under the&nbsp;copy.</p></div>
+        <div class="rv__article">
+          <p>Net run rate decides more league tables than most teams expect. Two sides on the same points are split by how fast they scored and how fast they&nbsp;conceded.</p>
+          <aside class="chb chb-1a" aria-labelledby="t1a">
+            <img class="chb-1a__arc chb-only-light" src="ds/parabola-green-light.svg" alt="" width="1920" height="1080">
+            <img class="chb-1a__arc chb-only-dark" src="ds/parabola-green-dark.svg" alt="" width="1920" height="1080">
+            <div>
+              <p class="chb-eyebrow">Ball-by-ball scoring</p>
+              <h4 class="chb-h" id="t1a">Score all your matches for&nbsp;free</h4>
+              <ul class="chb-1a__list">
+                <li><i class="ic" data-ic="tick-mark" data-s="20"></i>A live scorecard for every&nbsp;ball</li>
+                <li><i class="ic" data-ic="tick-mark" data-s="20"></i>Player stats after every&nbsp;match</li>
+                <li><i class="ic" data-ic="tick-mark" data-s="20"></i>Your team's history in one&nbsp;place</li>
+              </ul>
+              <div class="chb-foot">
+                <a class="chb-btn" href="https://crhero.link/blog/RVjr" target="_blank" rel="noopener">Start scoring<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
+                <p class="chb-proof">49M+ cricketers score with&nbsp;CricHeroes</p>
+              </div>
+            </div>
+            <div class="chb-sc" aria-hidden="true">
+              <div class="chb-sc__top"><span class="chb-sc__team">Royal Strikers</span><span class="chb-live">Live</span></div>
+              <div class="chb-sc__score"><span class="chb-sc__runs">142/3</span><span class="chb-sc__ov">16.2 overs</span></div>
+              <div class="chb-sc__need">Need 28 off 22 balls</div>
+              <div class="chb-sc__bat"><div><span>Amit *</span><span>58 (41)</span></div><div><span>Rahul</span><span>31 (22)</span></div></div>
+              <div class="chb-sc__lbl">This over</div>
+              <div class="chb-sc__balls"><span class="chb-ball">1</span><span class="chb-ball chb-ball--bd">4</span><span class="chb-ball">0</span><span class="chb-ball chb-ball--bd">6</span><span class="chb-ball chb-ball--w">W</span><span class="chb-ball">2</span></div>
+            </div>
+          </aside>
+          <p>The calculator above does the maths for one match. Over a season, the app keeps every score in one place, so your net run rate is always up to&nbsp;date.</p>
+        </div>
+      </article>
+
+      <article class="rv__opt" id="s1b">
+        <div class="rv__opthead"><span class="rv__tag">Option B</span><h3 class="rv__optname">Big number</h3><a class="rv__dl" href="downloads/scoring-option-b.zip" download>Download<i class="ic" data-ic="download" data-s="16"></i></a>
+          <p class="rv__optidea">The 49M+ stat leads in a teal panel; copy and button sit in one row, so the block stays short in the article. Tablet and phone: the stat becomes a strip on&nbsp;top.</p></div>
+        <div class="rv__article">
+          <p>Net run rate decides more league tables than most teams expect. Two sides on the same points are split by how fast they scored and how fast they&nbsp;conceded.</p>
+          <aside class="chb chb-1b" aria-labelledby="t1b">
+            <div class="chb-1b__stat"><span class="chb-1b__num">49M+</span><span class="chb-1b__lbl">cricketers score their matches with&nbsp;CricHeroes</span></div>
+            <div class="chb-1b__body">
+              <p class="chb-eyebrow">Ball-by-ball scoring</p>
+              <h4 class="chb-h" id="t1b">Score all your matches for&nbsp;free</h4>
+              <p class="chb-p">Live scorecards, player stats and your team's history, all in one&nbsp;app.</p>
+            </div>
+            <a class="chb-btn" href="https://crhero.link/blog/RVjr" target="_blank" rel="noopener">Start scoring<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
+          </aside>
+          <p>The calculator above does the maths for one match. Over a season, the app keeps every score in one place, so your net run rate is always up to&nbsp;date.</p>
+        </div>
+      </article>
+
+      <article class="rv__opt" id="s1c">
+        <div class="rv__opthead"><span class="rv__tag">Option C</span><h3 class="rv__optname">This over, centred</h3><a class="rv__dl" href="downloads/scoring-option-c.zip" download>Download<i class="ic" data-ic="download" data-s="16"></i></a>
+          <p class="rv__optidea">Dark surface, everything centred. Six balls of an over lead, in scorecard colours, then the title and button. The same on every screen, the balls just get&nbsp;smaller.</p></div>
+        <div class="rv__article">
+          <p>Net run rate decides more league tables than most teams expect. Two sides on the same points are split by how fast they scored and how fast they&nbsp;conceded.</p>
+          <aside class="chb chb-1c chb-darkbox" aria-labelledby="t1c">
+            <div class="chb-1c__over" aria-hidden="true">
+              <div class="chb-1c__balls"><span class="chb-ball">1</span><span class="chb-ball chb-ball--bd">4</span><span class="chb-ball">0</span><span class="chb-ball chb-ball--bd">6</span><span class="chb-ball chb-ball--w">W</span><span class="chb-ball">2</span></div>
+              <span class="chb-1c__lbl">This over · 13 runs</span>
+            </div>
+            <p class="chb-eyebrow">Ball-by-ball scoring</p>
+            <h4 class="chb-h" id="t1c">Score every ball of every match for&nbsp;free</h4>
+            <p class="chb-p">A live scorecard, player stats and match history, ready the moment the last ball is&nbsp;bowled.</p>
+            <div class="chb-foot">
+              <a class="chb-btn" href="https://crhero.link/blog/RVjr" target="_blank" rel="noopener">Start scoring<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
+              <p class="chb-proof">49M+ cricketers score with&nbsp;CricHeroes</p>
+            </div>
+          </aside>
+          <p>The calculator above does the maths for one match. Over a season, the app keeps every score in one place, so your net run rate is always up to&nbsp;date.</p>
+        </div>
+      </article>
+
+      <article class="rv__opt" id="s1d">
+        <div class="rv__opthead"><span class="rv__tag">Option D</span><h3 class="rv__optname">Scoring keypad</h3><a class="rv__dl" href="downloads/scoring-option-d.zip" download>Download<i class="ic" data-ic="download" data-s="16"></i></a>
+          <p class="rv__optidea">A phone with the scoring keys rises from the bottom edge, showing how easy one ball is to score. Tablet and phone: the phone sits under the copy, still cut by the&nbsp;edge.</p></div>
+        <div class="rv__article">
+          <p>Net run rate decides more league tables than most teams expect. Two sides on the same points are split by how fast they scored and how fast they&nbsp;conceded.</p>
+          <aside class="chb chb-1d" aria-labelledby="t1d">
+            <div class="chb-1d__copy">
+              <p class="chb-eyebrow">Ball-by-ball scoring</p>
+              <h4 class="chb-h" id="t1d">Score all your matches for&nbsp;free</h4>
+              <p class="chb-p">One tap a ball. Runs, extras and wickets add up on their own, and the scorecard updates live for everyone&nbsp;watching.</p>
+              <div class="chb-foot">
+                <a class="chb-btn" href="https://crhero.link/blog/RVjr" target="_blank" rel="noopener">Start scoring<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
+                <p class="chb-proof">49M+ cricketers score with&nbsp;CricHeroes</p>
+              </div>
+            </div>
+            <div class="chb-phone" aria-hidden="true">
+              <div class="chb-phone__notch"></div>
+              <div class="chb-phone__teams">Royal Strikers v Thunder XI</div>
+              <div class="chb-phone__score"><b>142/3</b><span>16.2 ov</span></div>
+              <div class="chb-keys">
+                <span class="chb-key">0</span><span class="chb-key">1</span><span class="chb-key">2</span>
+                <span class="chb-key">3</span><span class="chb-key chb-key--bd">4</span><span class="chb-key chb-key--bd">6</span>
+                <span class="chb-key chb-key--x">Wd</span><span class="chb-key chb-key--x">NB</span><span class="chb-key chb-key--w">W</span>
+              </div>
+            </div>
+          </aside>
+          <p>The calculator above does the maths for one match. Over a season, the app keeps every score in one place, so your net run rate is always up to&nbsp;date.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================== 2 · QUIZ ============================== -->
+  <section class="rv__sec" id="quiz" aria-labelledby="s2">
+    <div class="rv__side">
+      <span class="rv__num">Block 2</span>
+      <h2 class="rv__name" id="s2">Quiz card</h2>
+      <p class="rv__note">Replaces "Are you a cricket expert?". <b>Job:</b> send readers to the full quiz. Button: "Take the full quiz". Every option can be closed with the cross. <b>Try it:</b> drag and check in A, make the call in B, pick an answer in&nbsp;C.</p>
+      <ul class="rv__toc">
+        <li><a href="#s2a"><b>A</b>Guess on the pitch</a></li>
+        <li><a href="#s2b"><b>B</b>You're the umpire</a></li>
+        <li><a href="#s2c"><b>C</b>Quiz of the day ticket</a></li>
+        <li><a href="#s2d"><b>D</b>Certificate first</a></li>
+      </ul>
+    </div>
+    <div class="rv__opts">
+
+      <article class="rv__opt" id="s2a">
+        <div class="rv__opthead"><span class="rv__tag">Option A</span><h3 class="rv__optname">Guess on the pitch</h3><a class="rv__dl" href="downloads/quiz-option-a.zip" download>Download<i class="ic" data-ic="download" data-s="16"></i></a>
+          <p class="rv__optidea">Readers drag a ball along a pitch to guess its length, then check. A game, not a form, on a light teal tint. Phones: the scale shows every second&nbsp;number.</p></div>
+        <div class="rv__article">
+          <p>Most fans know the big records. Fewer know the small print of the Laws, which is where most arguments in club cricket&nbsp;start.</p>
+          <aside class="chb chb-qa chb-quiz" aria-labelledby="q2a">
+            <div class="chb-qa__top">
+              <span class="chb-badge"><i class="ic" data-ic="leather-ball" data-s="24"></i></span>
+              <div>
+                <p class="chb-eyebrow">Cricket quiz · guess the&nbsp;length</p>
+                <h4 class="chb-q" id="q2a">How long is a cricket pitch, from stump to&nbsp;stump?</h4>
+                <p class="chb-hint">Drag the ball to your guess, then check&nbsp;it.</p>
+              </div>
+            </div>
+            <div class="chb-qa__read" aria-hidden="true"><span class="chb-qa__num">19</span><span class="chb-qa__unit">yards</span></div>
+            <div class="chb-qa__pitch">
+              <span class="chb-qa__crease" style="left: var(--sp-16)" aria-hidden="true"></span><span class="chb-qa__crease" style="right: var(--sp-16)" aria-hidden="true"></span>
+              <input class="chb-range" type="range" min="16" max="26" step="1" value="19" aria-label="Your guess, in yards" aria-valuetext="19 yards">
+              <div class="chb-qa__ticks" aria-hidden="true"><span style="left: 0.0%">16</span><span style="left: 10.0%">17</span><span style="left: 20.0%">18</span><span style="left: 30.0%">19</span><span style="left: 40.0%">20</span><span style="left: 50.0%">21</span><span class="is-key" style="left: 60.0%">22</span><span style="left: 70.0%">23</span><span style="left: 80.0%">24</span><span style="left: 90.0%">25</span><span style="left: 100.0%">26</span></div>
+            </div>
+            <p class="chb-msg" aria-live="polite"></p>
+            <div class="chb-foot">
+              <button type="button" class="chb-btn chb-btn--grey chb-qa__check">Check my guess</button>
+              <a class="chb-btn" href="https://blog.cricheroes.com/cricket-quiz/" target="_blank" rel="noopener">Take the full quiz<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
+            </div>
+            <button type="button" class="chb-x" aria-label="Close the quiz card"><i class="ic" data-ic="close-without-circle" data-s="20"></i></button>
+          </aside>
+          <button type="button" class="rv__again">Show the quiz card again</button>
+          <p>A few minutes, a score at the end, and a certificate you can share with your&nbsp;team.</p>
+        </div>
+      </article>
+
+      <article class="rv__opt" id="s2b">
+        <div class="rv__opthead"><span class="rv__tag">Option B</span><h3 class="rv__optname">You're the umpire</h3><a class="rv__dl" href="downloads/quiz-option-b.zip" download>Download<i class="ic" data-ic="download" data-s="16"></i></a>
+          <p class="rv__optidea">A real match moment on a deep teal panel, then two big calls: Out or Not out. Reads like a decision, not a test. The same stack on every&nbsp;screen.</p></div>
+        <div class="rv__article">
+          <p>Most fans know the big records. Fewer know the small print of the Laws, which is where most arguments in club cricket&nbsp;start.</p>
+          <aside class="chb chb-qb chb-quiz" aria-labelledby="q2b" data-ok="Right call: not out. A ball that hits the pad outside off stump while the batter plays a shot can't be LBW." data-no="Not this time: it's not out. A ball that hits the pad outside off stump while the batter plays a shot can't be LBW.">
+            <div class="chb-qb__top">
+              <p class="chb-eyebrow">Cricket quiz · you're the&nbsp;umpire</p>
+              <p class="chb-qb__scene">The ball hits the batter's pad outside the line of off stump. They were playing a&nbsp;shot.</p>
+              <h4 class="chb-qb__ask" id="q2b">Out or not&nbsp;out?</h4>
+            </div>
+            <div class="chb-qb__bottom">
+              <ul class="chb-qb__calls" role="list">
+                <li><button type="button" class="chb-opt" data-right="false"><i class="ic chb-no" data-ic="close-without-circle" data-s="20"></i><i class="ic chb-ok" data-ic="tick-mark" data-s="20"></i>Out</button></li>
+                <li><button type="button" class="chb-opt" data-right="true"><i class="ic chb-no" data-ic="close-without-circle" data-s="20"></i><i class="ic chb-ok" data-ic="tick-mark" data-s="20"></i>Not out</button></li>
+              </ul>
+              <p class="chb-msg" aria-live="polite"></p>
+              <div class="chb-foot"><a class="chb-btn" href="https://blog.cricheroes.com/cricket-quiz/" target="_blank" rel="noopener">Take the full quiz<i class="ic" data-ic="right-arrow" data-s="20"></i></a><p class="chb-proof">Earn a certificate of&nbsp;expertise</p></div>
+            </div>
+            <button type="button" class="chb-x" aria-label="Close the quiz card"><i class="ic" data-ic="close-without-circle" data-s="20"></i></button>
+          </aside>
+          <button type="button" class="rv__again">Show the quiz card again</button>
+          <p>A few minutes, a score at the end, and a certificate you can share with your&nbsp;team.</p>
+        </div>
+      </article>
+
+      <article class="rv__opt" id="s2c">
+        <div class="rv__opthead"><span class="rv__tag">Option C</span><h3 class="rv__optname">Quiz of the day ticket</h3><a class="rv__dl" href="downloads/quiz-option-c.zip" download>Download<i class="ic" data-ic="download" data-s="16"></i></a>
+          <p class="rv__optidea">Shaped like a match ticket: a torn stub with today's date, and one question with three answer chips. A new question each day gives readers a reason to come back. Phones: the stub becomes a strip on&nbsp;top.</p></div>
+        <div class="rv__article">
+          <p>Most fans know the big records. Fewer know the small print of the Laws, which is where most arguments in club cricket&nbsp;start.</p>
+          <aside class="chb chb-qc chb-quiz" aria-labelledby="q2c" data-ok="That’s right: three wickets in three balls is a hat-trick." data-no="Not quite: three wickets in three balls is a hat-trick.">
+            <div class="chb-qc__stub">
+              <p class="chb-eyebrow">Quiz of the day</p>
+              <span class="chb-qc__day">15</span><span class="chb-qc__mon">Dec</span>
+            </div>
+            <div class="chb-qc__main">
+              <h4 class="chb-q" id="q2c">What do you call three wickets in three balls by the same&nbsp;bowler?</h4>
+              <ul class="chb-qc__chips" role="list">
+                <li><button type="button" class="chb-opt" data-right="false"><i class="ic chb-no" data-ic="close-without-circle" data-s="20"></i><i class="ic chb-ok" data-ic="tick-mark" data-s="20"></i>A maiden</button></li>
+                <li><button type="button" class="chb-opt" data-right="true"><i class="ic chb-no" data-ic="close-without-circle" data-s="20"></i><i class="ic chb-ok" data-ic="tick-mark" data-s="20"></i>A hat-trick</button></li>
+                <li><button type="button" class="chb-opt" data-right="false"><i class="ic chb-no" data-ic="close-without-circle" data-s="20"></i><i class="ic chb-ok" data-ic="tick-mark" data-s="20"></i>A triple wicket</button></li>
+              </ul>
+              <p class="chb-msg" aria-live="polite"></p>
+              <div class="chb-foot"><a class="chb-btn" href="https://blog.cricheroes.com/cricket-quiz/" target="_blank" rel="noopener">Take the full quiz<i class="ic" data-ic="right-arrow" data-s="20"></i></a><p class="chb-proof">Earn a certificate of&nbsp;expertise</p></div>
+            </div>
+            <button type="button" class="chb-x" aria-label="Close the quiz card"><i class="ic" data-ic="close-without-circle" data-s="20"></i></button>
+          </aside>
+          <button type="button" class="rv__again">Show the quiz card again</button>
+          <p>A few minutes, a score at the end, and a certificate you can share with your&nbsp;team.</p>
+        </div>
+      </article>
+
+      <article class="rv__opt" id="s2d">
+        <div class="rv__opthead"><span class="rv__tag">Option D</span><h3 class="rv__optname">Certificate first</h3><a class="rv__dl" href="downloads/quiz-option-d.zip" download>Download<i class="ic" data-ic="download" data-s="16"></i></a>
+          <p class="rv__optidea">No question here: the reward leads. On the dark surface, a tilted white certificate shows what readers take away, beside a short list and the button. Tablet and phone: the certificate sits under the&nbsp;copy.</p></div>
+        <div class="rv__article">
+          <p>Most fans know the big records. Fewer know the small print of the Laws, which is where most arguments in club cricket&nbsp;start.</p>
+          <aside class="chb chb-2d chb-quiz chb-darkbox" aria-labelledby="q2d">
+            <div>
+              <p class="chb-eyebrow">Cricket quiz</p>
+              <h4 class="chb-h" id="q2d">Are you a cricket&nbsp;expert?</h4>
+              <ul class="chb-2d__list">
+                <li><span class="chb-badge"><i class="ic" data-ic="leather-ball" data-s="20"></i></span>Questions on the Laws, records and&nbsp;players</li>
+                <li><span class="chb-badge"><i class="ic" data-ic="award" data-s="20"></i></span>A certificate with your&nbsp;score</li>
+                <li><span class="chb-badge"><i class="ic" data-ic="share" data-s="20"></i></span>Share it with your&nbsp;team</li>
+              </ul>
+              <div class="chb-foot">
+                <a class="chb-btn" href="https://blog.cricheroes.com/cricket-quiz/" target="_blank" rel="noopener">Take the quiz<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
+              </div>
+            </div>
+            <div class="chb-cert" aria-hidden="true">
+              <div class="chb-cert__in">
+                <span class="chb-badge"><i class="ic" data-ic="award" data-s="32"></i></span>
+                <span class="chb-cert__t">Certificate of expertise</span>
+                <span class="chb-cert__s">CricHeroes cricket quiz</span>
+                <span class="chb-cert__name">Your name</span>
+                <span class="chb-cert__foot"><span>Score 9/10</span><span>15 Dec 2026</span></span>
+              </div>
+            </div>
+            <button type="button" class="chb-x" aria-label="Close the quiz card"><i class="ic" data-ic="close-without-circle" data-s="20"></i></button>
+          </aside>
+          <button type="button" class="rv__again">Show the quiz card again</button>
+          <p>A few minutes, a score at the end, and a certificate you can share with your&nbsp;team.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================== 3 · STREAMING ============================== -->
+  <section class="rv__sec" id="stream" aria-labelledby="s3">
+    <div class="rv__side">
+      <span class="rv__num">Block 3</span>
+      <h2 class="rv__name" id="s3">Streaming card</h2>
+      <p class="rv__note">Replaces the red-to-black block. <b>Job:</b> get readers to stream their match. Button: "Start streaming". <b>Picture:</b> A, B and D show a live match photo (a local match in Mumbai, free from Pexels). The slot also takes a short, silent, looping clip; a frame from a real CricHeroes stream would be best for&nbsp;launch.</p>
+      <ul class="rv__toc">
+        <li><a href="#s3a"><b>A</b>Video beside the copy</a></li>
+        <li><a href="#s3b"><b>B</b>Full video card</a></li>
+        <li><a href="#s3c"><b>C</b>Three steps</a></li>
+        <li><a href="#s3d"><b>D</b>Wide shot, score on screen</a></li>
+      </ul>
+    </div>
+    <div class="rv__opts">
+
+      <article class="rv__opt" id="s3a">
+        <div class="rv__opthead"><span class="rv__tag">Option A</span><h3 class="rv__optname">Video beside the copy</h3><a class="rv__dl" href="downloads/streaming-option-a.zip" download>Download<i class="ic" data-ic="download" data-s="16"></i></a>
+          <p class="rv__optidea">The video with a Live chip, play button and the score on screen, beside the copy on the DS dark gradient. Tablet and phone: the video sits on&nbsp;top.</p></div>
+        <div class="rv__article">
+          <p>Not everyone can make it to the ground. Parents, friends and players on the bench still want to see every&nbsp;ball.</p>
+          <aside class="chb chb-3a chb-darkbox" aria-labelledby="t3a">
+            <div class="chb-media" aria-hidden="true">
+              <span class="chb-media__pitch"></span>
+              <span class="chb-live">Live</span>
+              <span class="chb-media__play"><i class="ic" data-ic="play" data-s="24" data-t="Solid"></i></span>
+              <span class="chb-bug"><span><b>RS 142/3</b> · 16.2 ov</span><span>Need 28 off 22</span></span>
+            </div>
+            <div>
+              <p class="chb-eyebrow">CricHeroes Stream</p>
+              <h4 class="chb-h" id="t3a">Stream your matches&nbsp;live</h4>
+              <p class="chb-p">Go live from your phone with the score on screen, so family and friends can watch every ball from&nbsp;anywhere.</p>
+              <div class="chb-foot"><a class="chb-btn" href="https://crhero.link/blog/RVjr" target="_blank" rel="noopener">Start streaming<i class="ic" data-ic="right-arrow" data-s="20"></i></a></div>
+            </div>
+          </aside>
+          <p>A stream also keeps the match for later, so the team can watch the big moments&nbsp;again.</p>
+        </div>
+      </article>
+
+      <article class="rv__opt" id="s3b">
+        <div class="rv__opthead"><span class="rv__tag">Option B</span><h3 class="rv__optname">Full video card</h3><a class="rv__dl" href="downloads/streaming-option-b.zip" download>Download<i class="ic" data-ic="download" data-s="16"></i></a>
+          <p class="rv__optidea">The video fills the whole block and the copy sits over a dark fade at the bottom. The most eye-catching option; it needs good footage. Phones: a taller 3:4&nbsp;frame.</p></div>
+        <div class="rv__article">
+          <p>Not everyone can make it to the ground. Parents, friends and players on the bench still want to see every&nbsp;ball.</p>
+          <aside class="chb chb-3b chb-darkbox" aria-labelledby="t3b">
+            <div class="chb-media">
+              <span class="chb-media__pitch" aria-hidden="true"></span>
+              <span class="chb-live" aria-hidden="true">Live</span>
+              <span class="chb-media__play" aria-hidden="true"><i class="ic" data-ic="play" data-s="24" data-t="Solid"></i></span>
+              <span class="chb-3b__scrim" aria-hidden="true"></span>
+              <div class="chb-3b__copy">
+                <div>
+                  <p class="chb-eyebrow">CricHeroes Stream</p>
+                  <h4 class="chb-h" id="t3b">Stream your matches&nbsp;live</h4>
+                  <p class="chb-p">Go live from your phone, with the score on screen, for everyone who can't make it to the&nbsp;ground.</p>
+                </div>
+                <a class="chb-btn" href="https://crhero.link/blog/RVjr" target="_blank" rel="noopener">Start streaming<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
+              </div>
+            </div>
+          </aside>
+          <p>A stream also keeps the match for later, so the team can watch the big moments&nbsp;again.</p>
+        </div>
+      </article>
+
+      <article class="rv__opt" id="s3c">
+        <div class="rv__opthead"><span class="rv__tag">Option C</span><h3 class="rv__optname">Three steps</h3><a class="rv__dl" href="downloads/streaming-option-c.zip" download>Download<i class="ic" data-ic="download" data-s="16"></i></a>
+          <p class="rv__optidea">No picture: it shows how simple going live is, in three steps, on light grey with white step cards. Tablet and phone: the steps stack into a list and the button moves to the&nbsp;end.</p></div>
+        <div class="rv__article">
+          <p>Not everyone can make it to the ground. Parents, friends and players on the bench still want to see every&nbsp;ball.</p>
+          <aside class="chb chb-3c" aria-labelledby="t3c">
+            <div class="chb-3c__head">
+              <div>
+                <p class="chb-eyebrow">CricHeroes Stream</p>
+                <h4 class="chb-h" id="t3c">Stream your matches&nbsp;live</h4>
+              </div>
+              <a class="chb-btn" href="https://crhero.link/blog/RVjr" target="_blank" rel="noopener">Start streaming<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
+            </div>
+            <ol class="chb-3c__steps">
+              <li><div class="chb-3c__top"><span class="chb-badge"><i class="ic" data-ic="camera" data-s="24"></i></span><span class="chb-3c__n">Step 1</span></div>
+                <div><p class="chb-3c__t">Set up your phone</p><p class="chb-3c__d">Put it behind the bowler's arm, on a&nbsp;stand.</p></div></li>
+              <li><div class="chb-3c__top"><span class="chb-badge"><i class="ic" data-ic="live" data-s="24"></i></span><span class="chb-3c__n">Step 2</span></div>
+                <div><p class="chb-3c__t">Go live</p><p class="chb-3c__d">The score shows on screen as you&nbsp;score.</p></div></li>
+              <li><div class="chb-3c__top"><span class="chb-badge"><i class="ic" data-ic="share" data-s="24"></i></span><span class="chb-3c__n">Step 3</span></div>
+                <div><p class="chb-3c__t">Share the link</p><p class="chb-3c__d">Family and friends watch from&nbsp;anywhere.</p></div></li>
+            </ol>
+          </aside>
+          <p>A stream also keeps the match for later, so the team can watch the big moments&nbsp;again.</p>
+        </div>
+      </article>
+
+      <article class="rv__opt" id="s3d">
+        <div class="rv__opthead"><span class="rv__tag">Option D</span><h3 class="rv__optname">Wide shot, score on screen</h3><a class="rv__dl" href="downloads/streaming-option-d.zip" download>Download<i class="ic" data-ic="download" data-s="16"></i></a>
+          <p class="rv__optidea">A wide video strip across the top with a broadcast-style score bar, and the copy centred below on a light teal tint. Phones: a 16:9 strip and a shorter score&nbsp;bar.</p></div>
+        <div class="rv__article">
+          <p>Not everyone can make it to the ground. Parents, friends and players on the bench still want to see every&nbsp;ball.</p>
+          <aside class="chb chb-3d" aria-labelledby="t3d">
+            <div class="chb-media" aria-hidden="true">
+              <span class="chb-media__pitch"></span>
+              <span class="chb-live">Live</span>
+              <span class="chb-3d__bug"><span class="t">RS v TT</span><span class="s">142/3 <small>16.2 ov</small></span><span class="n">Need 28 off 22</span></span>
+            </div>
+            <div class="chb-3d__copy">
+              <p class="chb-eyebrow">CricHeroes Stream</p>
+              <h4 class="chb-h" id="t3d">Your match, live, with the score on&nbsp;screen</h4>
+              <p class="chb-p">Go live from your phone. The score updates as you score, so everyone watching knows what's needed off every&nbsp;ball.</p>
+              <a class="chb-btn" href="https://crhero.link/blog/RVjr" target="_blank" rel="noopener">Start streaming<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
+            </div>
+          </aside>
+          <p>A stream also keeps the match for later, so the team can watch the big moments&nbsp;again.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+<script>
+  /* Theme: same switch as the blog (data-theme on <html>). ?theme=dark opens the page in dark. */
+  (function () {
+    var root = document.documentElement, btns = document.querySelectorAll('[data-theme-set]');
+    function set(t) {
+      if (t === 'dark') root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.themeSet === t)); });
+      try { var u = new URL(location.href); if (t === 'dark') u.searchParams.set('theme', 'dark'); else u.searchParams.delete('theme'); history.replaceState(null, '', u); } catch (e) {} /* some previews block this */
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.themeSet); }); });
+    var start = 'light'; try { start = new URLSearchParams(location.search).get('theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}
+    set(start);
+  })();
+</script>
+<script>
+
+  /* Quiz blocks: the answer shows straight away and the buttons lock. Close hides the block
+     (the live block should remember this for the visit; the developers decide how). */
+  document.querySelectorAll('.chb-quiz').forEach(function (card) {
+    var msg = card.querySelector('.chb-msg'), opts = card.querySelectorAll('.chb-opt'), again = card.nextElementSibling;
+    if (again && !again.classList.contains('rv__again')) again = null;
+    opts.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var right = b.dataset.right === 'true';
+        opts.forEach(function (o) {
+          o.disabled = true;
+          if (o.dataset.right === 'true') o.classList.add('is-right');
+          else if (o === b) o.classList.add('is-wrong');
+          else o.classList.add('is-out');
+        });
+        card.classList.add('is-done');
+        msg.textContent = right ? card.dataset.ok : card.dataset.no;
+        card.querySelector('.chb-btn:not(.chb-btn--grey)').focus();
+      });
+    });
+    card.querySelector('.chb-x').addEventListener('click', function () { card.hidden = true; if (again) { again.style.display = 'inline-flex'; again.focus(); } });
+    if (again) again.addEventListener('click', function () { card.hidden = false; again.style.display = 'none'; card.querySelector('.chb-x').focus(); });
+  });
+</script>
+<script>
+  /* 2A: the pitch slider. The guess shows above the pitch; Check locks it and shows the answer. */
+  document.querySelectorAll('.chb-qa').forEach(function (card) {
+    var r = card.querySelector('.chb-range'), num = card.querySelector('.chb-qa__num'), msg = card.querySelector('.chb-msg'), chk = card.querySelector('.chb-qa__check');
+    function show() { var v = +r.value; num.textContent = v; r.style.setProperty('--p', ((v - r.min) / (r.max - r.min) * 100) + '%'); r.setAttribute('aria-valuetext', v + ' yards'); }
+    r.addEventListener('input', show); show();
+    chk.addEventListener('click', function () {
+      var v = +r.value, ok = v === 22;
+      r.disabled = true; chk.hidden = true; card.classList.add('is-done'); card.classList.toggle('is-wrong', !ok);
+      msg.textContent = ok ? 'Spot on: a pitch is 22 yards (20.12 m) from stump to stump.' : 'Not quite: you said ' + v + '. A pitch is 22 yards (20.12 m) from stump to stump.';
+      card.querySelector('.chb-btn:not(.chb-btn--grey)').focus();
+    });
+  });
+  /* 2C: the stub shows today's date */
+  (function () { var d = new Date(); document.querySelectorAll('.chb-qc__day').forEach(function (e) { e.textContent = d.getDate(); });
+    document.querySelectorAll('.chb-qc__mon').forEach(function (e) { e.textContent = d.toLocaleString('en-GB', { month: 'short' }).replace('.', ''); }); })();
+</script>
+<script>
+  /* Stream media: build.py fills STREAM_MEDIA when a clip or photo is in assets/. The clip plays silent and looped;
+     with reduced motion, or with no clip, the photo shows. Until then the drawn frame stays. */
+  var STREAM_MEDIA = { clip: '', photo: 'assets/stream-photo.jpg' };
+  (function () {
+    if (!STREAM_MEDIA.clip && !STREAM_MEDIA.photo) return;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('.chb-media').forEach(function (box) {
+      var el;
+      if (STREAM_MEDIA.clip && !still) {
+        el = document.createElement('video');
+        el.muted = true; el.loop = true; el.autoplay = true; el.playsInline = true; el.setAttribute('playsinline', '');
+        if (STREAM_MEDIA.photo) el.poster = STREAM_MEDIA.photo;
+        el.src = STREAM_MEDIA.clip;
+      } else {
+        el = document.createElement('img'); el.src = STREAM_MEDIA.photo; el.alt = '';
+      }
+      el.className = 'chb-media__v'; el.setAttribute('aria-hidden', 'true');
+      var pitch = box.querySelector('.chb-media__pitch'); if (pitch) pitch.remove();
+      box.insertBefore(el, box.firstElementChild);
+    });
+  })();
+</script>
+</body>
+</html>
