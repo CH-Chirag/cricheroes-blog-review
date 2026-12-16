@@ -749,7 +749,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
       <article class="rv__opt" id="s1e">
         <div class="rv__opthead"><span class="rv__tag">Option E</span><h3 class="rv__optname">Red banner, centred</h3><a class="rv__dl" href="downloads/scoring-option-e.zip" download>Download<i class="ic" data-ic="download" data-s="16"></i></a>
-          <p class="rv__optidea">Built from the red card you shared: Scarlet fading into black with the red parabola, three feature chips and the DS teal button. Phones: the line under the title and the proof line drop, the chips&nbsp;wrap.</p></div>
+          <p class="rv__optidea">Built from the red card you shared: Scarlet fading into black with the red parabola, three feature chips and the DS teal button. <b>The title changes:</b> a new one on every refresh, a rule of yours (page address or WordPress category), or a fixed one per post with <code>data-title</code>. Phones: the line under the title and the proof line drop, the chips&nbsp;wrap.</p></div>
         <div class="rv__article">
           <p>Net run rate decides more league tables than most teams expect. Two sides on the same points are split by how fast they scored and how fast they&nbsp;conceded.</p>
           <aside class="chb chb-1e chb-darkbox" aria-labelledby="t1e">
@@ -1077,6 +1077,45 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   document.querySelectorAll('.chb-cert__date').forEach(function (e) { e.textContent = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).replace('Sept', 'Sep'); });
   (function () { var d = new Date(); document.querySelectorAll('.chb-qc__day').forEach(function (e) { e.textContent = d.getDate(); });
     document.querySelectorAll('.chb-qc__mon').forEach(function (e) { e.textContent = d.toLocaleString('en-GB', { month: 'short' }).replace('.', ''); }); })();
+</script>
+<script>
+  /* 1E: the title changes (user, 16 Dec 2026). The first of these that applies wins:
+       1. data-title="..." on the block: a fixed title for this one post.
+       2. RULES: the first rule whose `match` text is in the page address, or in a WordPress class on the page
+          (body or article classes, such as category-tournaments, tag-ipl, postid-123), gives the title.
+       3. TITLES: a random title on every load, never the same one twice in a row.
+     Edit the two lists below in WordPress (WPCode). Keep titles short, sentence case, no full stop.
+     Without JavaScript the title written in the block shows. */
+  (function () {
+    var TITLES = [
+      'Score all your matches for free',
+      'Score every ball of your next match',
+      'Live scores for every match you play',
+      'Your team’s scores, all in one place',
+      'Free ball-by-ball scoring for your team'
+    ];
+    var RULES = [
+      { match: 'net-run-rate', title: 'Keep your net run rate up to date all season' },
+      { match: 'tournament', title: 'Score every match of your tournament for free' }
+    ];
+    document.querySelectorAll('.chb-1e').forEach(function (card) {
+      var h = card.querySelector('.chb-h'); if (!h) return;
+      var t = card.getAttribute('data-title') || '';
+      if (!t) {
+        var art = card.closest('article');
+        var where = (location.pathname + ' ' + document.body.className + ' ' + (art ? art.className : '')).toLowerCase();
+        for (var i = 0; i < RULES.length; i++) { if (where.indexOf(RULES[i].match.toLowerCase()) > -1) { t = RULES[i].title; break; } }
+      }
+      if (!t && TITLES.length) {
+        var last = -1; try { last = parseInt(localStorage.getItem('chb-1e-title'), 10); } catch (e) {}
+        var n = Math.floor(Math.random() * TITLES.length);
+        if (TITLES.length > 1 && n === last) n = (n + 1) % TITLES.length;
+        try { localStorage.setItem('chb-1e-title', String(n)); } catch (e) {}
+        t = TITLES[n];
+      }
+      if (t) h.textContent = t.replace(/ (\S+)$/, ' $1'); /* no single word on the last line */
+    });
+  })();
 </script>
 <script>
   /* Stream media: build.py fills STREAM_MEDIA when a clip or photo is in assets/. The clip plays silent and looped;
