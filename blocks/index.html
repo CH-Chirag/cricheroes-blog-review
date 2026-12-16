@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="ds/base.css">
 <style>
   /* ---------- Theme helpers (light / dark) ---------- */
-  :root { --chb-raised: var(--bg-primary); --chb-tile: var(--bg-primary); --chb-teal-text: var(--brand-secondary-60); --chb-ring-dark: 0 0 0 3px rgb(var(--rgb-secondary-30) / 0.6);
+  :root { --chb-ease: cubic-bezier(0.22, 1, 0.36, 1); --chb-raised: var(--bg-primary); --chb-tile: var(--bg-primary); --chb-teal-text: var(--brand-secondary-60); --chb-ring-dark: 0 0 0 3px rgb(var(--rgb-secondary-30) / 0.6);
     --chb-dark-surface: linear-gradient(135deg, var(--brand-black) 45%, var(--brand-secondary-80)); }
   :root[data-theme="dark"] { --chb-raised: var(--bg-secondary); --chb-tile: var(--bg-tertiary); --chb-teal-text: var(--label-secondary-high); }
   .chb-only-dark { display: none; }
@@ -74,6 +74,11 @@
   :root[data-theme="dark"] .rv__article { box-shadow: inset 0 0 0 1px var(--fill-grey-low); }
   .rv__article > p { font-size: var(--ch-font-body-md); line-height: 26px; color: var(--label-grey-high); }
   .rv__article > * { margin: 0; }
+  /* Groups: one block from the group shows, a new one on each refresh */
+  .rv__toc li.is-on a { background: var(--fill-grey-low); }
+  .rv__toc li.is-on b { background: var(--fill-secondary-high); color: var(--label-static-white-high); }
+  .rv__gdl { margin-left: 0; }
+  .rv__slot:empty { min-height: 200px; border-radius: var(--radius-md); background: var(--fill-grey-low); }
   .rv__again { display: none; justify-self: start; align-items: center; min-height: 44px; padding: 0; border: 0; background: none;
     font: 500 var(--ch-font-label-md)/20px var(--font-primary); color: var(--chb-teal-text); cursor: pointer; }
   .rv__again:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-xs); }
@@ -101,14 +106,38 @@
   .chb { position: relative; max-width: 800px; color: var(--label-grey-high); } /* desktop: never wider than 800 px (user, 16 Dec 2026) */
   .chb-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8); height: 48px; padding: 0 var(--sp-16);
     border: 0; border-radius: var(--radius-sm); background: var(--btn-bg-primary-prominent); color: var(--btn-label-primary-prominent);
-    font: 500 var(--ch-font-label-md)/20px var(--font-primary); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.15s ease; }
+    font: 500 var(--ch-font-label-md)/20px var(--font-primary); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.25s ease; }
   .chb-btn:hover { background: var(--brand-secondary-60); color: var(--btn-label-primary-prominent); }
   /* light sweep (user, 15 Dec 2026): one soft pass every 4 s; off with reduced motion */
   .chb-btn { position: relative; overflow: hidden; isolation: isolate; }
   .chb-btn::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; transform: translateX(-120%);
     background: linear-gradient(105deg, transparent 30%, rgb(var(--rgb-white) / 0.35) 50%, transparent 70%);
-    animation: chb-sweep 4s ease-in-out 1s infinite; }
+    animation: chb-sweep 4s cubic-bezier(0.45, 0, 0.55, 1) 1s infinite; }
   @keyframes chb-sweep { 0% { transform: translateX(-120%); } 30%, 100% { transform: translateX(120%); } }
+  /* hover: the block's main visual zooms or lifts a little (user, 16 Dec 2026: "no hover light, some animation like zoom in").
+     Only the visual moves, never the whole block or the text. Only on devices with a real hover, and never with reduced motion (the media query below). */
+  .chb-1a__arc, .chb-sc, .chb-1b__num, .chb-phone, .chb-1e__arc, .chb-qa__top .chb-badge, .chb-qb__ask, .chb-qc__day, .chb-cert,
+  .chb-media__v, .chb-media__play, .chb-3c__steps .chb-badge, .chb-4a__pic img, .chb-4b__pic, .chb-4c__pic img { transition: transform 0.6s var(--chb-ease); will-change: transform; backface-visibility: hidden; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .chb-1a:hover .chb-sc { transform: scale(1.04); }
+    .chb-1a:hover .chb-1a__arc, .chb-1e:hover .chb-1e__arc { transform: scale(1.06); }
+    .chb-1b__num { transform-origin: left center; }
+    .chb-1b:hover .chb-1b__num { transform: scale(1.08); }
+    .chb-phone { transform-origin: 50% 100%; }
+    .chb-1d:hover .chb-phone { transform: scale(1.04); } /* grows up from the card edge, so no gap opens under it */
+    .chb-qa:hover .chb-qa__top .chb-badge { transform: scale(1.12); }
+    .chb-qb__ask { transform-origin: left center; }
+    .chb-qb:hover .chb-qb__ask { transform: scale(1.04); }
+    .chb-qc:hover .chb-qc__day { transform: scale(1.12); }
+    .chb-2d:hover .chb-cert { transform: rotate(0deg) scale(1.03); }
+    .chb-3a:hover .chb-media__v, .chb-3b:hover .chb-media__v, .chb-3d:hover .chb-media__v { transform: scale(1.05); }
+    .chb-3a:hover .chb-media__play, .chb-3b:hover .chb-media__play { transform: translate(-50%, -50%) scale(1.1); }
+    .chb-3c:hover .chb-3c__steps .chb-badge { transform: scale(1.1); }
+    .chb-4a:hover .chb-4a__pic img, .chb-4c:hover .chb-4c__pic img { transform: scale(1.05); }
+    .chb-4a:hover .chb-4a__pic--coin img { transform: scale(1.78); }
+    .chb-4b__pic { transform-origin: 60% 40%; }
+    .chb-4b:hover .chb-4b__pic { transform: scale(1.04); }
+  }
   .chb-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
   .chb-darkbox .chb-btn:focus-visible, :root[data-theme="dark"] .chb-btn:focus-visible { box-shadow: var(--chb-ring-dark); }
   .chb-btn .ic { width: 20px; height: 20px; }
@@ -129,7 +158,7 @@
   .chb-ball--w { background: var(--fill-primary-low); color: var(--label-primary-high); }
   /* close button (quiz blocks) */
   .chb-x { position: absolute; top: var(--sp-12); right: var(--sp-12); z-index: 2; display: inline-flex; align-items: center; justify-content: center;
-    width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius-full); background: none; color: var(--icon-grey-high); cursor: pointer; transition: background-color 0.15s ease; }
+    width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius-full); background: none; color: var(--icon-grey-high); cursor: pointer; transition: background-color 0.25s ease; }
   .chb-x:hover { background: var(--fill-grey-low); color: var(--icon-grey-prominent); }
   .chb-x:focus-visible { outline: none; box-shadow: var(--focus-ring); }
   .chb-x .ic { width: 20px; height: 20px; }
@@ -137,7 +166,7 @@
   /* answer buttons: shared states, each quiz option lays them out its own way */
   .chb-opt { position: relative; display: flex; align-items: center; gap: var(--sp-8); width: 100%; min-height: 48px; padding: 0 var(--sp-12);
     border: 0; border-radius: var(--radius-sm); background: var(--chb-tile); box-shadow: var(--elevation-2); color: var(--label-grey-high);
-    font: 500 var(--ch-font-label-md)/20px var(--font-primary); text-align: left; cursor: pointer; transition: box-shadow 0.15s ease, background-color 0.15s ease; }
+    font: 500 var(--ch-font-label-md)/20px var(--font-primary); text-align: left; cursor: pointer; transition: box-shadow 0.25s ease, background-color 0.25s ease; }
   :root[data-theme="dark"] .chb-opt { box-shadow: inset 0 0 0 1px var(--fill-grey-low); }
   .chb-opt:hover:not(:disabled) { background: var(--fill-secondary-muted); }
   .chb-opt:focus-visible { outline: none; box-shadow: var(--focus-ring); }
@@ -207,16 +236,10 @@
   .chb-1b .chb-h { font-size: var(--ch-font-title-lg); line-height: 32px; margin-top: var(--sp-4); }
 
   /* =====================================================================
-     1C · This over: centred on the dark surface, six balls lead
+     1C · Dark, centred: title, one line and the button (the "this over" balls were removed, user, 16 Dec 2026)
      ===================================================================== */
   .chb-1c { display: flex; flex-direction: column; align-items: center; text-align: center; padding: var(--sp-40) var(--sp-32);
     border-radius: var(--radius-lg); background: var(--chb-dark-surface); }
-  .chb-1c__over { display: flex; flex-direction: column; align-items: center; gap: var(--sp-8); margin-bottom: var(--sp-24); }
-  .chb-1c__balls { display: flex; gap: var(--sp-8); }
-  .chb-1c .chb-ball { width: 48px; height: 48px; font-size: var(--ch-font-label-lg); background: rgb(var(--rgb-white) / 0.12); color: var(--label-static-white-high); }
-  .chb-1c .chb-ball--bd { background: rgb(var(--rgb-secondary) / 0.36); color: rgb(var(--rgb-secondary-30)); }
-  .chb-1c .chb-ball--w { background: var(--brand-primary); color: var(--label-static-white-high); }
-  .chb-1c__lbl { font-size: var(--ch-font-label-sm); line-height: 16px; font-weight: 500; color: var(--label-static-white-medium); }
   .chb-1c .chb-p { max-width: 480px; }
   .chb-1c .chb-foot { flex-direction: column; gap: var(--sp-12); }
 
@@ -418,7 +441,7 @@
   .chb-4a__head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-24); }
   .chb-4a__shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-16); margin: var(--sp-24) 0 0; padding: 0; list-style: none; }
   .chb-4a__item { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: var(--radius-md); background: var(--chb-tile); box-shadow: var(--elevation-2);
-    color: var(--label-grey-high); text-decoration: none; transition: box-shadow 0.15s ease, transform 0.15s ease; }
+    color: var(--label-grey-high); text-decoration: none; transition: box-shadow 0.3s ease, transform 0.3s var(--chb-ease); }
   .chb-4a__item:hover { box-shadow: var(--elevation-3); transform: translateY(-2px); color: var(--label-grey-high); }
   .chb-4a__item:focus-visible { outline: none; box-shadow: var(--focus-ring); }
   :root[data-theme="dark"] .chb-4a__item { box-shadow: inset 0 0 0 1px var(--fill-grey-low); }
@@ -445,12 +468,26 @@
   .chb-4c__head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-24); }
   .chb-4c__cats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-16); margin: var(--sp-24) 0 0; padding: 0; list-style: none; }
   .chb-4c__cat { display: flex; flex-direction: column; gap: var(--sp-8); color: var(--label-static-white-high); text-decoration: none; border-radius: var(--radius-md); }
-  .chb-4c__pic { display: block; aspect-ratio: 5 / 4; overflow: hidden; border-radius: var(--radius-md); background: var(--brand-white); box-shadow: var(--elevation-2); transition: box-shadow 0.15s ease, transform 0.15s ease; }
+  .chb-4c__pic { display: block; aspect-ratio: 5 / 4; overflow: hidden; border-radius: var(--radius-md); background: var(--brand-white); box-shadow: var(--elevation-2); transition: box-shadow 0.3s ease, transform 0.3s var(--chb-ease); }
   .chb-4c__pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
   .chb-4c__cat:hover { color: var(--label-static-white-high); }
   .chb-4c__cat:hover .chb-4c__pic { box-shadow: var(--elevation-3); transform: translateY(-2px); }
   .chb-4c__cat:focus-visible { outline: none; box-shadow: var(--chb-ring-dark); }
   .chb-4c__name { font-size: var(--ch-font-label-md); line-height: 20px; font-weight: 500; text-align: center; }
+
+  /* ---------- Store blocks: small motion (user, 16 Dec 2026) ----------
+     The tiles rise in once when the block scrolls into view (the script adds .chb-anim, then .is-in). Hover zoom: see the shared hover rules.
+     Without the script, or with reduced motion, everything simply shows. */
+  .chb-4a, .chb-4c { overflow: hidden; isolation: isolate; }
+  .chb-4a__shelf > li:nth-child(2), .chb-4c__cats > li:nth-child(2) { --i: 1; }
+  .chb-4a__shelf > li:nth-child(3), .chb-4c__cats > li:nth-child(3) { --i: 2; }
+  .chb-4c__cats > li:nth-child(4) { --i: 3; }
+  .chb-anim .chb-4a__shelf > li, .chb-anim .chb-4c__cats > li, .chb-anim .chb-4b__copy > * { opacity: 0; transform: translateY(6px);
+    transition: opacity 0.6s ease, transform 0.7s var(--chb-ease); transition-delay: calc(var(--i, 0) * 80ms + 100ms); }
+  .chb-anim .chb-4b__copy > :nth-child(2) { --i: 1; }
+  .chb-anim .chb-4b__copy > :nth-child(3) { --i: 2; }
+  .chb-anim .chb-4b__copy > :nth-child(4) { --i: 3; }
+  .chb-anim.is-in .chb-4a__shelf > li, .chb-anim.is-in .chb-4c__cats > li, .chb-anim.is-in .chb-4b__copy > * { opacity: 1; transform: none; }
 
   /* ---------- Tablet ---------- */
   @media (max-width: 839px) {
@@ -500,8 +537,6 @@
     .chb-1b__body { padding: var(--sp-20) var(--sp-16) var(--sp-16); }
     .chb-1b__stat { padding: var(--sp-12) var(--sp-16); }
     .chb-1b > .chb-btn { margin: 0 var(--sp-16) var(--sp-16); justify-self: stretch; width: auto; }
-    .chb-1c .chb-ball { width: 36px; height: 36px; font-size: var(--ch-font-label-md); }
-    .chb-1c__balls { gap: var(--sp-8); }
     .chb-1c .chb-foot { align-self: stretch; }
     .chb-1d { padding: var(--sp-24) var(--sp-16) 0; }
     .chb-q { font-size: var(--ch-font-title-md); line-height: 28px; }
@@ -552,7 +587,6 @@
     .chb-1e__arc { right: -60%; top: -15%; height: 140%; }
     .chb-1e__chips { margin-top: var(--sp-12); }
     .chb-1e .chb-foot { align-self: stretch; }
-    .chb-1c__over { margin-bottom: var(--sp-16); }
     /* 1D: one full row of the keys that matter (1, 4, 6, W); the card edge cuts through the phone body below it, never through keys */
     .chb-1d { padding-top: var(--sp-20); }
     .chb-1d__copy { padding-bottom: var(--sp-16); }
@@ -663,7 +697,43 @@
     .chb-4c__name { font-size: var(--ch-font-label-sm); line-height: 16px; }
     .chb-4c__head .chb-btn { order: 3; margin-top: var(--sp-16); }
   }
-  @media (prefers-reduced-motion: reduce) { .chb-btn, .chb-opt, .chb-x, .chb-4a__item, .chb-4c__pic { transition: none; } .chb-4a__item:hover, .chb-4c__cat:hover .chb-4c__pic { transform: none; } .chb-btn::after { animation: none; display: none; } }
+  /* One height for every block in the two groups (user, 16 Dec 2026): 340 px on desktop, 300 px on phones,
+     so the article never jumps when the block changes. Shorter blocks keep their content in the middle;
+     the tallest ones are trimmed to fit. Tablets keep their own heights. */
+  @media (min-width: 840px) {
+    .chb-1a, .chb-1c, .chb-1e, .chb-4a, .chb-4b, .chb-4c, .chb-qa, .chb-qc, .chb-2d { min-height: 340px; }
+    .chb-4a, .chb-4c, .chb-qa { display: flex; flex-direction: column; justify-content: center; }
+    .chb-1c, .chb-1e { justify-content: center; }
+    .chb-1a, .chb-2d { align-content: center; }
+    .chb-qc__main { display: flex; flex-direction: column; justify-content: center; }
+    .chb-4a { padding-block: var(--sp-24); }
+    .chb-4a__shelf { margin-top: var(--sp-16); }
+    .chb-4a__pic { aspect-ratio: 16 / 9; }
+    .chb-4a__body { padding: var(--sp-8) var(--sp-12) var(--sp-12); }
+    .chb-4a__shelf { margin-top: var(--sp-12); }
+    .chb-1a { padding-block: var(--sp-24); }
+    .chb-1a__list { margin-top: var(--sp-12); }
+    .chb-1a .chb-foot { margin-top: var(--sp-16); row-gap: var(--sp-8); }
+    .chb-qa { padding-block: var(--sp-24); }
+    .chb-qa__read { margin-top: var(--sp-8); }
+    .chb-qa__num { line-height: 48px; }
+    .chb-qa .chb-foot { margin-top: var(--sp-16); }
+  }
+  @media (max-width: 599px) {
+    .chb-1a, .chb-1c, .chb-1e, .chb-4a, .chb-4b, .chb-4c, .chb-qa, .chb-qc, .chb-2d { min-height: 300px; }
+    .chb-1a, .chb-1c, .chb-1e, .chb-4a, .chb-4c, .chb-2d { justify-content: center; }
+    .chb-qa { align-content: center; }
+    .chb-qc__main { display: flex; flex-direction: column; justify-content: center; padding: var(--sp-8) var(--sp-16) var(--sp-12); }
+    .chb-qc .chb-q { line-height: 24px; }
+    .chb-qc__chips, .chb-qc .chb-foot { margin-top: var(--sp-8); }
+    .chb-qa { padding-block: var(--sp-12); }
+    .chb-qa__read, .chb-qa__pitch { margin-top: var(--sp-8); }
+    .chb-2d { padding-block: var(--sp-16); }
+    .chb-2d .chb-cert { margin-top: var(--sp-12); padding: var(--sp-4); }
+    .chb-cert__in { padding: var(--sp-8); }
+    .chb-cert__t { line-height: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .chb-4a__pic img, .chb-4c__pic img, .chb-4b__pic { transition: none; transform: none; } .chb-4a__pic--coin img { transform: scale(1.7); } .chb-btn, .chb-opt, .chb-x, .chb-4a__item, .chb-4c__pic { transition: none; } .chb-4a__item:hover, .chb-4c__cat:hover .chb-4c__pic { transform: none; } .chb-btn::after { animation: none; display: none; } }
 </style>
 </head>
 <body>
@@ -680,6 +750,7 @@
 <symbol id="ic-live-Stroke-16" viewBox="1202.16 1085.79 12.84 12.84"><g> <path d="M1210.85 1089.81C1210.85 1089.14 1210.31 1088.6 1209.65 1088.6H1204.83C1204.17 1088.6 1203.63 1089.14 1203.63 1089.81V1094.62C1203.63 1095.29 1204.17 1095.82 1204.83 1095.82H1209.65C1210.31 1095.82 1210.85 1095.29 1210.85 1094.62V1089.81ZM1211.65 1094.62C1211.65 1095.73 1210.75 1096.63 1209.65 1096.63H1204.83C1203.72 1096.63 1202.83 1095.73 1202.83 1094.62V1089.81C1202.83 1088.7 1203.72 1087.8 1204.83 1087.8H1209.65C1210.75 1087.8 1211.65 1088.7 1211.65 1089.81V1094.62Z" fill="currentColor" /> <path d="M1214.33 1094.51C1214.33 1094.94 1213.98 1095.29 1213.55 1095.29C1213.34 1095.29 1213.14 1095.21 1213 1095.06L1211.28 1093.35C1211.01 1093.07 1210.85 1092.69 1210.85 1092.3V1092.12C1210.85 1091.73 1211.01 1091.36 1211.28 1091.08L1213 1089.36L1213.05 1089.31C1213.19 1089.2 1213.37 1089.14 1213.55 1089.14L1213.63 1089.14C1214.02 1089.18 1214.33 1089.51 1214.33 1089.92V1094.51ZM1211.65 1092.3C1211.65 1092.48 1211.72 1092.65 1211.85 1092.78L1213.53 1094.45V1089.97L1211.85 1091.65C1211.72 1091.77 1211.65 1091.94 1211.65 1092.12V1092.3Z" fill="currentColor" /> <path d="M1207.24 1091.01C1207.9 1091.01 1208.44 1091.55 1208.44 1092.21C1208.44 1092.88 1207.9 1093.42 1207.24 1093.42C1206.57 1093.42 1206.04 1092.88 1206.04 1092.21C1206.04 1091.55 1206.57 1091.01 1207.24 1091.01Z" fill="currentColor" /> </g></symbol>
 <symbol id="ic-live-Stroke-24" viewBox="1198.94 1050.48 19.26 19.26"><g> <path d="M1211.99 1056.5C1211.99 1055.5 1211.18 1054.7 1210.18 1054.7H1202.96C1201.96 1054.7 1201.15 1055.5 1201.15 1056.5V1063.72C1201.15 1064.72 1201.96 1065.53 1202.96 1065.53H1210.18C1211.18 1065.53 1211.99 1064.72 1211.99 1063.72V1056.5ZM1213.19 1063.72C1213.19 1065.39 1211.84 1066.73 1210.18 1066.73H1202.96C1201.3 1066.73 1199.95 1065.39 1199.95 1063.72V1056.5C1199.95 1054.84 1201.3 1053.49 1202.96 1053.49H1210.18C1211.84 1053.49 1213.19 1054.84 1213.19 1056.5V1063.72Z" fill="currentColor" /> <path d="M1217.2 1063.56C1217.2 1064.2 1216.68 1064.73 1216.03 1064.73C1215.72 1064.73 1215.43 1064.6 1215.21 1064.38L1212.63 1061.81C1212.22 1061.4 1211.99 1060.84 1211.99 1060.25V1059.98C1211.99 1059.39 1212.22 1058.83 1212.63 1058.41L1215.21 1055.84L1215.29 1055.76C1215.5 1055.59 1215.76 1055.5 1216.03 1055.5L1216.15 1055.5C1216.74 1055.56 1217.2 1056.06 1217.2 1056.67V1063.56ZM1213.19 1060.25C1213.19 1060.52 1213.3 1060.77 1213.48 1060.96L1216 1063.48V1056.75L1213.48 1059.27C1213.3 1059.45 1213.19 1059.71 1213.19 1059.98V1060.25Z" fill="currentColor" /> <path d="M1206.57 1058.31C1207.57 1058.31 1208.38 1059.12 1208.38 1060.11C1208.38 1061.11 1207.57 1061.92 1206.57 1061.92C1205.57 1061.92 1204.76 1061.11 1204.76 1060.11C1204.76 1059.12 1205.57 1058.31 1206.57 1058.31Z" fill="currentColor" /> </g></symbol>
 <symbol id="ic-play-Solid-24" viewBox="292.92 2329.07 19.26 19.26"><g> <path d="M302.545 2330.88C306.867 2330.88 310.37 2334.39 310.37 2338.71C310.37 2343.03 306.867 2346.53 302.545 2346.53C298.224 2346.53 294.721 2343.03 294.721 2338.71C294.721 2334.39 298.224 2330.88 302.545 2330.88ZM301.901 2336.76C301.368 2336.49 300.74 2336.88 300.74 2337.48V2339.94C300.74 2340.53 301.368 2340.92 301.901 2340.66L304.36 2339.43C304.951 2339.13 304.951 2338.29 304.36 2337.99L301.901 2336.76Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-refresh-Stroke-16" viewBox="254.39 2107.37 12.84 12.84"><g> <path d="M257.813 2109.32C257.914 2109.32 258.016 2109.33 258.103 2109.35C258.147 2109.35 258.197 2109.36 258.245 2109.38C258.276 2109.39 258.328 2109.41 258.382 2109.44L258.436 2109.48L258.489 2109.54C258.536 2109.59 258.562 2109.65 258.577 2109.69C258.598 2109.74 258.611 2109.79 258.619 2109.84C258.636 2109.93 258.644 2110.04 258.647 2110.14C258.652 2110.35 258.64 2110.59 258.623 2110.83C258.606 2111.06 258.584 2111.29 258.565 2111.46C258.556 2111.54 258.547 2111.61 258.542 2111.66C258.539 2111.69 258.536 2111.7 258.534 2111.72C258.534 2111.72 258.533 2111.73 258.533 2111.73C258.533 2111.74 258.532 2111.74 258.532 2111.74V2111.74C258.504 2111.96 258.302 2112.11 258.082 2112.09C257.863 2112.06 257.708 2111.86 257.736 2111.64V2111.64C257.736 2111.63 257.736 2111.63 257.737 2111.63C257.737 2111.63 257.738 2111.62 257.738 2111.62C257.74 2111.61 257.742 2111.59 257.745 2111.56C257.75 2111.52 257.758 2111.45 257.767 2111.37C257.785 2111.21 257.807 2110.99 257.823 2110.77C257.828 2110.69 257.832 2110.62 257.835 2110.55C257.816 2110.58 257.795 2110.6 257.768 2110.63C256.409 2111.78 256.07 2113.77 256.722 2115.44C257.363 2117.08 258.958 2118.4 261.477 2118.2C261.698 2118.18 261.892 2118.35 261.909 2118.57C261.926 2118.79 261.762 2118.98 261.541 2119C258.655 2119.23 256.739 2117.69 255.974 2115.73C255.241 2113.85 255.564 2111.56 257.118 2110.13C256.906 2110.14 256.701 2110.15 256.545 2110.16C256.463 2110.17 256.395 2110.18 256.348 2110.18C256.324 2110.18 256.306 2110.18 256.293 2110.18C256.287 2110.18 256.282 2110.18 256.279 2110.19H256.274C256.054 2110.2 255.859 2110.04 255.84 2109.82C255.821 2109.6 255.985 2109.4 256.206 2109.39H256.208C256.209 2109.39 256.21 2109.39 256.212 2109.38C256.215 2109.38 256.22 2109.38 256.226 2109.38C256.24 2109.38 256.26 2109.38 256.284 2109.38C256.334 2109.38 256.405 2109.37 256.49 2109.36C256.66 2109.35 256.889 2109.34 257.125 2109.33C257.359 2109.32 257.608 2109.31 257.813 2109.32ZM260.081 2108.62C262.982 2108.36 264.901 2109.89 265.662 2111.86C266.386 2113.73 266.066 2116.02 264.546 2117.45C264.734 2117.44 264.913 2117.43 265.053 2117.42C265.137 2117.41 265.208 2117.41 265.256 2117.41C265.28 2117.4 265.299 2117.4 265.312 2117.4C265.318 2117.4 265.324 2117.4 265.327 2117.4H265.331L265.413 2117.4C265.598 2117.42 265.748 2117.57 265.764 2117.77C265.782 2117.99 265.618 2118.18 265.397 2118.2H265.391C265.388 2118.2 265.383 2118.2 265.376 2118.2C265.363 2118.2 265.342 2118.2 265.317 2118.21C265.267 2118.21 265.196 2118.21 265.11 2118.22C264.938 2118.23 264.706 2118.25 264.47 2118.26C264.236 2118.27 263.991 2118.28 263.794 2118.28C263.697 2118.28 263.602 2118.27 263.522 2118.26C263.483 2118.26 263.436 2118.25 263.389 2118.24C263.363 2118.23 263.256 2118.2 263.168 2118.12C263.111 2118.06 263.084 2118 263.073 2117.97C263.06 2117.94 263.051 2117.91 263.046 2117.88C263.036 2117.84 263.031 2117.8 263.027 2117.76C263.02 2117.68 263.018 2117.59 263.017 2117.5C263.016 2117.3 263.025 2117.06 263.036 2116.83C263.047 2116.59 263.061 2116.36 263.072 2116.19C263.078 2116.1 263.083 2116.03 263.086 2115.98C263.088 2115.95 263.089 2115.94 263.09 2115.92C263.091 2115.91 263.091 2115.91 263.092 2115.91V2115.9C263.108 2115.68 263.301 2115.51 263.522 2115.53C263.715 2115.54 263.866 2115.69 263.89 2115.88L263.892 2115.96V2115.96C263.892 2115.97 263.891 2115.97 263.89 2115.98C263.889 2115.99 263.888 2116.01 263.886 2116.04C263.883 2116.09 263.879 2116.16 263.873 2116.24C263.862 2116.41 263.848 2116.64 263.838 2116.86C263.835 2116.92 263.834 2116.97 263.831 2117.02C263.84 2117.01 263.848 2117 263.858 2116.99C265.217 2115.83 265.563 2113.83 264.914 2112.15C264.276 2110.5 262.682 2109.19 260.153 2109.42C259.932 2109.44 259.737 2109.27 259.717 2109.05C259.697 2108.83 259.86 2108.64 260.081 2108.62Z" fill="currentColor" /> </g></symbol>
 <symbol id="ic-right-arrow-Stroke-20" viewBox="253.56 848.05 16.05 16.05"><path d="M259.226 851.741C259.403 851.529 259.72 851.5 259.933 851.677L259.936 851.68C259.938 851.682 259.941 851.684 259.944 851.687C259.952 851.694 259.964 851.704 259.979 851.716C260.009 851.741 260.052 851.778 260.107 851.824C260.218 851.918 260.376 852.052 260.566 852.215C260.944 852.54 261.449 852.983 261.956 853.447C262.461 853.91 262.975 854.402 263.365 854.825C263.559 855.036 263.733 855.239 263.861 855.421C263.925 855.511 263.985 855.607 264.031 855.703C264.073 855.789 264.125 855.922 264.125 856.075C264.125 856.228 264.073 856.361 264.031 856.447C263.985 856.543 263.925 856.639 263.861 856.73C263.733 856.911 263.559 857.115 263.365 857.325C262.975 857.748 262.461 858.24 261.956 858.703C261.449 859.167 260.944 859.61 260.565 859.936C260.376 860.099 260.218 860.233 260.107 860.326C260.052 860.373 260.009 860.409 259.979 860.434C259.964 860.447 259.952 860.457 259.944 860.463C259.941 860.466 259.938 860.469 259.936 860.47L259.933 860.473C259.72 860.651 259.403 860.622 259.226 860.409C259.048 860.196 259.077 859.879 259.29 859.702H259.291C259.291 859.702 259.292 859.701 259.293 859.7C259.295 859.698 259.298 859.696 259.301 859.694C259.308 859.687 259.319 859.677 259.334 859.665C259.363 859.641 259.406 859.605 259.46 859.56C259.569 859.468 259.725 859.335 259.911 859.175C260.285 858.853 260.783 858.418 261.279 857.963C261.777 857.507 262.267 857.037 262.629 856.645C262.81 856.448 262.95 856.281 263.042 856.151C263.062 856.123 263.075 856.096 263.088 856.075C263.075 856.054 263.062 856.028 263.042 855.999C262.95 855.87 262.81 855.703 262.629 855.505C262.267 855.113 261.777 854.644 261.279 854.187C260.783 853.733 260.285 853.297 259.911 852.976C259.725 852.815 259.569 852.683 259.46 852.591C259.406 852.545 259.363 852.509 259.334 852.485C259.319 852.473 259.308 852.463 259.301 852.457C259.298 852.454 259.295 852.452 259.293 852.451L259.291 852.448C259.078 852.271 259.048 851.954 259.226 851.741Z" fill="currentColor" /></symbol>
 <symbol id="ic-share-Stroke-20" viewBox="2387.48 857.68 16.05 16.05"><path d="M2396.57 860.561C2396.76 860.483 2396.97 860.526 2397.12 860.669L2401.8 865.351C2401.99 865.547 2401.99 865.864 2401.8 866.06L2397.12 870.741C2396.97 870.884 2396.76 870.928 2396.57 870.85C2396.38 870.772 2396.26 870.59 2396.26 870.387V867.909H2394.27C2392.92 867.909 2391.85 868.569 2391.1 869.265C2390.72 869.612 2390.44 869.959 2390.24 870.22C2390.15 870.35 2390.08 870.457 2390.03 870.53C2390.01 870.567 2389.99 870.595 2389.98 870.613C2389.97 870.622 2389.97 870.628 2389.97 870.632C2389.96 870.633 2389.96 870.635 2389.96 870.635C2389.85 870.833 2389.62 870.929 2389.4 870.871C2389.18 870.813 2389.03 870.614 2389.03 870.387V868.259C2389.03 865.632 2391.16 863.501 2393.78 863.501H2396.26V861.024C2396.26 860.821 2396.38 860.638 2396.57 860.561ZM2390.03 868.918C2390.15 868.791 2390.28 868.659 2390.42 868.529C2391.28 867.736 2392.58 866.906 2394.27 866.906H2396.76C2397.04 866.906 2397.26 867.131 2397.26 867.407V869.175L2400.73 865.705L2397.26 862.236V864.003C2397.26 864.28 2397.04 864.504 2396.76 864.504H2393.78C2391.71 864.505 2390.03 866.186 2390.03 868.259V868.918Z" fill="currentColor" /></symbol>
 <symbol id="ic-share-Stroke-24" viewBox="2385.85 793.48 19.26 19.26"><path d="M2396.8 796.937C2397.03 796.843 2397.28 796.893 2397.46 797.064L2403.13 802.682C2403.25 802.795 2403.31 802.949 2403.31 803.11C2403.31 803.27 2403.25 803.425 2403.13 803.538L2397.46 809.155C2397.28 809.326 2397.03 809.376 2396.8 809.283C2396.58 809.189 2396.43 808.97 2396.43 808.727V805.755H2394.01C2392.37 805.755 2391.08 806.548 2390.16 807.384C2389.71 807.8 2389.36 808.217 2389.13 808.53C2389.01 808.686 2388.92 808.814 2388.86 808.902C2388.84 808.946 2388.81 808.979 2388.8 809.001C2388.79 809.012 2388.79 809.02 2388.79 809.024C2388.79 809.027 2388.78 809.028 2388.78 809.029V809.028C2388.65 809.264 2388.37 809.379 2388.11 809.309C2387.84 809.238 2387.66 809 2387.66 808.727V806.174C2387.66 803.015 2390.25 800.465 2393.42 800.465H2396.43V797.492C2396.43 797.249 2396.58 797.03 2396.8 796.937ZM2388.87 806.976C2389.01 806.819 2389.17 806.657 2389.35 806.496C2390.39 805.545 2391.96 804.551 2394.01 804.551H2397.03C2397.37 804.551 2397.64 804.82 2397.64 805.153V807.284L2401.85 803.11L2397.64 798.934V801.067C2397.64 801.399 2397.37 801.668 2397.03 801.668H2393.42C2390.9 801.668 2388.87 803.692 2388.87 806.174V806.976Z" fill="currentColor" /></symbol>
@@ -702,7 +773,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <main class="rv" id="main">
   <div class="rv__bar">
     <span class="rv__brand">Blog blocks · v3</span>
-    <nav class="rv__jump" aria-label="Blocks"><a href="#scoring">Scoring</a><a href="#quiz">Quiz</a><a href="#stream">Streaming</a><a href="#store">Store</a></nav>
+    <nav class="rv__jump" aria-label="Blocks"><a href="#groups">Groups</a><a href="#scoring">Scoring</a><a href="#quiz">Quiz</a><a href="#stream">Streaming</a><a href="#store">Store</a></nav>
     <div class="rv__seg" role="group" aria-label="Theme">
       <button type="button" data-theme-set="light" aria-pressed="true">Light</button>
       <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
@@ -713,6 +784,50 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     <p class="rv__lede">Four options for each block, each with its own design and layout. Switch between light and dark at the top: the blocks follow the blog's theme. Every option is shown inside an article, the way readers will see it. <b>Download</b> gives the block's ready-to-paste code and a demo&nbsp;page.</p>
   </header>
 
+  <!-- ============================== GROUPS (refresh = new block) ============================== -->
+  <div id="groups"></div>
+  <section class="rv__sec rv__group" id="group1" aria-labelledby="g1" data-group="1">
+    <div class="rv__side">
+      <span class="rv__num">Group 1</span>
+      <h2 class="rv__name" id="g1">Scoring and store</h2>
+      <p class="rv__note">Six blocks share one slot in the article: three scoring, three store. Each refresh shows one of&nbsp;them.</p>
+      <ul class="rv__toc">
+        <li data-g="s1a"><a href="#s1a"><b>1</b>Scoring A · Scorecard beside the copy</a></li>
+        <li data-g="s4a"><a href="#s4a"><b>2</b>Store A · Product shelf</a></li>
+        <li data-g="s1c"><a href="#s1c"><b>3</b>Scoring C · Dark, centred</a></li>
+        <li data-g="s4b"><a href="#s4b"><b>4</b>Store B · Collection banner</a></li>
+        <li data-g="s1e"><a href="#s1e"><b>5</b>Scoring E · Red banner, centred</a></li>
+        <li data-g="s4e"><a href="#s4e"><b>6</b>Store E · Kit</a></li>
+      </ul>
+    </div>
+    <div class="rv__opts">
+      <article class="rv__opt">
+        <div class="rv__opthead"><span class="rv__tag rv__gtag">Showing</span><h3 class="rv__optname rv__gname">&nbsp;</h3><button type="button" class="rv__dl rv__next">Refresh<i class="ic" data-ic="refresh" data-s="16"></i></button><a class="rv__dl rv__gdl" href="downloads/group-1.zip" download>Download<i class="ic" data-ic="download" data-s="16"></i></a>
+          <p class="rv__optidea">A new block on every refresh, never the same one twice in a row. Refresh reloads the page, so the other group changes too. <b>Download</b> gives the whole group as one snippet forA new block on every refresh, never the same one twice in a row. Refresh reloads the page, so the other group changes&nbsp;too.nbsp;WordPress.</p></div>
+        <div class="rv__article rv__slot"></div>
+      </article>
+    </div>
+  </section>
+  <section class="rv__sec rv__group" id="group2" aria-labelledby="g2" data-group="2">
+    <div class="rv__side">
+      <span class="rv__num">Group 2</span>
+      <h2 class="rv__name" id="g2">Quiz</h2>
+      <p class="rv__note">Three quiz blocks share one slot. Each refresh shows one of&nbsp;them.</p>
+      <ul class="rv__toc">
+        <li data-g="s2a"><a href="#s2a"><b>1</b>Quiz A · Guess on the pitch</a></li>
+        <li data-g="s2c"><a href="#s2c"><b>2</b>Quiz C · Quiz of the day ticket</a></li>
+        <li data-g="s2d"><a href="#s2d"><b>3</b>Quiz D · Certificate first</a></li>
+      </ul>
+    </div>
+    <div class="rv__opts">
+      <article class="rv__opt">
+        <div class="rv__opthead"><span class="rv__tag rv__gtag">Showing</span><h3 class="rv__optname rv__gname">&nbsp;</h3><button type="button" class="rv__dl rv__next">Refresh<i class="ic" data-ic="refresh" data-s="16"></i></button><a class="rv__dl rv__gdl" href="downloads/group-2.zip" download>Download<i class="ic" data-ic="download" data-s="16"></i></a>
+          <p class="rv__optidea">A new block on every refresh, never the same one twice in a row. Refresh reloads the page, so the other group changes too. <b>Download</b> gives the whole group as one snippet forA new block on every refresh, never the same one twice in a row. Refresh reloads the page, so the other group changes&nbsp;too.nbsp;WordPress.</p></div>
+        <div class="rv__article rv__slot"></div>
+      </article>
+    </div>
+  </section>
+
   <!-- ============================== 1 · SCORING ============================== -->
   <section class="rv__sec" id="scoring" aria-labelledby="s1">
     <div class="rv__side">
@@ -722,7 +837,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       <ul class="rv__toc">
         <li><a href="#s1a"><b>A</b>Scorecard beside the copy</a></li>
         <li><a href="#s1b"><b>B</b>Big number</a></li>
-        <li><a href="#s1c"><b>C</b>This over, centred</a></li>
+        <li><a href="#s1c"><b>C</b>Dark, centred</a></li>
         <li><a href="#s1d"><b>D</b>Scoring keypad</a></li>
         <li><a href="#s1e"><b>E</b>Red banner, centred</a></li>
       </ul>
@@ -782,15 +897,11 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       </article>
 
       <article class="rv__opt" id="s1c">
-        <div class="rv__opthead"><span class="rv__tag">Option C</span><h3 class="rv__optname">This over, centred</h3><a class="rv__dl" href="downloads/scoring-option-c.zip" download>Download<i class="ic" data-ic="download" data-s="16"></i></a>
-          <p class="rv__optidea">Dark surface, everything centred. Six balls of an over lead, in scorecard colours, then the title and button. The same on every screen, the balls just get&nbsp;smaller.</p></div>
+        <div class="rv__opthead"><span class="rv__tag">Option C</span><h3 class="rv__optname">Dark, centred</h3><a class="rv__dl" href="downloads/scoring-option-c.zip" download>Download<i class="ic" data-ic="download" data-s="16"></i></a>
+          <p class="rv__optidea">Dark surface, everything centred: the title, one short line and the button, nothing else. The same on every&nbsp;screen.</p></div>
         <div class="rv__article">
           <p>Net run rate decides more league tables than most teams expect. Two sides on the same points are split by how fast they scored and how fast they&nbsp;conceded.</p>
           <aside class="chb chb-1c chb-darkbox" aria-labelledby="t1c">
-            <div class="chb-1c__over" aria-hidden="true">
-              <div class="chb-1c__balls"><span class="chb-ball">1</span><span class="chb-ball chb-ball--bd">4</span><span class="chb-ball">0</span><span class="chb-ball chb-ball--bd">6</span><span class="chb-ball chb-ball--w">W</span><span class="chb-ball">2</span></div>
-              <span class="chb-1c__lbl">This over · 13 runs</span>
-            </div>
             <p class="chb-eyebrow">Ball-by-ball scoring</p>
             <h4 class="chb-h" id="t1c">Score every ball of every match for&nbsp;free</h4>
             <p class="chb-p">A live scorecard, player stats and match history, ready the moment the last ball is&nbsp;bowled.</p>
@@ -1250,6 +1361,35 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   </section>
 </main>
 <script>
+  /* Groups: each refresh copies one option from the group into the slot, never the same one twice in a row
+     (localStorage chb-group-N). Runs before the block scripts below, so the copy gets the quiz, date, title and
+     motion behaviour. Ids in the copy get "-g" so they stay unique. */
+  (function () {
+    document.querySelectorAll('.rv__group').forEach(function (sec) {
+      var items = sec.querySelectorAll('[data-g]'), slot = sec.querySelector('.rv__slot');
+      if (!items.length || !slot) return;
+      var key = 'chb-group-' + sec.dataset.group, last = -1;
+      try { last = parseInt(localStorage.getItem(key), 10); } catch (e) {}
+      var n = Math.floor(Math.random() * items.length);
+      if (items.length > 1 && n === last) n = (n + 1 + Math.floor(Math.random() * (items.length - 1))) % items.length;
+      try { localStorage.setItem(key, String(n)); } catch (e) {}
+      var li = items[n], opt = document.getElementById(li.dataset.g); if (!opt) return;
+      li.classList.add('is-on');
+      var art = opt.querySelector('.rv__article').cloneNode(true);
+      art.querySelectorAll('[id]').forEach(function (e) { e.id += '-g'; });
+      art.querySelectorAll('[aria-labelledby],[aria-describedby],[for]').forEach(function (e) {
+        ['aria-labelledby', 'aria-describedby', 'for'].forEach(function (a) {
+          var v = e.getAttribute(a); if (v) e.setAttribute(a, v.split(' ').map(function (x) { return x + '-g'; }).join(' '));
+        });
+      });
+      while (art.firstChild) slot.appendChild(art.firstChild);
+      sec.querySelector('.rv__gtag').textContent = li.querySelector('a').textContent.split(' · ')[0].replace(/^\d+/, '');
+      sec.querySelector('.rv__gname').textContent = li.querySelector('a').textContent.split(' · ')[1];
+      sec.querySelector('.rv__next').addEventListener('click', function () { location.reload(); });
+    });
+  })();
+</script>
+<script>
   /* Theme: same switch as the blog (data-theme on <html>). ?theme=dark opens the page in dark. */
   (function () {
     var root = document.documentElement, btns = document.querySelectorAll('[data-theme-set]');
@@ -1342,6 +1482,21 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         t = TITLES[n];
       }
       if (t) h.textContent = t.replace(/ (\S+)$/, ' $1'); /* no single word on the last line */
+    });
+  })();
+</script>
+<script>
+  /* Store blocks: small motion. Adds .chb-anim, then .is-in when a quarter of the block is in view (once).
+     Skipped with reduced motion, so the blocks just show. */
+  (function () {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('.chb-4a, .chb-4b, .chb-4c').forEach(function (card) {
+      card.classList.add('chb-anim');
+      if (!('IntersectionObserver' in window)) { card.classList.add('is-in'); return; }
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { card.classList.add('is-in'); io.disconnect(); } });
+      }, { threshold: 0.25 });
+      io.observe(card);
     });
   })();
 </script>
