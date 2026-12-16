@@ -103,7 +103,7 @@
   }
 
   /* ---------- Shared parts ---------- */
-  .chb { position: relative; max-width: 800px; color: var(--label-grey-high); } /* desktop: never wider than 800 px (user, 16 Dec 2026) */
+  .chb { position: relative; width: 100%; color: var(--label-grey-high); } /* full width of the article column (user, 16 Dec 2026; was max 800 px) */
   .chb-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8); height: 48px; padding: 0 var(--sp-16);
     border: 0; border-radius: var(--radius-sm); background: var(--btn-bg-primary-prominent); color: var(--btn-label-primary-prominent);
     font: 500 var(--ch-font-label-md)/20px var(--font-primary); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.25s ease; }
@@ -116,8 +116,8 @@
   @keyframes chb-sweep { 0% { transform: translateX(-120%); } 30%, 100% { transform: translateX(120%); } }
   /* hover: the block's main visual zooms or lifts a little (user, 16 Dec 2026: "no hover light, some animation like zoom in").
      Only the visual moves, never the whole block or the text. Only on devices with a real hover, and never with reduced motion (the media query below). */
-  .chb-1a__arc, .chb-sc, .chb-1b__num, .chb-phone, .chb-1e__arc, .chb-qa__top .chb-badge, .chb-qb__ask, .chb-qc__day, .chb-cert,
-  .chb-media__v, .chb-media__play, .chb-3c__steps .chb-badge, .chb-4a__pic img, .chb-4b__pic, .chb-4c__pic img { transition: transform 0.6s var(--chb-ease); will-change: transform; backface-visibility: hidden; }
+  .chb-1a__arc, .chb-sc, .chb-1b__num, .chb-phone, .chb .chb-1e__arc, .chb-qa__top .chb-badge, .chb-qb__ask, .chb-qc__day, .chb-cert,
+  .chb-media__v, .chb-media__play, .chb-3c__steps .chb-badge, .chb .chb-4a__pic img, .chb .chb-4b__pic, .chb .chb-4c__pic img { transition: transform 0.6s var(--chb-ease); will-change: transform; backface-visibility: hidden; }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .chb-1a:hover .chb-sc { transform: scale(1.04); }
     .chb-1a:hover .chb-1a__arc, .chb-1e:hover .chb-1e__arc { transform: scale(1.06); }
@@ -135,7 +135,7 @@
     .chb-3c:hover .chb-3c__steps .chb-badge { transform: scale(1.1); }
     .chb-4a:hover .chb-4a__pic img, .chb-4c:hover .chb-4c__pic img { transform: scale(1.05); }
     .chb-4a:hover .chb-4a__pic--coin img { transform: scale(1.78); }
-    .chb-4b__pic { transform-origin: 60% 40%; }
+    .chb .chb-4b__pic { transform-origin: 60% 40%; }
     .chb-4b:hover .chb-4b__pic { transform: scale(1.04); }
   }
   .chb-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
@@ -205,10 +205,10 @@
      ===================================================================== */
   .chb-1a { overflow: hidden; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) 272px; align-items: center; gap: var(--sp-32);
     padding: var(--sp-32); border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--fill-secondary-muted), var(--fill-secondary-high)), var(--bg-primary); }
-  .chb-1a__arc { position: absolute; z-index: -1; right: -30%; top: -35%; height: 150%; width: auto; max-width: none; opacity: 0.8; pointer-events: none; }
+  .chb .chb-1a__arc { position: absolute; z-index: -1; right: -30%; top: -35%; height: 150%; width: auto; max-width: none; opacity: 0.8; pointer-events: none; }
   /* sized from the card's height so the file's own frame (its shapes run past it) always sits outside the card: no straight cuts (user, 16 Dec 2026) */
   .chb-1a__list { display: grid; gap: var(--sp-8); margin: var(--sp-16) 0 0; padding: 0; list-style: none; }
-  .chb-1a__list li { display: flex; align-items: flex-start; gap: var(--sp-8); font-size: var(--ch-font-body-md); line-height: 24px; }
+  .chb-1a__list [role="listitem"] { display: flex; align-items: flex-start; gap: var(--sp-8); font-size: var(--ch-font-body-md); line-height: 24px; }
   .chb-1a__list .ic { width: 20px; height: 20px; margin-top: var(--sp-2); flex: none; color: var(--icon-secondary-high); }
   .chb-sc { background: var(--chb-raised); border-radius: var(--radius-md); box-shadow: var(--elevation-3); padding: var(--sp-16); }
   .chb-sc__top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-8); }
@@ -267,12 +267,13 @@
      ===================================================================== */
   .chb-1e { overflow: hidden; isolation: isolate; display: flex; flex-direction: column; align-items: center; text-align: center; padding: var(--sp-32) var(--sp-40);
     border-radius: var(--radius-lg); background: linear-gradient(180deg, var(--brand-primary) 0%, var(--brand-primary-80) 55%, var(--brand-black) 100%); }
-  .chb-1e__arc { position: absolute; z-index: -1; right: -28%; top: -30%; height: 150%; width: auto; max-width: none; opacity: 0.7; pointer-events: none; }
+  @media (min-width: 600px) { .chb .chb-1a__arc, .chb .chb-1e__arc { -webkit-mask-image: linear-gradient(to right, transparent, #000 35%); mask-image: linear-gradient(to right, transparent, #000 35%); } } /* full width: the art's left edge fades, never a straight cut */
+  .chb .chb-1e__arc { position: absolute; z-index: -1; right: -28%; top: -30%; height: 150%; width: auto; max-width: none; opacity: 0.7; pointer-events: none; }
   .chb-1e .chb-h { margin: 0; }
   .chb-1e .chb-p { max-width: 520px; color: rgb(var(--rgb-white) / 0.86); }
   .chb-1e .chb-p b { font-weight: 700; color: var(--label-static-white-high); }
   .chb-1e__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-8); margin: var(--sp-16) 0 0; padding: 0; list-style: none; }
-  .chb-1e__chips li { display: inline-flex; align-items: center; gap: var(--sp-8); height: 32px; padding: 0 var(--sp-12); border-radius: var(--radius-full);
+  .chb-1e__chips [role="listitem"] { display: inline-flex; align-items: center; gap: var(--sp-8); height: 32px; padding: 0 var(--sp-12); border-radius: var(--radius-full);
     background: rgb(var(--rgb-white) / 0.12); box-shadow: inset 0 0 0 1px rgb(var(--rgb-white) / 0.2); color: var(--label-static-white-high);
     font-size: var(--ch-font-label-md); line-height: 20px; font-weight: 500; }
   .chb-1e__chips .ic { width: 16px; height: 16px; }
@@ -356,13 +357,13 @@
      ===================================================================== */
   .chb-2d { overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) 280px; align-items: center; gap: var(--sp-32); padding: var(--sp-32);
     border-radius: var(--radius-lg); background: var(--chb-dark-surface); }
-  .chb-2d__list li { color: var(--label-static-white-high); }
+  .chb-2d__list [role="listitem"] { color: var(--label-static-white-high); }
   .chb-2d__list .chb-badge { background: rgb(var(--rgb-white) / 0.12); color: rgb(var(--rgb-secondary-30)); }
   .chb-2d .chb-x { color: var(--icon-static-white); }
   .chb-2d .chb-x:hover { background: rgb(var(--rgb-white) / 0.16); color: var(--icon-static-white); }
   .chb-2d .chb-x:focus-visible { box-shadow: var(--chb-ring-dark); }
   .chb-2d__list { display: grid; gap: var(--sp-12); margin: var(--sp-16) 0 0; padding: 0; list-style: none; }
-  .chb-2d__list li { display: flex; align-items: center; gap: var(--sp-12); font-size: var(--ch-font-body-md); line-height: 24px; }
+  .chb-2d__list [role="listitem"] { display: flex; align-items: center; gap: var(--sp-12); font-size: var(--ch-font-body-md); line-height: 24px; }
   .chb-2d__list .chb-badge { width: 32px; height: 32px; }
   .chb-2d__list .chb-badge .ic { width: 20px; height: 20px; }
   .chb-cert { position: relative; transform: rotate(-3deg); padding: var(--sp-8); border-radius: var(--radius-md); background: var(--brand-white); box-shadow: var(--elevation-4); color: var(--label-static-black-high); }
@@ -404,7 +405,7 @@
   .chb-3c { padding: var(--sp-32); border-radius: var(--radius-lg); background: var(--bg-secondary); }
   .chb-3c__head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-24); }
   .chb-3c__steps { counter-reset: st; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-16); margin: var(--sp-24) 0 0; padding: 0; list-style: none; }
-  .chb-3c__steps li { display: flex; flex-direction: column; gap: var(--sp-12); padding: var(--sp-20); border-radius: var(--radius-md); background: var(--chb-tile); }
+  .chb-3c__steps [role="listitem"] { display: flex; flex-direction: column; gap: var(--sp-12); padding: var(--sp-20); border-radius: var(--radius-md); background: var(--chb-tile); }
   .chb-3c__top { display: flex; align-items: center; justify-content: space-between; }
   .chb-3c__top .chb-badge { width: 48px; height: 48px; }
   .chb-3c__n { font-size: var(--ch-font-label-sm); line-height: 16px; font-weight: 700; color: var(--chb-teal-text); }
@@ -442,12 +443,13 @@
   .chb-4a__shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-16); margin: var(--sp-24) 0 0; padding: 0; list-style: none; }
   .chb-4a__item { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: var(--radius-md); background: var(--chb-tile); box-shadow: var(--elevation-2);
     color: var(--label-grey-high); text-decoration: none; transition: box-shadow 0.3s ease, transform 0.3s var(--chb-ease); }
+  .chb .chb-4a__item { box-shadow: var(--elevation-2); } /* stronger than Elementor's .elementor a { box-shadow: none } */
   .chb-4a__item:hover { box-shadow: var(--elevation-3); transform: translateY(-2px); color: var(--label-grey-high); }
   .chb-4a__item:focus-visible { outline: none; box-shadow: var(--focus-ring); }
   :root[data-theme="dark"] .chb-4a__item { box-shadow: inset 0 0 0 1px var(--fill-grey-low); }
-  .chb-4a__pic { aspect-ratio: 4 / 3; overflow: hidden; background: var(--fill-grey-low); }
-  .chb-4a__pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; }
-  .chb-4a__pic--coin img { object-position: 57% 54%; transform: scale(1.7); transform-origin: 57% 54%; }
+  .chb-4a__pic { aspect-ratio: 1080 / 1468; overflow: hidden; background: var(--fill-grey-low); } /* the photo's own shape: the product is never cropped */
+  .chb .chb-4a__pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  .chb .chb-4a__pic--coin img { object-position: 57% 54%; transform: scale(1.7); transform-origin: 57% 54%; }
   .chb-4a__body { display: grid; gap: var(--sp-4); padding: var(--sp-12) var(--sp-16) var(--sp-16); }
   .chb-4a__name { font-size: var(--ch-font-label-md); line-height: 20px; font-weight: 500; }
 
@@ -456,7 +458,7 @@
      ===================================================================== */
   .chb-4b { overflow: hidden; isolation: isolate; display: flex; align-items: center; min-height: 288px; padding: var(--sp-32) var(--sp-40);
     border-radius: var(--radius-lg); background: var(--brand-black); }
-  .chb-4b__pic { position: absolute; z-index: -2; top: 0; right: 0; bottom: 0; width: 52%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .chb .chb-4b__pic { position: absolute; z-index: -2; top: 0; right: 0; bottom: 0; width: 52%; height: 100%; object-fit: cover; object-position: 50% 30%; }
   .chb-4b::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
     background: linear-gradient(90deg, var(--brand-black) 49%, rgb(var(--rgb-black) / 0.7) 60%, rgb(var(--rgb-black) / 0.2) 78%, transparent 92%); }
   .chb-4b__copy { max-width: 400px; }
@@ -469,7 +471,7 @@
   .chb-4c__cats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-16); margin: var(--sp-24) 0 0; padding: 0; list-style: none; }
   .chb-4c__cat { display: flex; flex-direction: column; gap: var(--sp-8); color: var(--label-static-white-high); text-decoration: none; border-radius: var(--radius-md); }
   .chb-4c__pic { display: block; aspect-ratio: 5 / 4; overflow: hidden; border-radius: var(--radius-md); background: var(--brand-white); box-shadow: var(--elevation-2); transition: box-shadow 0.3s ease, transform 0.3s var(--chb-ease); }
-  .chb-4c__pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .chb .chb-4c__pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
   .chb-4c__cat:hover { color: var(--label-static-white-high); }
   .chb-4c__cat:hover .chb-4c__pic { box-shadow: var(--elevation-3); transform: translateY(-2px); }
   .chb-4c__cat:focus-visible { outline: none; box-shadow: var(--chb-ring-dark); }
@@ -479,15 +481,15 @@
      The tiles rise in once when the block scrolls into view (the script adds .chb-anim, then .is-in). Hover zoom: see the shared hover rules.
      Without the script, or with reduced motion, everything simply shows. */
   .chb-4a, .chb-4c { overflow: hidden; isolation: isolate; }
-  .chb-4a__shelf > li:nth-child(2), .chb-4c__cats > li:nth-child(2) { --i: 1; }
-  .chb-4a__shelf > li:nth-child(3), .chb-4c__cats > li:nth-child(3) { --i: 2; }
-  .chb-4c__cats > li:nth-child(4) { --i: 3; }
-  .chb-anim .chb-4a__shelf > li, .chb-anim .chb-4c__cats > li, .chb-anim .chb-4b__copy > * { opacity: 0; transform: translateY(6px);
+  .chb-4a__shelf > [role="listitem"]:nth-child(2), .chb-4c__cats > [role="listitem"]:nth-child(2) { --i: 1; }
+  .chb-4a__shelf > [role="listitem"]:nth-child(3), .chb-4c__cats > [role="listitem"]:nth-child(3) { --i: 2; }
+  .chb-4c__cats > [role="listitem"]:nth-child(4) { --i: 3; }
+  .chb-anim .chb-4a__shelf > [role="listitem"], .chb-anim .chb-4c__cats > [role="listitem"], .chb-anim .chb-4b__copy > * { opacity: 0; transform: translateY(6px);
     transition: opacity 0.6s ease, transform 0.7s var(--chb-ease); transition-delay: calc(var(--i, 0) * 80ms + 100ms); }
   .chb-anim .chb-4b__copy > :nth-child(2) { --i: 1; }
   .chb-anim .chb-4b__copy > :nth-child(3) { --i: 2; }
   .chb-anim .chb-4b__copy > :nth-child(4) { --i: 3; }
-  .chb-anim.is-in .chb-4a__shelf > li, .chb-anim.is-in .chb-4c__cats > li, .chb-anim.is-in .chb-4b__copy > * { opacity: 1; transform: none; }
+  .chb-anim.is-in .chb-4a__shelf > [role="listitem"], .chb-anim.is-in .chb-4c__cats > [role="listitem"], .chb-anim.is-in .chb-4b__copy > * { opacity: 1; transform: none; }
 
   /* ---------- Tablet ---------- */
   @media (max-width: 839px) {
@@ -513,13 +515,13 @@
     .chb-3b .chb-media { aspect-ratio: 4 / 3; }
     .chb-3c__head { flex-direction: column; align-items: flex-start; }
     .chb-3c__steps { grid-template-columns: minmax(0, 1fr); }
-    .chb-3c__steps li { flex-direction: row; align-items: center; gap: var(--sp-16); padding: var(--sp-16); }
+    .chb-3c__steps [role="listitem"] { flex-direction: row; align-items: center; gap: var(--sp-16); padding: var(--sp-16); }
     .chb-3c__top { flex-direction: column-reverse; gap: var(--sp-4); }
     .chb-3d .chb-media { aspect-ratio: 16 / 9; }
     .chb-4a__head { flex-direction: column; align-items: flex-start; }
     .chb-4b { padding: var(--sp-32); }
     .chb-4b__copy { max-width: 340px; }
-    .chb-4b__pic { width: 58%; }
+    .chb .chb-4b__pic { width: 58%; }
     .chb-4c { padding: var(--sp-32) var(--sp-24); }
     .chb-4c__head { flex-direction: column; align-items: flex-start; }
     .chb-4c__cats { gap: var(--sp-12); }
@@ -529,7 +531,7 @@
   @media (max-width: 599px) {
     .chb-h { font-size: var(--ch-font-title-lg); line-height: 32px; }
     .chb-1a, .chb-1c, .chb-3a { padding: var(--sp-24) var(--sp-16); }
-    .chb-1a__arc { right: -70%; top: -15%; height: 140%; }
+    .chb .chb-1a__arc { right: -70%; top: -15%; height: 140%; }
     .chb-sc { max-width: none; }
     .chb-btn { width: 100%; }
     .chb-foot .chb-proof { width: 100%; text-align: center; }
@@ -584,7 +586,7 @@
     .chb-1c { padding: var(--sp-20) var(--sp-16); }
     /* 1E: the chips wrap */
     .chb-1e { padding: var(--sp-24) var(--sp-16); }
-    .chb-1e__arc { right: -60%; top: -15%; height: 140%; }
+    .chb .chb-1e__arc { right: -60%; top: -15%; height: 140%; }
     .chb-1e__chips { margin-top: var(--sp-12); }
     .chb-1e .chb-foot { align-self: stretch; }
     /* 1D: one full row of the keys that matter (1, 4, 6, W); the card edge cuts through the phone body below it, never through keys */
@@ -655,7 +657,7 @@
     .chb-3c { display: flex; flex-direction: column; padding: var(--sp-20) var(--sp-16); }
     .chb-3c__head { display: contents; }
     .chb-3c__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-8); margin-top: var(--sp-16); }
-    .chb-3c__steps li { flex-direction: column; align-items: center; gap: var(--sp-8); padding: var(--sp-12) var(--sp-8); text-align: center; }
+    .chb-3c__steps [role="listitem"] { flex-direction: column; align-items: center; gap: var(--sp-8); padding: var(--sp-12) var(--sp-8); text-align: center; }
     .chb-3c__top .chb-badge { width: 40px; height: 40px; }
     .chb-3c__n, .chb-3c__d { display: none; }
     .chb-3c__t { font-size: var(--ch-font-label-md); line-height: 20px; }
@@ -672,7 +674,6 @@
     .chb-4a .chb-eyebrow { display: none; }
     .chb-4a .chb-h { margin-top: 0; }
     .chb-4a__shelf { gap: var(--sp-8); margin-top: var(--sp-12); }
-    .chb-4a__pic { aspect-ratio: 1; }
     .chb-4a__body { padding: var(--sp-8); }
     .chb-4a .chb-price s, .chb-4a .chb-price em { display: none; }
     .chb-4a__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* still names the link */
@@ -683,7 +684,7 @@
     .chb-4b__copy { max-width: none; width: 100%; }
     .chb-4b .chb-h { max-width: 62%; }
     .chb-4b .chb-h { font-size: var(--ch-font-title-lg); line-height: 32px; }
-    .chb-4b__pic { width: 56%; }
+    .chb .chb-4b__pic { width: 56%; }
     .chb-4b::before { background: linear-gradient(90deg, var(--brand-black) 45%, rgb(var(--rgb-black) / 0.6) 64%, rgb(var(--rgb-black) / 0.15) 100%); }
     .chb-4b .chb-foot { margin-top: var(--sp-24); }
     /* 4C–4E: four small tiles in one row, the button last */
@@ -708,8 +709,10 @@
     .chb-qc__main { display: flex; flex-direction: column; justify-content: center; }
     .chb-4a { padding-block: var(--sp-24); }
     .chb-4a__shelf { margin-top: var(--sp-16); }
-    .chb-4a__pic { aspect-ratio: 16 / 9; }
-    .chb-4a__body { padding: var(--sp-8) var(--sp-12) var(--sp-12); }
+    .chb-4a__item { flex-direction: row; align-items: center; } /* full width: whole photo on the left, name and price beside it */
+    .chb-4a__pic { flex: none; width: 128px; }
+    .chb-4c__pic { aspect-ratio: auto; height: 138px; }
+    .chb-4a__body { align-content: center; gap: var(--sp-8); padding: var(--sp-12) var(--sp-16); }
     .chb-4a__shelf { margin-top: var(--sp-12); }
     .chb-1a { padding-block: var(--sp-24); }
     .chb-1a__list { margin-top: var(--sp-12); }
@@ -722,6 +725,10 @@
   @media (max-width: 599px) {
     .chb-1a, .chb-1c, .chb-1e, .chb-4a, .chb-4b, .chb-4c, .chb-qa, .chb-qc, .chb-2d { min-height: 300px; }
     .chb-1a, .chb-1c, .chb-1e, .chb-4a, .chb-4c, .chb-2d { justify-content: center; }
+    .chb-4a { padding-block: var(--sp-16); } /* whole product photos are taller: tighter spacing keeps Store A at 300 px */
+    .chb-4a__shelf { margin-top: var(--sp-8); }
+    .chb-4a__head .chb-btn { margin-top: var(--sp-12); }
+    .chb-4a__body { padding: var(--sp-4) var(--sp-8) var(--sp-8); }
     .chb-qa { align-content: center; }
     .chb-qc__main { display: flex; flex-direction: column; justify-content: center; padding: var(--sp-8) var(--sp-16) var(--sp-12); }
     .chb-qc .chb-q { line-height: 24px; }
@@ -733,7 +740,7 @@
     .chb-cert__in { padding: var(--sp-8); }
     .chb-cert__t { line-height: 20px; }
   }
-  @media (prefers-reduced-motion: reduce) { .chb-4a__pic img, .chb-4c__pic img, .chb-4b__pic { transition: none; transform: none; } .chb-4a__pic--coin img { transform: scale(1.7); } .chb-btn, .chb-opt, .chb-x, .chb-4a__item, .chb-4c__pic { transition: none; } .chb-4a__item:hover, .chb-4c__cat:hover .chb-4c__pic { transform: none; } .chb-btn::after { animation: none; display: none; } }
+  @media (prefers-reduced-motion: reduce) { .chb .chb-4a__pic img, .chb .chb-4c__pic img, .chb .chb-4b__pic { transition: none; transform: none; } .chb .chb-4a__pic--coin img { transform: scale(1.7); } .chb-btn, .chb-opt, .chb-x, .chb-4a__item, .chb-4c__pic { transition: none; } .chb-4a__item:hover, .chb-4c__cat:hover .chb-4c__pic { transform: none; } .chb-btn::after { animation: none; display: none; } }
 </style>
 </head>
 <body>
@@ -850,19 +857,19 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <div class="rv__article">
           <p>Net run rate decides more league tables than most teams expect. Two sides on the same points are split by how fast they scored and how fast they&nbsp;conceded.</p>
           <aside class="chb chb-1a" aria-labelledby="t1a">
-            <img class="chb-1a__arc chb-only-light" src="ds/parabola-green-light.svg" alt="" width="1920" height="1080">
-            <img class="chb-1a__arc chb-only-dark" src="ds/parabola-green-dark.svg" alt="" width="1920" height="1080">
+            <img class="chb-1a__arc chb-only-light" src="ds/parabola-green-light.svg" alt="">
+            <img class="chb-1a__arc chb-only-dark" src="ds/parabola-green-dark.svg" alt="">
             <div>
-              <p class="chb-eyebrow">Ball-by-ball scoring</p>
+              <div class="chb-eyebrow">Ball-by-ball scoring</div>
               <h4 class="chb-h" id="t1a">Score all your matches for&nbsp;free</h4>
-              <ul class="chb-1a__list">
-                <li><i class="ic" data-ic="tick-mark" data-s="20"></i>A live scorecard for every&nbsp;ball</li>
-                <li><i class="ic" data-ic="tick-mark" data-s="20"></i>Player stats after every&nbsp;match</li>
-                <li><i class="ic" data-ic="tick-mark" data-s="20"></i>Your team's history in one&nbsp;place</li>
-              </ul>
+              <div class="chb-1a__list" role="list">
+                <div role="listitem"><i class="ic" data-ic="tick-mark" data-s="20"></i>A live scorecard for every&nbsp;ball</div>
+                <div role="listitem"><i class="ic" data-ic="tick-mark" data-s="20"></i>Player stats after every&nbsp;match</div>
+                <div role="listitem"><i class="ic" data-ic="tick-mark" data-s="20"></i>Your team's history in one&nbsp;place</div>
+              </div>
               <div class="chb-foot">
                 <a class="chb-btn" href="https://crhero.link/blog/RVjr" target="_blank" rel="noopener">Start scoring<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
-                <p class="chb-proof">49M+ cricketers score with&nbsp;CricHeroes</p>
+                <div class="chb-proof">49M+ cricketers score with&nbsp;CricHeroes</div>
               </div>
             </div>
             <div class="chb-sc" aria-hidden="true">
@@ -886,9 +893,9 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           <aside class="chb chb-1b" aria-labelledby="t1b">
             <div class="chb-1b__stat"><span class="chb-1b__num">49M+</span><span class="chb-1b__lbl">cricketers score their matches with&nbsp;CricHeroes</span></div>
             <div class="chb-1b__body">
-              <p class="chb-eyebrow">Ball-by-ball scoring</p>
+              <div class="chb-eyebrow">Ball-by-ball scoring</div>
               <h4 class="chb-h" id="t1b">Score all your matches for&nbsp;free</h4>
-              <p class="chb-p">Live scorecards, player stats and your team's history, all in one&nbsp;app.</p>
+              <div class="chb-p">Live scorecards, player stats and your team's history, all in one&nbsp;app.</div>
             </div>
             <a class="chb-btn" href="https://crhero.link/blog/RVjr" target="_blank" rel="noopener">Start scoring<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
           </aside>
@@ -902,12 +909,12 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <div class="rv__article">
           <p>Net run rate decides more league tables than most teams expect. Two sides on the same points are split by how fast they scored and how fast they&nbsp;conceded.</p>
           <aside class="chb chb-1c chb-darkbox" aria-labelledby="t1c">
-            <p class="chb-eyebrow">Ball-by-ball scoring</p>
+            <div class="chb-eyebrow">Ball-by-ball scoring</div>
             <h4 class="chb-h" id="t1c">Score every ball of every match for&nbsp;free</h4>
-            <p class="chb-p">A live scorecard, player stats and match history, ready the moment the last ball is&nbsp;bowled.</p>
+            <div class="chb-p">A live scorecard, player stats and match history, ready the moment the last ball is&nbsp;bowled.</div>
             <div class="chb-foot">
               <a class="chb-btn" href="https://crhero.link/blog/RVjr" target="_blank" rel="noopener">Start scoring<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
-              <p class="chb-proof">49M+ cricketers score with&nbsp;CricHeroes</p>
+              <div class="chb-proof">49M+ cricketers score with&nbsp;CricHeroes</div>
             </div>
           </aside>
           <p>The calculator above does the maths for one match. Over a season, the app keeps every score in one place, so your net run rate is always up to&nbsp;date.</p>
@@ -921,12 +928,12 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           <p>Net run rate decides more league tables than most teams expect. Two sides on the same points are split by how fast they scored and how fast they&nbsp;conceded.</p>
           <aside class="chb chb-1d" aria-labelledby="t1d">
             <div class="chb-1d__copy">
-              <p class="chb-eyebrow">Ball-by-ball scoring</p>
+              <div class="chb-eyebrow">Ball-by-ball scoring</div>
               <h4 class="chb-h" id="t1d">Score all your matches for&nbsp;free</h4>
-              <p class="chb-p">One tap a ball. Runs, extras and wickets add up on their own, and the scorecard updates live for everyone&nbsp;watching.</p>
+              <div class="chb-p">One tap a ball. Runs, extras and wickets add up on their own, and the scorecard updates live for everyone&nbsp;watching.</div>
               <div class="chb-foot">
                 <a class="chb-btn" href="https://crhero.link/blog/RVjr" target="_blank" rel="noopener">Start scoring<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
-                <p class="chb-proof">49M+ cricketers score with&nbsp;CricHeroes</p>
+                <div class="chb-proof">49M+ cricketers score with&nbsp;CricHeroes</div>
               </div>
             </div>
             <div class="chb-phone" aria-hidden="true">
@@ -950,17 +957,17 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <div class="rv__article">
           <p>Net run rate decides more league tables than most teams expect. Two sides on the same points are split by how fast they scored and how fast they&nbsp;conceded.</p>
           <aside class="chb chb-1e chb-darkbox" aria-labelledby="t1e">
-            <img class="chb-1e__arc" src="ds/parabola-red-dark.svg" alt="" width="1920" height="1080">
+            <img class="chb-1e__arc" src="ds/parabola-red-dark.svg" alt="">
             <h4 class="chb-h" id="t1e">Score all your matches for&nbsp;free</h4>
-            <p class="chb-p">From friendly matches to big tournaments, <b>CricHeroes</b> helps you score, stream and analyse your&nbsp;game.</p>
-            <ul class="chb-1e__chips">
-              <li><i class="ic" data-ic="clock" data-s="16"></i>Live scoring</li>
-              <li><i class="ic" data-ic="live" data-s="16"></i>Live streaming</li>
-              <li><i class="ic" data-ic="insights" data-s="16"></i>Analytics</li>
-            </ul>
+            <div class="chb-p">From friendly matches to big tournaments, <b>CricHeroes</b> helps you score, stream and analyse your&nbsp;game.</div>
+            <div class="chb-1e__chips" role="list">
+              <div role="listitem"><i class="ic" data-ic="clock" data-s="16"></i>Live scoring</div>
+              <div role="listitem"><i class="ic" data-ic="live" data-s="16"></i>Live streaming</div>
+              <div role="listitem"><i class="ic" data-ic="insights" data-s="16"></i>Analytics</div>
+            </div>
             <div class="chb-foot">
               <a class="chb-btn" href="https://crhero.link/blog/RVjr" target="_blank" rel="noopener">Start scoring now<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
-              <p class="chb-proof">Used by 49M+ cricketers around the&nbsp;world</p>
+              <div class="chb-proof">Used by 49M+ cricketers around the&nbsp;world</div>
             </div>
           </aside>
           <p>The calculator above does the maths for one match. Over a season, the app keeps every score in one place, so your net run rate is always up to&nbsp;date.</p>
@@ -993,9 +1000,9 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
             <div class="chb-qa__top">
               <span class="chb-badge"><i class="ic" data-ic="leather-ball" data-s="24"></i></span>
               <div>
-                <p class="chb-eyebrow">Cricket quiz · guess the&nbsp;length</p>
+                <div class="chb-eyebrow">Cricket quiz · guess the&nbsp;length</div>
                 <h4 class="chb-q" id="q2a">How long is a cricket pitch, from stump to&nbsp;stump?</h4>
-                <p class="chb-hint">Drag the ball to your guess, then check&nbsp;it.</p>
+                <div class="chb-hint">Drag the ball to your guess, then check&nbsp;it.</div>
               </div>
             </div>
             <div class="chb-qa__read" aria-hidden="true"><span class="chb-qa__num">19</span><span class="chb-qa__unit">yards</span></div>
@@ -1004,7 +1011,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
               <input class="chb-range" type="range" min="16" max="26" step="1" value="19" aria-label="Your guess, in yards" aria-valuetext="19 yards">
               <div class="chb-qa__ticks" aria-hidden="true"><span style="left: 0.0%">16</span><span style="left: 10.0%">17</span><span style="left: 20.0%">18</span><span style="left: 30.0%">19</span><span style="left: 40.0%">20</span><span style="left: 50.0%">21</span><span class="is-key" style="left: 60.0%">22</span><span style="left: 70.0%">23</span><span style="left: 80.0%">24</span><span style="left: 90.0%">25</span><span style="left: 100.0%">26</span></div>
             </div>
-            <p class="chb-msg" aria-live="polite"></p>
+            <div class="chb-msg" aria-live="polite"></div>
             <div class="chb-foot">
               <button type="button" class="chb-btn chb-btn--grey chb-qa__check">Check my guess</button>
               <a class="chb-btn" href="https://blog.cricheroes.com/cricket-quiz/" target="_blank" rel="noopener">Take the full quiz<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
@@ -1023,17 +1030,17 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           <p>Most fans know the big records. Fewer know the small print of the Laws, which is where most arguments in club cricket&nbsp;start.</p>
           <aside class="chb chb-qb chb-quiz" aria-labelledby="q2b" data-ok="Right call: not out. A ball that hits the pad outside off stump while the batter plays a shot can't be LBW." data-no="Not this time: it's not out. A ball that hits the pad outside off stump while the batter plays a shot can't be LBW.">
             <div class="chb-qb__top">
-              <p class="chb-eyebrow">Cricket quiz · you're the&nbsp;umpire</p>
-              <p class="chb-qb__scene">The ball hits the batter's pad outside the line of off stump. They were playing a&nbsp;shot.</p>
+              <div class="chb-eyebrow">Cricket quiz · you're the&nbsp;umpire</div>
+              <div class="chb-qb__scene">The ball hits the batter's pad outside the line of off stump. They were playing a&nbsp;shot.</div>
               <h4 class="chb-qb__ask" id="q2b">Out or not&nbsp;out?</h4>
             </div>
             <div class="chb-qb__bottom">
-              <ul class="chb-qb__calls" role="list">
-                <li><button type="button" class="chb-opt" data-right="false"><i class="ic chb-no" data-ic="close-without-circle" data-s="20"></i><i class="ic chb-ok" data-ic="tick-mark" data-s="20"></i>Out</button></li>
-                <li><button type="button" class="chb-opt" data-right="true"><i class="ic chb-no" data-ic="close-without-circle" data-s="20"></i><i class="ic chb-ok" data-ic="tick-mark" data-s="20"></i>Not out</button></li>
-              </ul>
-              <p class="chb-msg" aria-live="polite"></p>
-              <div class="chb-foot"><a class="chb-btn" href="https://blog.cricheroes.com/cricket-quiz/" target="_blank" rel="noopener">Take the full quiz<i class="ic" data-ic="right-arrow" data-s="20"></i></a><p class="chb-proof">Earn a certificate of&nbsp;expertise</p></div>
+              <div class="chb-qb__calls" role="list">
+                <div role="listitem"><button type="button" class="chb-opt" data-right="false"><i class="ic chb-no" data-ic="close-without-circle" data-s="20"></i><i class="ic chb-ok" data-ic="tick-mark" data-s="20"></i>Out</button></div>
+                <div role="listitem"><button type="button" class="chb-opt" data-right="true"><i class="ic chb-no" data-ic="close-without-circle" data-s="20"></i><i class="ic chb-ok" data-ic="tick-mark" data-s="20"></i>Not out</button></div>
+              </div>
+              <div class="chb-msg" aria-live="polite"></div>
+              <div class="chb-foot"><a class="chb-btn" href="https://blog.cricheroes.com/cricket-quiz/" target="_blank" rel="noopener">Take the full quiz<i class="ic" data-ic="right-arrow" data-s="20"></i></a><div class="chb-proof">Earn a certificate of&nbsp;expertise</div></div>
             </div>
             <button type="button" class="chb-x" aria-label="Close the quiz card"><i class="ic" data-ic="close-without-circle" data-s="20"></i></button>
           </aside>
@@ -1049,18 +1056,18 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           <p>Most fans know the big records. Fewer know the small print of the Laws, which is where most arguments in club cricket&nbsp;start.</p>
           <aside class="chb chb-qc chb-quiz" aria-labelledby="q2c" data-ok="That’s right: three wickets in three balls is a hat-trick." data-no="Not quite: three wickets in three balls is a hat-trick.">
             <div class="chb-qc__stub">
-              <p class="chb-eyebrow">Quiz of the day</p>
+              <div class="chb-eyebrow">Quiz of the day</div>
               <span class="chb-qc__day">15</span><span class="chb-qc__mon">Dec</span>
             </div>
             <div class="chb-qc__main">
               <h4 class="chb-q" id="q2c">What do you call three wickets in three balls by the same&nbsp;bowler?</h4>
-              <ul class="chb-qc__chips" role="list">
-                <li><button type="button" class="chb-opt" data-right="false"><i class="ic chb-no" data-ic="close-without-circle" data-s="20"></i><i class="ic chb-ok" data-ic="tick-mark" data-s="20"></i>A maiden</button></li>
-                <li><button type="button" class="chb-opt" data-right="true"><i class="ic chb-no" data-ic="close-without-circle" data-s="20"></i><i class="ic chb-ok" data-ic="tick-mark" data-s="20"></i>A hat-trick</button></li>
-                <li><button type="button" class="chb-opt" data-right="false"><i class="ic chb-no" data-ic="close-without-circle" data-s="20"></i><i class="ic chb-ok" data-ic="tick-mark" data-s="20"></i>A triple wicket</button></li>
-              </ul>
-              <p class="chb-msg" aria-live="polite"></p>
-              <div class="chb-foot"><a class="chb-btn" href="https://blog.cricheroes.com/cricket-quiz/" target="_blank" rel="noopener">Take the full quiz<i class="ic" data-ic="right-arrow" data-s="20"></i></a><p class="chb-proof">Earn a certificate of&nbsp;expertise</p></div>
+              <div class="chb-qc__chips" role="list">
+                <div role="listitem"><button type="button" class="chb-opt" data-right="false"><i class="ic chb-no" data-ic="close-without-circle" data-s="20"></i><i class="ic chb-ok" data-ic="tick-mark" data-s="20"></i>A maiden</button></div>
+                <div role="listitem"><button type="button" class="chb-opt" data-right="true"><i class="ic chb-no" data-ic="close-without-circle" data-s="20"></i><i class="ic chb-ok" data-ic="tick-mark" data-s="20"></i>A hat-trick</button></div>
+                <div role="listitem"><button type="button" class="chb-opt" data-right="false"><i class="ic chb-no" data-ic="close-without-circle" data-s="20"></i><i class="ic chb-ok" data-ic="tick-mark" data-s="20"></i>A triple wicket</button></div>
+              </div>
+              <div class="chb-msg" aria-live="polite"></div>
+              <div class="chb-foot"><a class="chb-btn" href="https://blog.cricheroes.com/cricket-quiz/" target="_blank" rel="noopener">Take the full quiz<i class="ic" data-ic="right-arrow" data-s="20"></i></a><div class="chb-proof">Earn a certificate of&nbsp;expertise</div></div>
             </div>
             <button type="button" class="chb-x" aria-label="Close the quiz card"><i class="ic" data-ic="close-without-circle" data-s="20"></i></button>
           </aside>
@@ -1076,13 +1083,13 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           <p>Most fans know the big records. Fewer know the small print of the Laws, which is where most arguments in club cricket&nbsp;start.</p>
           <aside class="chb chb-2d chb-quiz chb-darkbox" aria-labelledby="q2d">
             <div>
-              <p class="chb-eyebrow">Cricket quiz</p>
+              <div class="chb-eyebrow">Cricket quiz</div>
               <h4 class="chb-h" id="q2d">Are you a cricket&nbsp;expert?</h4>
-              <ul class="chb-2d__list">
-                <li><span class="chb-badge"><i class="ic" data-ic="leather-ball" data-s="20"></i></span>Questions on the Laws, records and&nbsp;players</li>
-                <li><span class="chb-badge"><i class="ic" data-ic="award" data-s="20"></i></span>A certificate with your&nbsp;score</li>
-                <li><span class="chb-badge"><i class="ic" data-ic="share" data-s="20"></i></span>Share it with your&nbsp;team</li>
-              </ul>
+              <div class="chb-2d__list" role="list">
+                <div role="listitem"><span class="chb-badge"><i class="ic" data-ic="leather-ball" data-s="20"></i></span>Questions on the Laws, records and&nbsp;players</div>
+                <div role="listitem"><span class="chb-badge"><i class="ic" data-ic="award" data-s="20"></i></span>A certificate with your&nbsp;score</div>
+                <div role="listitem"><span class="chb-badge"><i class="ic" data-ic="share" data-s="20"></i></span>Share it with your&nbsp;team</div>
+              </div>
               <div class="chb-foot">
                 <a class="chb-btn" href="https://blog.cricheroes.com/cricket-quiz/" target="_blank" rel="noopener">Take the quiz<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
               </div>
@@ -1133,9 +1140,9 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
               <span class="chb-bug"><span><b>RS 142/3</b> · 16.2 ov</span><span>Need 28 off 22</span></span>
             </div>
             <div>
-              <p class="chb-eyebrow">CricHeroes Stream</p>
+              <div class="chb-eyebrow">CricHeroes Stream</div>
               <h4 class="chb-h" id="t3a">Stream your matches&nbsp;live</h4>
-              <p class="chb-p">Go live from your phone with the score on screen, so family and friends can watch every ball from&nbsp;anywhere.</p>
+              <div class="chb-p">Go live from your phone with the score on screen, so family and friends can watch every ball from&nbsp;anywhere.</div>
               <div class="chb-foot"><a class="chb-btn" href="https://crhero.link/blog/RVjr" target="_blank" rel="noopener">Start streaming<i class="ic" data-ic="right-arrow" data-s="20"></i></a></div>
             </div>
           </aside>
@@ -1156,9 +1163,9 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
               <span class="chb-3b__scrim" aria-hidden="true"></span>
               <div class="chb-3b__copy">
                 <div>
-                  <p class="chb-eyebrow">CricHeroes Stream</p>
+                  <div class="chb-eyebrow">CricHeroes Stream</div>
                   <h4 class="chb-h" id="t3b">Stream your matches&nbsp;live</h4>
-                  <p class="chb-p">Go live from your phone, with the score on screen, for everyone who can't make it to the&nbsp;ground.</p>
+                  <div class="chb-p">Go live from your phone, with the score on screen, for everyone who can't make it to the&nbsp;ground.</div>
                 </div>
                 <a class="chb-btn" href="https://crhero.link/blog/RVjr" target="_blank" rel="noopener">Start streaming<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
               </div>
@@ -1176,19 +1183,19 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           <aside class="chb chb-3c" aria-labelledby="t3c">
             <div class="chb-3c__head">
               <div>
-                <p class="chb-eyebrow">CricHeroes Stream</p>
+                <div class="chb-eyebrow">CricHeroes Stream</div>
                 <h4 class="chb-h" id="t3c">Stream your matches&nbsp;live</h4>
               </div>
               <a class="chb-btn" href="https://crhero.link/blog/RVjr" target="_blank" rel="noopener">Start streaming<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
             </div>
-            <ol class="chb-3c__steps">
-              <li><div class="chb-3c__top"><span class="chb-badge"><i class="ic" data-ic="camera" data-s="24"></i></span><span class="chb-3c__n">Step 1</span></div>
-                <div><p class="chb-3c__t">Set up your phone</p><p class="chb-3c__d">Put it behind the bowler's arm, on a&nbsp;stand.</p></div></li>
-              <li><div class="chb-3c__top"><span class="chb-badge"><i class="ic" data-ic="live" data-s="24"></i></span><span class="chb-3c__n">Step 2</span></div>
-                <div><p class="chb-3c__t">Go live</p><p class="chb-3c__d">The score shows on screen as you&nbsp;score.</p></div></li>
-              <li><div class="chb-3c__top"><span class="chb-badge"><i class="ic" data-ic="share" data-s="24"></i></span><span class="chb-3c__n">Step 3</span></div>
-                <div><p class="chb-3c__t">Share the link</p><p class="chb-3c__d">Family and friends watch from&nbsp;anywhere.</p></div></li>
-            </ol>
+            <div class="chb-3c__steps" role="list">
+              <div role="listitem"><div class="chb-3c__top"><span class="chb-badge"><i class="ic" data-ic="camera" data-s="24"></i></span><span class="chb-3c__n">Step 1</span></div>
+                <div><div class="chb-3c__t">Set up your phone</div><div class="chb-3c__d">Put it behind the bowler's arm, on a&nbsp;stand.</div></div></div>
+              <div role="listitem"><div class="chb-3c__top"><span class="chb-badge"><i class="ic" data-ic="live" data-s="24"></i></span><span class="chb-3c__n">Step 2</span></div>
+                <div><div class="chb-3c__t">Go live</div><div class="chb-3c__d">The score shows on screen as you&nbsp;score.</div></div></div>
+              <div role="listitem"><div class="chb-3c__top"><span class="chb-badge"><i class="ic" data-ic="share" data-s="24"></i></span><span class="chb-3c__n">Step 3</span></div>
+                <div><div class="chb-3c__t">Share the link</div><div class="chb-3c__d">Family and friends watch from&nbsp;anywhere.</div></div></div>
+            </div>
           </aside>
           <p>A stream also keeps the match for later, so the team can watch the big moments&nbsp;again.</p>
         </div>
@@ -1206,9 +1213,9 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
               <span class="chb-3d__bug"><span class="t">RS v TT</span><span class="s">142/3 <small>16.2 ov</small></span><span class="n">Need 28 off 22</span></span>
             </div>
             <div class="chb-3d__copy">
-              <p class="chb-eyebrow">CricHeroes Stream</p>
+              <div class="chb-eyebrow">CricHeroes Stream</div>
               <h4 class="chb-h" id="t3d">Your match, live, with the score on&nbsp;screen</h4>
-              <p class="chb-p">Go live from your phone. The score updates as you score, so everyone watching knows what's needed off every&nbsp;ball.</p>
+              <div class="chb-p">Go live from your phone. The score updates as you score, so everyone watching knows what's needed off every&nbsp;ball.</div>
               <a class="chb-btn" href="https://crhero.link/blog/RVjr" target="_blank" rel="noopener">Start streaming<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
             </div>
           </aside>
@@ -1242,22 +1249,22 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           <aside class="chb chb-4a" aria-labelledby="t4a">
             <div class="chb-4a__head">
               <div>
-                <p class="chb-eyebrow">CricHeroes Store</p>
+                <div class="chb-eyebrow">CricHeroes Store</div>
                 <h4 class="chb-h" id="t4a">Kit for your next&nbsp;match</h4>
               </div>
               <a class="chb-btn" href="https://store.cricheroes.com/?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener">Visit the store<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
             </div>
-            <ul class="chb-4a__shelf">
-              <li><a class="chb-4a__item" href="https://store.cricheroes.com/product/473/22y-black-pitch-perfect-jacket?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener">
+            <div class="chb-4a__shelf" role="list">
+              <div role="listitem"><a class="chb-4a__item" href="https://store.cricheroes.com/product/473/22y-black-pitch-perfect-jacket?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener">
                 <div class="chb-4a__pic"><img src="https://media.cricheroes.in/dressing_room/product-media/1796991410781_22_yards_in_app_store_images_15.jpg" alt="" width="1080" height="1468" loading="lazy"></div>
-                <div class="chb-4a__body"><span class="chb-4a__name">Pitch Perfect jacket</span><span class="chb-price"><b>₹1,599</b><s><span class="chb-vh">MRP </span>₹1,999</s><em>20% off</em></span></div></a></li>
-              <li><a class="chb-4a__item" href="https://store.cricheroes.com/product/476/22y-red-personalised-minefield-vest?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener">
+                <div class="chb-4a__body"><span class="chb-4a__name">Pitch Perfect jacket</span><span class="chb-price"><b>₹1,599</b><s><span class="chb-vh">MRP </span>₹1,999</s><em>20% off</em></span></div></a></div>
+              <div role="listitem"><a class="chb-4a__item" href="https://store.cricheroes.com/product/476/22y-red-personalised-minefield-vest?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener">
                 <div class="chb-4a__pic"><img src="https://media.cricheroes.in/dressing_room/product-media/1796991282367_22_yards_in_app_store_images_04__1_.jpg" alt="" width="1080" height="1468" loading="lazy"></div>
-                <div class="chb-4a__body"><span class="chb-4a__name">Minefield vest, with your name</span><span class="chb-price"><b>₹1,099</b><s><span class="chb-vh">MRP </span>₹1,399</s><em>21% off</em></span></div></a></li>
-              <li><a class="chb-4a__item" href="https://store.cricheroes.com/product/34/cricket-toss-coin?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener">
+                <div class="chb-4a__body"><span class="chb-4a__name">Minefield vest, with your name</span><span class="chb-price"><b>₹1,099</b><s><span class="chb-vh">MRP </span>₹1,399</s><em>21% off</em></span></div></a></div>
+              <div role="listitem"><a class="chb-4a__item" href="https://store.cricheroes.com/product/34/cricket-toss-coin?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener">
                 <div class="chb-4a__pic chb-4a__pic--coin"><img src="https://media.cricheroes.in/dressing_room/product-media/1776930082314_toss_coin.jpg" alt="" width="1080" height="1468" loading="lazy"></div>
-                <div class="chb-4a__body"><span class="chb-4a__name">Cricket toss coin</span><span class="chb-price"><b>₹149</b><s><span class="chb-vh">MRP </span>₹200</s><em>26% off</em></span></div></a></li>
-            </ul>
+                <div class="chb-4a__body"><span class="chb-4a__name">Cricket toss coin</span><span class="chb-price"><b>₹149</b><s><span class="chb-vh">MRP </span>₹200</s><em>26% off</em></span></div></a></div>
+            </div>
           </aside>
           <p>Win the toss, then choose well: bat first on a flat pitch, bowl first if the ball is likely to swing early&nbsp;on.</p>
         </div>
@@ -1271,12 +1278,12 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           <aside class="chb chb-4b chb-darkbox" aria-labelledby="t4b">
             <img class="chb-4b__pic" src="https://media.cricheroes.in/dressing_room/product-media/1793948219405_22_yards_in_app_store_images_14_jpg_3.jpg" alt="" width="1080" height="1468" loading="lazy">
             <div class="chb-4b__copy">
-              <p class="chb-eyebrow">New · 22 Yards winter&nbsp;collection</p>
+              <div class="chb-eyebrow">New · 22 Yards winter&nbsp;collection</div>
               <h4 class="chb-h" id="t4b">Kit for cold mornings at the&nbsp;ground</h4>
-              <p class="chb-p">Pitch Perfect jackets and Minefield vests, with your name on the vest if you want&nbsp;it.</p>
+              <div class="chb-p">Pitch Perfect jackets and Minefield vests, with your name on the vest if you want&nbsp;it.</div>
               <div class="chb-foot">
                 <a class="chb-btn" href="https://store.cricheroes.com/collection/23/22-yards-the-winter-collection?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener">Shop the collection<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
-                <p class="chb-proof">Jackets from&nbsp;₹1,599</p>
+                <div class="chb-proof">Jackets from&nbsp;₹1,599</div>
               </div>
             </div>
           </aside>
@@ -1294,17 +1301,17 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           <aside class="chb chb-4c chb-darkbox" aria-labelledby="t4c">
             <div class="chb-4c__head">
               <div>
-                <p class="chb-eyebrow">CricHeroes Store · Apparel</p>
+                <div class="chb-eyebrow">CricHeroes Store · Apparel</div>
                 <h4 class="chb-h" id="t4c">Cricket apparel for every&nbsp;match</h4>
               </div>
               <a class="chb-btn" href="https://store.cricheroes.com/?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener">Visit the store<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
             </div>
-            <ul class="chb-4c__cats">
-              <li><a class="chb-4c__cat" href="https://store.cricheroes.com/category/apparel/t-shirts?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/category/1796809810506_t_shirts_dec_9.jpg" alt="" width="512" height="512" loading="lazy"></span><span class="chb-4c__name">T-shirts</span></a></li>
-              <li><a class="chb-4c__cat" href="https://store.cricheroes.com/category/apparel/track-pants?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/category/1796809818683_track_pants_dec_9.jpg" alt="" width="512" height="512" loading="lazy"></span><span class="chb-4c__name">Track pants</span></a></li>
-              <li><a class="chb-4c__cat" href="https://store.cricheroes.com/category/apparel/shorts?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/category/1796809855869_shorts_dec_9.jpg" alt="" width="512" height="512" loading="lazy"></span><span class="chb-4c__name">Shorts</span></a></li>
-              <li><a class="chb-4c__cat" href="https://store.cricheroes.com/category/apparel/uppers?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/category/1796809863443_uppers_dec_9.jpg" alt="" width="512" height="512" loading="lazy"></span><span class="chb-4c__name">Uppers</span></a></li>
-            </ul>
+            <div class="chb-4c__cats" role="list">
+              <div role="listitem"><a class="chb-4c__cat" href="https://store.cricheroes.com/category/apparel/t-shirts?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/category/1796809810506_t_shirts_dec_9.jpg" alt="" width="512" height="512" loading="lazy"></span><span class="chb-4c__name">T-shirts</span></a></div>
+              <div role="listitem"><a class="chb-4c__cat" href="https://store.cricheroes.com/category/apparel/track-pants?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/category/1796809818683_track_pants_dec_9.jpg" alt="" width="512" height="512" loading="lazy"></span><span class="chb-4c__name">Track pants</span></a></div>
+              <div role="listitem"><a class="chb-4c__cat" href="https://store.cricheroes.com/category/apparel/shorts?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/category/1796809855869_shorts_dec_9.jpg" alt="" width="512" height="512" loading="lazy"></span><span class="chb-4c__name">Shorts</span></a></div>
+              <div role="listitem"><a class="chb-4c__cat" href="https://store.cricheroes.com/category/apparel/uppers?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/category/1796809863443_uppers_dec_9.jpg" alt="" width="512" height="512" loading="lazy"></span><span class="chb-4c__name">Uppers</span></a></div>
+            </div>
           </aside>
           <p>Win the toss, then choose well: bat first on a flat pitch, bowl first if the ball is likely to swing early&nbsp;on.</p>
         </div>
@@ -1318,17 +1325,17 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           <aside class="chb chb-4c chb-darkbox" aria-labelledby="t4d">
             <div class="chb-4c__head">
               <div>
-                <p class="chb-eyebrow">CricHeroes Store · Accessories</p>
+                <div class="chb-eyebrow">CricHeroes Store · Accessories</div>
                 <h4 class="chb-h" id="t4d">Accessories for match&nbsp;day</h4>
               </div>
               <a class="chb-btn" href="https://store.cricheroes.com/?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener">Visit the store<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
             </div>
-            <ul class="chb-4c__cats">
-              <li><a class="chb-4c__cat" href="https://store.cricheroes.com/category/accessories/caps?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/category/1796809878453_caps_dec_9.jpg" alt="" width="512" height="512" loading="lazy"></span><span class="chb-4c__name">Caps</span></a></li>
-              <li><a class="chb-4c__cat" href="https://store.cricheroes.com/category/accessories/wristbands?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/category/1796809955934_wrist_band_dec_9.jpg" alt="" width="512" height="512" loading="lazy" style="object-position: 50% 50%"></span><span class="chb-4c__name">Wristbands</span></a></li>
-              <li><a class="chb-4c__cat" href="https://store.cricheroes.com/category/accessories/socks?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/category/1796809983424_socks_dec_9.jpg" alt="" width="512" height="512" loading="lazy" style="object-position: 50% 50%"></span><span class="chb-4c__name">Socks</span></a></li>
-              <li><a class="chb-4c__cat" href="https://store.cricheroes.com/category/accessories/toss-coin?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/category/1796809991315_toss_coin_dec_9.jpg" alt="" width="512" height="512" loading="lazy" style="object-position: 50% 50%"></span><span class="chb-4c__name">Toss coins</span></a></li>
-            </ul>
+            <div class="chb-4c__cats" role="list">
+              <div role="listitem"><a class="chb-4c__cat" href="https://store.cricheroes.com/category/accessories/caps?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/category/1796809878453_caps_dec_9.jpg" alt="" width="512" height="512" loading="lazy"></span><span class="chb-4c__name">Caps</span></a></div>
+              <div role="listitem"><a class="chb-4c__cat" href="https://store.cricheroes.com/category/accessories/wristbands?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/category/1796809955934_wrist_band_dec_9.jpg" alt="" width="512" height="512" loading="lazy" style="object-position: 50% 50%"></span><span class="chb-4c__name">Wristbands</span></a></div>
+              <div role="listitem"><a class="chb-4c__cat" href="https://store.cricheroes.com/category/accessories/socks?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/category/1796809983424_socks_dec_9.jpg" alt="" width="512" height="512" loading="lazy" style="object-position: 50% 50%"></span><span class="chb-4c__name">Socks</span></a></div>
+              <div role="listitem"><a class="chb-4c__cat" href="https://store.cricheroes.com/category/accessories/toss-coin?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/category/1796809991315_toss_coin_dec_9.jpg" alt="" width="512" height="512" loading="lazy" style="object-position: 50% 50%"></span><span class="chb-4c__name">Toss coins</span></a></div>
+            </div>
           </aside>
           <p>Win the toss, then choose well: bat first on a flat pitch, bowl first if the ball is likely to swing early&nbsp;on.</p>
         </div>
@@ -1342,17 +1349,17 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           <aside class="chb chb-4c chb-darkbox" aria-labelledby="t4e">
             <div class="chb-4c__head">
               <div>
-                <p class="chb-eyebrow">CricHeroes Store · Kit</p>
+                <div class="chb-eyebrow">CricHeroes Store · Kit</div>
                 <h4 class="chb-h" id="t4e">Kit for batting and&nbsp;bowling</h4>
               </div>
               <a class="chb-btn" href="https://store.cricheroes.com/?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener">Visit the store<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
             </div>
-            <ul class="chb-4c__cats">
-              <li><a class="chb-4c__cat" href="https://store.cricheroes.com/category/equipment/batting?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/product-media/1778572344771_mvp_bat_1.jpg" alt="" width="512" height="512" loading="lazy" style="object-position: 50% 45%"></span><span class="chb-4c__name">Bats</span></a></li>
-              <li><a class="chb-4c__cat" href="https://store.cricheroes.com/category/equipment/batting?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/product-media/1764246225695_wlg_1.jpg" alt="" width="512" height="512" loading="lazy" style="object-position: 50% 55%"></span><span class="chb-4c__name">Leg guards</span></a></li>
-              <li><a class="chb-4c__cat" href="https://store.cricheroes.com/category/equipment/batting?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/product-media/1766826250148_cricheroes_spearhead_wheelie_bag__1.jpg" alt="" width="512" height="512" loading="lazy" style="object-position: 30% 72%"></span><span class="chb-4c__name">Kit bags</span></a></li>
-              <li><a class="chb-4c__cat" href="https://store.cricheroes.com/category/equipment/bowling?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/product-media/1793011064583_inspire_redball_pack_of_3_6.jpg" alt="" width="512" height="512" loading="lazy" style="object-position: 45% 62%"></span><span class="chb-4c__name">Leather balls</span></a></li>
-            </ul>
+            <div class="chb-4c__cats" role="list">
+              <div role="listitem"><a class="chb-4c__cat" href="https://store.cricheroes.com/category/equipment/batting?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/product-media/1778572344771_mvp_bat_1.jpg" alt="" width="512" height="512" loading="lazy" style="object-position: 50% 45%"></span><span class="chb-4c__name">Bats</span></a></div>
+              <div role="listitem"><a class="chb-4c__cat" href="https://store.cricheroes.com/category/equipment/batting?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/product-media/1764246225695_wlg_1.jpg" alt="" width="512" height="512" loading="lazy" style="object-position: 50% 55%"></span><span class="chb-4c__name">Leg guards</span></a></div>
+              <div role="listitem"><a class="chb-4c__cat" href="https://store.cricheroes.com/category/equipment/batting?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/product-media/1766826250148_cricheroes_spearhead_wheelie_bag__1.jpg" alt="" width="512" height="512" loading="lazy" style="object-position: 30% 72%"></span><span class="chb-4c__name">Kit bags</span></a></div>
+              <div role="listitem"><a class="chb-4c__cat" href="https://store.cricheroes.com/category/equipment/bowling?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/product-media/1793011064583_inspire_redball_pack_of_3_6.jpg" alt="" width="512" height="512" loading="lazy" style="object-position: 45% 62%"></span><span class="chb-4c__name">Leather balls</span></a></div>
+            </div>
           </aside>
           <p>Win the toss, then choose well: bat first on a flat pitch, bowl first if the ball is likely to swing early&nbsp;on.</p>
         </div>
