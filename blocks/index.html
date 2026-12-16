@@ -404,6 +404,54 @@
   .chb-3d .chb-p { max-width: 520px; }
   .chb-3d .chb-btn { margin-top: var(--sp-24); }
 
+  /* shared store parts (block 4, 16 Dec 2026): product photos load from the store's own server, media.cricheroes.in */
+  .chb-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .chb-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-4) var(--sp-8); font-variant-numeric: tabular-nums; }
+  .chb-price b { font-size: var(--ch-font-label-lg); line-height: 24px; font-weight: 700; color: var(--label-grey-high); }
+  .chb-price s { font-size: var(--ch-font-label-sm); line-height: 16px; color: var(--label-grey-medium); }
+  .chb-price em { font-style: normal; font-size: var(--ch-font-label-sm); line-height: 16px; font-weight: 500; color: var(--chb-teal-text); }
+
+  /* =====================================================================
+     4A · Product shelf: three products with prices, each a link
+     ===================================================================== */
+  .chb-4a { padding: var(--sp-32); border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--fill-secondary-muted), var(--fill-secondary-high)), var(--bg-primary); }
+  .chb-4a__head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-24); }
+  .chb-4a__shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-16); margin: var(--sp-24) 0 0; padding: 0; list-style: none; }
+  .chb-4a__item { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: var(--radius-md); background: var(--chb-tile); box-shadow: var(--elevation-2);
+    color: var(--label-grey-high); text-decoration: none; transition: box-shadow 0.15s ease, transform 0.15s ease; }
+  .chb-4a__item:hover { box-shadow: var(--elevation-3); transform: translateY(-2px); color: var(--label-grey-high); }
+  .chb-4a__item:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  :root[data-theme="dark"] .chb-4a__item { box-shadow: inset 0 0 0 1px var(--fill-grey-low); }
+  .chb-4a__pic { aspect-ratio: 4 / 3; overflow: hidden; background: var(--fill-grey-low); }
+  .chb-4a__pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; }
+  .chb-4a__pic--coin img { object-position: 57% 54%; transform: scale(1.7); transform-origin: 57% 54%; }
+  .chb-4a__body { display: grid; gap: var(--sp-4); padding: var(--sp-12) var(--sp-16) var(--sp-16); }
+  .chb-4a__name { font-size: var(--ch-font-label-md); line-height: 20px; font-weight: 500; }
+
+  /* =====================================================================
+     4B · Collection banner: the winter collection photo fades into black
+     ===================================================================== */
+  .chb-4b { overflow: hidden; isolation: isolate; display: flex; align-items: center; min-height: 288px; padding: var(--sp-32) var(--sp-40);
+    border-radius: var(--radius-lg); background: var(--brand-black); }
+  .chb-4b__pic { position: absolute; z-index: -2; top: 0; right: 0; bottom: 0; width: 52%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .chb-4b::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, var(--brand-black) 49%, rgb(var(--rgb-black) / 0.7) 60%, rgb(var(--rgb-black) / 0.2) 78%, transparent 92%); }
+  .chb-4b__copy { max-width: 400px; }
+  .chb-4b .chb-h { font-size: var(--ch-font-headline-md); line-height: 40px; }
+  /* =====================================================================
+     4C · 4D · 4E · Category blocks: one store group each, apparel, accessories, kit (user, 16 Dec 2026)
+     ===================================================================== */
+  .chb-4c { padding: var(--sp-32); border-radius: var(--radius-lg); background: var(--chb-dark-surface); }
+  .chb-4c__head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-24); }
+  .chb-4c__cats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-16); margin: var(--sp-24) 0 0; padding: 0; list-style: none; }
+  .chb-4c__cat { display: flex; flex-direction: column; gap: var(--sp-8); color: var(--label-static-white-high); text-decoration: none; border-radius: var(--radius-md); }
+  .chb-4c__pic { display: block; aspect-ratio: 5 / 4; overflow: hidden; border-radius: var(--radius-md); background: var(--brand-white); box-shadow: var(--elevation-2); transition: box-shadow 0.15s ease, transform 0.15s ease; }
+  .chb-4c__pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .chb-4c__cat:hover { color: var(--label-static-white-high); }
+  .chb-4c__cat:hover .chb-4c__pic { box-shadow: var(--elevation-3); transform: translateY(-2px); }
+  .chb-4c__cat:focus-visible { outline: none; box-shadow: var(--chb-ring-dark); }
+  .chb-4c__name { font-size: var(--ch-font-label-md); line-height: 20px; font-weight: 500; text-align: center; }
+
   /* ---------- Tablet ---------- */
   @media (max-width: 839px) {
     .chb-1a, .chb-1d, .chb-2d, .chb-3a { grid-template-columns: minmax(0, 1fr); }
@@ -431,6 +479,14 @@
     .chb-3c__steps li { flex-direction: row; align-items: center; gap: var(--sp-16); padding: var(--sp-16); }
     .chb-3c__top { flex-direction: column-reverse; gap: var(--sp-4); }
     .chb-3d .chb-media { aspect-ratio: 16 / 9; }
+    .chb-4a__head { flex-direction: column; align-items: flex-start; }
+    .chb-4b { padding: var(--sp-32); }
+    .chb-4b__copy { max-width: 340px; }
+    .chb-4b__pic { width: 58%; }
+    .chb-4c { padding: var(--sp-32) var(--sp-24); }
+    .chb-4c__head { flex-direction: column; align-items: flex-start; }
+    .chb-4c__cats { gap: var(--sp-12); }
+    .chb-4c__name { font-size: var(--ch-font-label-sm); line-height: 16px; }
   }
   /* ---------- Phones ---------- */
   @media (max-width: 599px) {
@@ -576,8 +632,38 @@
     .chb-3d__bug > span { padding: var(--sp-4) var(--sp-12); }
     .chb-3d__copy { padding: var(--sp-16) var(--sp-16) var(--sp-20); }
     .chb-3d .chb-btn { margin-top: var(--sp-16); }
+    /* 4A: no eyebrow; three small tiles show the photo and price, the button last */
+    .chb-4a { display: flex; flex-direction: column; padding: var(--sp-20) var(--sp-16); }
+    .chb-4a__head { display: contents; }
+    .chb-4a .chb-eyebrow { display: none; }
+    .chb-4a .chb-h { margin-top: 0; }
+    .chb-4a__shelf { gap: var(--sp-8); margin-top: var(--sp-12); }
+    .chb-4a__pic { aspect-ratio: 1; }
+    .chb-4a__body { padding: var(--sp-8); }
+    .chb-4a .chb-price s, .chb-4a .chb-price em { display: none; }
+    .chb-4a__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* still names the link */
+    .chb-4a .chb-price b { font-size: var(--ch-font-label-md); line-height: 20px; }
+    .chb-4a__head .chb-btn { order: 3; margin-top: var(--sp-16); }
+    /* 4B: the photo keeps the right half, the button runs full width over the fade */
+    .chb-4b { min-height: 0; padding: var(--sp-20) var(--sp-16); }
+    .chb-4b__copy { max-width: none; width: 100%; }
+    .chb-4b .chb-h { max-width: 62%; }
+    .chb-4b .chb-h { font-size: var(--ch-font-title-lg); line-height: 32px; }
+    .chb-4b__pic { width: 56%; }
+    .chb-4b::before { background: linear-gradient(90deg, var(--brand-black) 45%, rgb(var(--rgb-black) / 0.6) 64%, rgb(var(--rgb-black) / 0.15) 100%); }
+    .chb-4b .chb-foot { margin-top: var(--sp-24); }
+    /* 4C–4E: four small tiles in one row, the button last */
+    .chb-4c { display: flex; flex-direction: column; padding: var(--sp-20) var(--sp-16); }
+    .chb-4c__head { display: contents; }
+    .chb-4c .chb-eyebrow { display: none; }
+    .chb-4c .chb-h { margin-top: 0; }
+    .chb-4c__cats { gap: var(--sp-8); margin-top: var(--sp-12); }
+    .chb-4c__cat { gap: var(--sp-4); }
+    .chb-4c__pic { aspect-ratio: 1; border-radius: var(--radius-sm); }
+    .chb-4c__name { font-size: var(--ch-font-label-sm); line-height: 16px; }
+    .chb-4c__head .chb-btn { order: 3; margin-top: var(--sp-16); }
   }
-  @media (prefers-reduced-motion: reduce) { .chb-btn, .chb-opt, .chb-x { transition: none; } .chb-btn::after { animation: none; display: none; } }
+  @media (prefers-reduced-motion: reduce) { .chb-btn, .chb-opt, .chb-x, .chb-4a__item, .chb-4c__pic { transition: none; } .chb-4a__item:hover, .chb-4c__cat:hover .chb-4c__pic { transform: none; } .chb-btn::after { animation: none; display: none; } }
 </style>
 </head>
 <body>
@@ -616,7 +702,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <main class="rv" id="main">
   <div class="rv__bar">
     <span class="rv__brand">Blog blocks · v3</span>
-    <nav class="rv__jump" aria-label="Blocks"><a href="#scoring">Scoring</a><a href="#quiz">Quiz</a><a href="#stream">Streaming</a></nav>
+    <nav class="rv__jump" aria-label="Blocks"><a href="#scoring">Scoring</a><a href="#quiz">Quiz</a><a href="#stream">Streaming</a><a href="#store">Store</a></nav>
     <div class="rv__seg" role="group" aria-label="Theme">
       <button type="button" data-theme-set="light" aria-pressed="true">Light</button>
       <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
@@ -1016,6 +1102,148 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
             </div>
           </aside>
           <p>A stream also keeps the match for later, so the team can watch the big moments&nbsp;again.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================== 4 · STORE (16 Dec 2026) ============================== -->
+  <section class="rv__sec" id="store" aria-labelledby="s4">
+    <div class="rv__side">
+      <span class="rv__num">Block 4</span>
+      <h2 class="rv__name" id="s4">Store card</h2>
+      <p class="rv__note">New. <b>Job:</b> send readers to the CricHeroes Store. Buttons: "Visit the store", or the product or collection the block shows. <b>Pictures and prices</b> come from store.cricheroes.com (16 Dec 2026). The photos load from the store's own server, so nothing needs uploading. Prices change, so check them before&nbsp;launch.</p>
+      <ul class="rv__toc">
+        <li><a href="#s4a"><b>A</b>Product shelf</a></li>
+        <li><a href="#s4b"><b>B</b>Collection banner</a></li>
+        <li><a href="#s4c"><b>C</b>Apparel</a></li>
+        <li><a href="#s4d"><b>D</b>Accessories</a></li>
+        <li><a href="#s4e"><b>E</b>Kit</a></li>
+      </ul>
+    </div>
+    <div class="rv__opts">
+
+      <article class="rv__opt" id="s4a">
+        <div class="rv__opthead"><span class="rv__tag">Option A</span><h3 class="rv__optname">Product shelf</h3><a class="rv__dl" href="downloads/store-option-a.zip" download>Download<i class="ic" data-ic="download" data-s="16"></i></a>
+          <p class="rv__optidea">Three products with photo and price on a teal tint. Each tile opens its product page, and the button opens the store. Phones: three small tiles with the price only, the button&nbsp;last.</p></div>
+        <div class="rv__article">
+          <p>Every match starts the same way: two captains, one coin and a call in the air. What happens next depends on the toss more often than teams&nbsp;admit.</p>
+          <aside class="chb chb-4a" aria-labelledby="t4a">
+            <div class="chb-4a__head">
+              <div>
+                <p class="chb-eyebrow">CricHeroes Store</p>
+                <h4 class="chb-h" id="t4a">Kit for your next&nbsp;match</h4>
+              </div>
+              <a class="chb-btn" href="https://store.cricheroes.com/?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener">Visit the store<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
+            </div>
+            <ul class="chb-4a__shelf">
+              <li><a class="chb-4a__item" href="https://store.cricheroes.com/product/473/22y-black-pitch-perfect-jacket?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener">
+                <div class="chb-4a__pic"><img src="https://media.cricheroes.in/dressing_room/product-media/1796991410781_22_yards_in_app_store_images_15.jpg" alt="" width="1080" height="1468" loading="lazy"></div>
+                <div class="chb-4a__body"><span class="chb-4a__name">Pitch Perfect jacket</span><span class="chb-price"><b>₹1,599</b><s><span class="chb-vh">MRP </span>₹1,999</s><em>20% off</em></span></div></a></li>
+              <li><a class="chb-4a__item" href="https://store.cricheroes.com/product/476/22y-red-personalised-minefield-vest?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener">
+                <div class="chb-4a__pic"><img src="https://media.cricheroes.in/dressing_room/product-media/1796991282367_22_yards_in_app_store_images_04__1_.jpg" alt="" width="1080" height="1468" loading="lazy"></div>
+                <div class="chb-4a__body"><span class="chb-4a__name">Minefield vest, with your name</span><span class="chb-price"><b>₹1,099</b><s><span class="chb-vh">MRP </span>₹1,399</s><em>21% off</em></span></div></a></li>
+              <li><a class="chb-4a__item" href="https://store.cricheroes.com/product/34/cricket-toss-coin?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener">
+                <div class="chb-4a__pic chb-4a__pic--coin"><img src="https://media.cricheroes.in/dressing_room/product-media/1776930082314_toss_coin.jpg" alt="" width="1080" height="1468" loading="lazy"></div>
+                <div class="chb-4a__body"><span class="chb-4a__name">Cricket toss coin</span><span class="chb-price"><b>₹149</b><s><span class="chb-vh">MRP </span>₹200</s><em>26% off</em></span></div></a></li>
+            </ul>
+          </aside>
+          <p>Win the toss, then choose well: bat first on a flat pitch, bowl first if the ball is likely to swing early&nbsp;on.</p>
+        </div>
+      </article>
+
+      <article class="rv__opt" id="s4b">
+        <div class="rv__opthead"><span class="rv__tag">Option B</span><h3 class="rv__optname">Collection banner</h3><a class="rv__dl" href="downloads/store-option-b.zip" download>Download<i class="ic" data-ic="download" data-s="16"></i></a>
+          <p class="rv__optidea">The 22 Yards winter collection photo fades into black, with the copy on the left. Made for one campaign at a time: change the photo, copy and link for the next one. Phones: the photo keeps the right half, the button runs full&nbsp;width.</p></div>
+        <div class="rv__article">
+          <p>Every match starts the same way: two captains, one coin and a call in the air. What happens next depends on the toss more often than teams&nbsp;admit.</p>
+          <aside class="chb chb-4b chb-darkbox" aria-labelledby="t4b">
+            <img class="chb-4b__pic" src="https://media.cricheroes.in/dressing_room/product-media/1793948219405_22_yards_in_app_store_images_14_jpg_3.jpg" alt="" width="1080" height="1468" loading="lazy">
+            <div class="chb-4b__copy">
+              <p class="chb-eyebrow">New · 22 Yards winter&nbsp;collection</p>
+              <h4 class="chb-h" id="t4b">Kit for cold mornings at the&nbsp;ground</h4>
+              <p class="chb-p">Pitch Perfect jackets and Minefield vests, with your name on the vest if you want&nbsp;it.</p>
+              <div class="chb-foot">
+                <a class="chb-btn" href="https://store.cricheroes.com/collection/23/22-yards-the-winter-collection?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener">Shop the collection<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
+                <p class="chb-proof">Jackets from&nbsp;₹1,599</p>
+              </div>
+            </div>
+          </aside>
+          <p>Win the toss, then choose well: bat first on a flat pitch, bowl first if the ball is likely to swing early&nbsp;on.</p>
+        </div>
+      </article>
+
+
+
+      <article class="rv__opt" id="s4c">
+        <div class="rv__opthead"><span class="rv__tag">Option C</span><h3 class="rv__optname">Apparel</h3><a class="rv__dl" href="downloads/store-option-c.zip" download>Download<i class="ic" data-ic="download" data-s="16"></i></a>
+          <p class="rv__optidea">For posts about kit, fitness or match day. Four apparel categories from the store, each tile opens its category page. Same design for all three category blocks, on the dark surface. Phones: the four tiles stay in one row, the button&nbsp;last.</p></div>
+        <div class="rv__article">
+          <p>Every match starts the same way: two captains, one coin and a call in the air. What happens next depends on the toss more often than teams&nbsp;admit.</p>
+          <aside class="chb chb-4c chb-darkbox" aria-labelledby="t4c">
+            <div class="chb-4c__head">
+              <div>
+                <p class="chb-eyebrow">CricHeroes Store · Apparel</p>
+                <h4 class="chb-h" id="t4c">Cricket apparel for every&nbsp;match</h4>
+              </div>
+              <a class="chb-btn" href="https://store.cricheroes.com/?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener">Visit the store<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
+            </div>
+            <ul class="chb-4c__cats">
+              <li><a class="chb-4c__cat" href="https://store.cricheroes.com/category/apparel/t-shirts?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/category/1796809810506_t_shirts_dec_9.jpg" alt="" width="512" height="512" loading="lazy"></span><span class="chb-4c__name">T-shirts</span></a></li>
+              <li><a class="chb-4c__cat" href="https://store.cricheroes.com/category/apparel/track-pants?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/category/1796809818683_track_pants_dec_9.jpg" alt="" width="512" height="512" loading="lazy"></span><span class="chb-4c__name">Track pants</span></a></li>
+              <li><a class="chb-4c__cat" href="https://store.cricheroes.com/category/apparel/shorts?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/category/1796809855869_shorts_dec_9.jpg" alt="" width="512" height="512" loading="lazy"></span><span class="chb-4c__name">Shorts</span></a></li>
+              <li><a class="chb-4c__cat" href="https://store.cricheroes.com/category/apparel/uppers?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/category/1796809863443_uppers_dec_9.jpg" alt="" width="512" height="512" loading="lazy"></span><span class="chb-4c__name">Uppers</span></a></li>
+            </ul>
+          </aside>
+          <p>Win the toss, then choose well: bat first on a flat pitch, bowl first if the ball is likely to swing early&nbsp;on.</p>
+        </div>
+      </article>
+
+      <article class="rv__opt" id="s4d">
+        <div class="rv__opthead"><span class="rv__tag">Option D</span><h3 class="rv__optname">Accessories</h3><a class="rv__dl" href="downloads/store-option-d.zip" download>Download<i class="ic" data-ic="download" data-s="16"></i></a>
+          <p class="rv__optidea">For posts about the toss, rules or match day. Four accessory categories, each tile opens its category page. Same design for all three category blocks, on the dark surface. Phones: the four tiles stay in one row, the button&nbsp;last.</p></div>
+        <div class="rv__article">
+          <p>Every match starts the same way: two captains, one coin and a call in the air. What happens next depends on the toss more often than teams&nbsp;admit.</p>
+          <aside class="chb chb-4c chb-darkbox" aria-labelledby="t4d">
+            <div class="chb-4c__head">
+              <div>
+                <p class="chb-eyebrow">CricHeroes Store · Accessories</p>
+                <h4 class="chb-h" id="t4d">Accessories for match&nbsp;day</h4>
+              </div>
+              <a class="chb-btn" href="https://store.cricheroes.com/?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener">Visit the store<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
+            </div>
+            <ul class="chb-4c__cats">
+              <li><a class="chb-4c__cat" href="https://store.cricheroes.com/category/accessories/caps?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/category/1796809878453_caps_dec_9.jpg" alt="" width="512" height="512" loading="lazy"></span><span class="chb-4c__name">Caps</span></a></li>
+              <li><a class="chb-4c__cat" href="https://store.cricheroes.com/category/accessories/wristbands?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/category/1796809955934_wrist_band_dec_9.jpg" alt="" width="512" height="512" loading="lazy" style="object-position: 50% 50%"></span><span class="chb-4c__name">Wristbands</span></a></li>
+              <li><a class="chb-4c__cat" href="https://store.cricheroes.com/category/accessories/socks?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/category/1796809983424_socks_dec_9.jpg" alt="" width="512" height="512" loading="lazy" style="object-position: 50% 50%"></span><span class="chb-4c__name">Socks</span></a></li>
+              <li><a class="chb-4c__cat" href="https://store.cricheroes.com/category/accessories/toss-coin?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/category/1796809991315_toss_coin_dec_9.jpg" alt="" width="512" height="512" loading="lazy" style="object-position: 50% 50%"></span><span class="chb-4c__name">Toss coins</span></a></li>
+            </ul>
+          </aside>
+          <p>Win the toss, then choose well: bat first on a flat pitch, bowl first if the ball is likely to swing early&nbsp;on.</p>
+        </div>
+      </article>
+
+      <article class="rv__opt" id="s4e">
+        <div class="rv__opthead"><span class="rv__tag">Option E</span><h3 class="rv__optname">Kit</h3><a class="rv__dl" href="downloads/store-option-e.zip" download>Download<i class="ic" data-ic="download" data-s="16"></i></a>
+          <p class="rv__optidea">For posts about batting, bowling or gear. The store has two kit categories, so the tiles show product photos: bats, leg guards and kit bags open Batting, leather balls open Bowling. Same design for all three category blocks, on the dark surface. Phones: the four tiles stay in one row, the button&nbsp;last.</p></div>
+        <div class="rv__article">
+          <p>Every match starts the same way: two captains, one coin and a call in the air. What happens next depends on the toss more often than teams&nbsp;admit.</p>
+          <aside class="chb chb-4c chb-darkbox" aria-labelledby="t4e">
+            <div class="chb-4c__head">
+              <div>
+                <p class="chb-eyebrow">CricHeroes Store · Kit</p>
+                <h4 class="chb-h" id="t4e">Kit for batting and&nbsp;bowling</h4>
+              </div>
+              <a class="chb-btn" href="https://store.cricheroes.com/?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener">Visit the store<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
+            </div>
+            <ul class="chb-4c__cats">
+              <li><a class="chb-4c__cat" href="https://store.cricheroes.com/category/equipment/batting?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/product-media/1778572344771_mvp_bat_1.jpg" alt="" width="512" height="512" loading="lazy" style="object-position: 50% 45%"></span><span class="chb-4c__name">Bats</span></a></li>
+              <li><a class="chb-4c__cat" href="https://store.cricheroes.com/category/equipment/batting?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/product-media/1764246225695_wlg_1.jpg" alt="" width="512" height="512" loading="lazy" style="object-position: 50% 55%"></span><span class="chb-4c__name">Leg guards</span></a></li>
+              <li><a class="chb-4c__cat" href="https://store.cricheroes.com/category/equipment/batting?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/product-media/1766826250148_cricheroes_spearhead_wheelie_bag__1.jpg" alt="" width="512" height="512" loading="lazy" style="object-position: 30% 72%"></span><span class="chb-4c__name">Kit bags</span></a></li>
+              <li><a class="chb-4c__cat" href="https://store.cricheroes.com/category/equipment/bowling?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=blog-store-block" target="_blank" rel="noopener"><span class="chb-4c__pic"><img src="https://media.cricheroes.in/dressing_room/product-media/1793011064583_inspire_redball_pack_of_3_6.jpg" alt="" width="512" height="512" loading="lazy" style="object-position: 45% 62%"></span><span class="chb-4c__name">Leather balls</span></a></li>
+            </ul>
+          </aside>
+          <p>Win the toss, then choose well: bat first on a flat pitch, bowl first if the ball is likely to swing early&nbsp;on.</p>
         </div>
       </article>
     </div>
