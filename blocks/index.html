@@ -98,8 +98,8 @@
   }
 
   /* ---------- Shared parts ---------- */
-  .chb { position: relative; color: var(--label-grey-high); }
-  .chb-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8); height: 48px; padding: 0 var(--sp-24);
+  .chb { position: relative; max-width: 800px; color: var(--label-grey-high); } /* desktop: never wider than 800 px (user, 16 Dec 2026) */
+  .chb-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8); height: 48px; padding: 0 var(--sp-16);
     border: 0; border-radius: var(--radius-sm); background: var(--btn-bg-primary-prominent); color: var(--btn-label-primary-prominent);
     font: 500 var(--ch-font-label-md)/20px var(--font-primary); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.15s ease; }
   .chb-btn:hover { background: var(--brand-secondary-60); color: var(--btn-label-primary-prominent); }
@@ -112,7 +112,7 @@
   .chb-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
   .chb-darkbox .chb-btn:focus-visible, :root[data-theme="dark"] .chb-btn:focus-visible { box-shadow: var(--chb-ring-dark); }
   .chb-btn .ic { width: 20px; height: 20px; }
-  .chb-eyebrow { margin: 0; font-size: var(--ch-font-label-sm); line-height: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--chb-teal-text); }
+  .chb-eyebrow { margin: 0; font-size: var(--ch-font-label-md); line-height: 20px; font-weight: 500; color: var(--chb-teal-text); } /* sentence case, never all caps (Playbook; user, 16 Dec 2026) */
   .chb-darkbox .chb-eyebrow { color: rgb(var(--rgb-secondary-30)); }
   .chb-h { margin: var(--sp-8) 0 0; font-size: var(--ch-font-headline-sm); line-height: 36px; font-weight: 700; color: var(--label-grey-high); text-wrap: balance; }
   .chb-p { margin: var(--sp-8) 0 0; font-size: var(--ch-font-body-md); line-height: 24px; color: var(--label-grey-medium); text-wrap: pretty; }
@@ -176,7 +176,8 @@
      ===================================================================== */
   .chb-1a { overflow: hidden; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) 272px; align-items: center; gap: var(--sp-32);
     padding: var(--sp-32); border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--fill-secondary-muted), var(--fill-secondary-high)), var(--bg-primary); }
-  .chb-1a__arc { position: absolute; z-index: -1; right: -30%; top: -40%; width: 95%; height: auto; opacity: 0.8; pointer-events: none; } /* file is 50 % inside: 40 % on screen */
+  .chb-1a__arc { position: absolute; z-index: -1; right: -30%; top: -35%; height: 150%; width: auto; max-width: none; opacity: 0.8; pointer-events: none; }
+  /* sized from the card's height so the file's own frame (its shapes run past it) always sits outside the card: no straight cuts (user, 16 Dec 2026) */
   .chb-1a__list { display: grid; gap: var(--sp-8); margin: var(--sp-16) 0 0; padding: 0; list-style: none; }
   .chb-1a__list li { display: flex; align-items: flex-start; gap: var(--sp-8); font-size: var(--ch-font-body-md); line-height: 24px; }
   .chb-1a__list .ic { width: 20px; height: 20px; margin-top: var(--sp-2); flex: none; color: var(--icon-secondary-high); }
@@ -237,6 +238,23 @@
   .chb-key--bd { background: var(--fill-secondary-low); color: var(--chb-teal-text); }
   .chb-key--w { background: var(--fill-primary-low); color: var(--label-primary-high); }
   .chb-key--x { font-size: var(--ch-font-label-md); font-weight: 500; color: var(--label-grey-medium); }
+
+  /* =====================================================================
+     1E · Red banner, centred (from the user's reference, 16 Dec 2026): Scarlet into black, red parabola, three feature chips
+     ===================================================================== */
+  .chb-1e { overflow: hidden; isolation: isolate; display: flex; flex-direction: column; align-items: center; text-align: center; padding: var(--sp-32) var(--sp-40);
+    border-radius: var(--radius-lg); background: linear-gradient(180deg, var(--brand-primary) 0%, var(--brand-primary-80) 55%, var(--brand-black) 100%); }
+  .chb-1e__arc { position: absolute; z-index: -1; right: -28%; top: -30%; height: 150%; width: auto; max-width: none; opacity: 0.7; pointer-events: none; }
+  .chb-1e .chb-h { margin: 0; }
+  .chb-1e .chb-p { max-width: 520px; color: rgb(var(--rgb-white) / 0.86); }
+  .chb-1e .chb-p b { font-weight: 700; color: var(--label-static-white-high); }
+  .chb-1e__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-8); margin: var(--sp-16) 0 0; padding: 0; list-style: none; }
+  .chb-1e__chips li { display: inline-flex; align-items: center; gap: var(--sp-8); height: 32px; padding: 0 var(--sp-12); border-radius: var(--radius-full);
+    background: rgb(var(--rgb-white) / 0.12); box-shadow: inset 0 0 0 1px rgb(var(--rgb-white) / 0.2); color: var(--label-static-white-high);
+    font-size: var(--ch-font-label-md); line-height: 20px; font-weight: 500; }
+  .chb-1e__chips .ic { width: 16px; height: 16px; }
+  .chb-1e .chb-foot { flex-direction: column; gap: var(--sp-12); }
+  .chb-1e .chb-proof { color: rgb(var(--rgb-white) / 0.7); }
 
   /* shared quiz parts */
   .chb-badge { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: none; border-radius: var(--radius-full);
@@ -418,7 +436,7 @@
   @media (max-width: 599px) {
     .chb-h { font-size: var(--ch-font-title-lg); line-height: 32px; }
     .chb-1a, .chb-1c, .chb-3a { padding: var(--sp-24) var(--sp-16); }
-    .chb-1a__arc { right: -70%; top: -10%; width: 180%; }
+    .chb-1a__arc { right: -70%; top: -15%; height: 140%; }
     .chb-sc { max-width: none; }
     .chb-btn { width: 100%; }
     .chb-foot .chb-proof { width: 100%; text-align: center; }
@@ -457,6 +475,108 @@
     .chb-3d__bug .n { display: none; }
     .chb-3d__copy { padding: var(--sp-24) var(--sp-16) var(--sp-32); }
   }
+  /* ---------- Phones: no block taller than 300 px (user, 16 Dec 2026) ----------
+     The supporting line and the proof line drop, headings step down to title-md, pictures get shorter. */
+  @media (max-width: 599px) {
+    .chb .chb-p, .chb .chb-proof { display: none; }
+    .chb-h { font-size: var(--ch-font-title-md); line-height: 28px; }
+    .chb-foot { margin-top: var(--sp-16); }
+    /* 1A: no tick list; a short scorecard (team and score) sits between the title and the button */
+    .chb-1a { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: var(--sp-20) var(--sp-16); }
+    .chb-1a > div:first-of-type { display: contents; }
+    .chb-1a__list, .chb-sc__need, .chb-sc__bat, .chb-sc__lbl, .chb-sc__balls { display: none; }
+    .chb-1a .chb-sc { order: 1; margin-top: var(--sp-16); padding: var(--sp-12) var(--sp-16); }
+    .chb-1a .chb-foot { order: 2; }
+    .chb-sc__score { margin-top: var(--sp-4); }
+    .chb-sc__runs { font-size: var(--ch-font-title-lg); line-height: 32px; }
+    /* 1C */
+    .chb-1c { padding: var(--sp-20) var(--sp-16); }
+    /* 1E: the chips wrap */
+    .chb-1e { padding: var(--sp-24) var(--sp-16); }
+    .chb-1e__arc { right: -60%; top: -15%; height: 140%; }
+    .chb-1e__chips { margin-top: var(--sp-12); }
+    .chb-1e .chb-foot { align-self: stretch; }
+    .chb-1c__over { margin-bottom: var(--sp-16); }
+    /* 1D: one full row of the keys that matter (1, 4, 6, W); the card edge cuts through the phone body below it, never through keys */
+    .chb-1d { padding-top: var(--sp-20); }
+    .chb-1d__copy { padding-bottom: var(--sp-16); }
+    .chb-phone { padding: var(--sp-12) var(--sp-16) var(--sp-16); }
+    .chb-phone__notch { margin-bottom: var(--sp-8); }
+    .chb-phone__teams { display: none; }
+    .chb-phone__score b { font-size: var(--ch-font-title-lg); line-height: 32px; }
+    .chb-keys { grid-template-columns: repeat(4, 1fr); margin-top: var(--sp-8); }
+    .chb-key { height: 40px; }
+    .chb-key:nth-child(1), .chb-key:nth-child(3), .chb-key:nth-child(4), .chb-key:nth-child(7), .chb-key:nth-child(8) { display: none; }
+    /* 2A: no eyebrow or hint; the guess and Check share a row under the pitch */
+    .chb-qa { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--sp-12); padding: var(--sp-16); }
+    .chb-qa__top { grid-column: 1 / -1; }
+    .chb-qa__top .chb-eyebrow, .chb-qa .chb-hint { display: none; }
+    .chb-qa .chb-q { margin-top: 0; }
+    .chb-qa__pitch { grid-column: 1 / -1; order: 1; margin-top: var(--sp-12); padding: var(--sp-4) var(--sp-8) var(--sp-20); }
+    .chb-range { height: 40px; }
+    .chb-qa__ticks { bottom: var(--sp-4); }
+    .chb-qa__crease { bottom: var(--sp-24); }
+    .chb-qa__read { order: 2; justify-content: flex-start; margin: var(--sp-12) 0 0; }
+    .chb-qa__num { font-size: var(--ch-font-headline-md); line-height: 40px; }
+    .chb-qa .chb-foot { display: contents; }
+    .chb-qa__check { order: 2; width: auto; margin-top: var(--sp-12); }
+    .chb-qa .chb-msg { grid-column: 1 / -1; order: 3; text-align: left; }
+    .chb-qa .chb-btn:not(.chb-btn--grey) { grid-column: 1 / -1; order: 4; margin-top: var(--sp-8); }
+    /* 2B */
+    .chb-qb__top { padding: var(--sp-16) var(--sp-48) var(--sp-16) var(--sp-16); }
+    .chb-qb__scene { margin-top: var(--sp-8); font-size: var(--ch-font-body-sm); line-height: 20px; }
+    .chb-qb__ask { margin-top: var(--sp-4); font-size: var(--ch-font-title-md); line-height: 28px; }
+    .chb-qb__bottom { padding: var(--sp-12) var(--sp-16) var(--sp-16); }
+    .chb-qb .chb-opt { min-height: 48px; font-size: var(--ch-font-label-lg); line-height: 24px; }
+    .chb-qb .chb-foot { margin-top: var(--sp-12); }
+    /* 2C: a slimmer stub, answers wrap in rows */
+    .chb-qc::before, .chb-qc::after { top: 36px; }
+    .chb-qc__stub { height: 48px; }
+    .chb-qc__stub .chb-eyebrow { padding-right: var(--sp-40); }
+    .chb-qc .chb-x { top: 2px; right: var(--sp-4); }
+    .chb-qc__day { font-size: var(--ch-font-title-lg); line-height: 32px; }
+    .chb-qc__mon { font-size: var(--ch-font-label-md); line-height: 20px; }
+    .chb-qc__main { padding: var(--sp-12) var(--sp-16) var(--sp-16); }
+    .chb-qc .chb-q { padding-right: 0; font-size: var(--ch-font-title-sm); line-height: 26px; }
+    .chb-qc__chips { flex-direction: row; margin-top: var(--sp-12); }
+    .chb-qc .chb-opt { width: auto; padding: 0 var(--sp-16); }
+    .chb-qc .chb-foot { margin-top: var(--sp-12); }
+    /* 2D: no list; the certificate turns into a short strip above the button */
+    .chb-2d { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: var(--sp-20) var(--sp-16); }
+    .chb-2d > div:first-child { display: contents; }
+    .chb-2d .chb-h { padding-right: var(--sp-32); }
+    .chb-2d__list, .chb-cert__s, .chb-cert__name { display: none; }
+    .chb-2d .chb-cert { order: 1; width: auto; max-width: none; margin: var(--sp-16) var(--sp-8) 0; transform: rotate(-1.5deg); }
+    .chb-cert__in { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--sp-12); align-items: center; padding: var(--sp-12); text-align: left; }
+    .chb-cert .chb-badge { grid-row: span 2; width: 40px; height: 40px; margin: 0; }
+    .chb-cert .chb-badge .ic { width: 24px; height: 24px; }
+    .chb-cert__t { font-size: var(--ch-font-label-lg); line-height: 24px; }
+    .chb-cert__foot { justify-content: flex-start; gap: var(--sp-12); margin: 0; }
+    .chb-2d .chb-foot { order: 2; }
+    /* 3A: a wide, short video strip */
+    .chb-3a { gap: var(--sp-16); padding: var(--sp-16) var(--sp-16) var(--sp-20); }
+    .chb-3a .chb-media { aspect-ratio: 8 / 3; }
+    .chb-3a .chb-media__play { display: none; }
+    /* 3B */
+    .chb-3b .chb-media { aspect-ratio: 5 / 4; }
+    .chb-3b .chb-media__play { top: 28%; width: 48px; height: 48px; }
+    .chb-3b__copy { gap: var(--sp-16); }
+    /* 3C: three small step tiles in a row, the button last */
+    .chb-3c { display: flex; flex-direction: column; padding: var(--sp-20) var(--sp-16); }
+    .chb-3c__head { display: contents; }
+    .chb-3c__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-8); margin-top: var(--sp-16); }
+    .chb-3c__steps li { flex-direction: column; align-items: center; gap: var(--sp-8); padding: var(--sp-12) var(--sp-8); text-align: center; }
+    .chb-3c__top .chb-badge { width: 40px; height: 40px; }
+    .chb-3c__n, .chb-3c__d { display: none; }
+    .chb-3c__t { font-size: var(--ch-font-label-md); line-height: 20px; }
+    .chb-3c .chb-btn { margin-top: var(--sp-16); }
+    /* 3D: a shorter strip */
+    .chb-3d .chb-media { aspect-ratio: 16 / 5; }
+    .chb-3d__bug { bottom: var(--sp-12); }
+    .chb-3d__bug > span { padding: var(--sp-4) var(--sp-12); }
+    .chb-3d__copy { padding: var(--sp-16) var(--sp-16) var(--sp-20); }
+    .chb-3d .chb-btn { margin-top: var(--sp-16); }
+  }
   @media (prefers-reduced-motion: reduce) { .chb-btn, .chb-opt, .chb-x { transition: none; } .chb-btn::after { animation: none; display: none; } }
 </style>
 </head>
@@ -465,10 +585,13 @@
 <symbol id="ic-award-Stroke-20" viewBox="2384.25 1114.72 16.05 16.05"><g> <path d="M2395.39 1128.73V1126.99C2395.39 1126.9 2395.31 1126.82 2395.22 1126.82H2389.33C2389.24 1126.82 2389.17 1126.9 2389.17 1126.99V1128.73C2389.17 1129 2388.94 1129.23 2388.66 1129.23C2388.39 1129.23 2388.16 1129 2388.16 1128.73V1126.99C2388.16 1126.34 2388.69 1125.82 2389.33 1125.82H2395.22C2395.86 1125.82 2396.39 1126.34 2396.39 1126.99V1128.73C2396.39 1129 2396.16 1129.23 2395.89 1129.23C2395.61 1129.23 2395.39 1129 2395.39 1128.73Z" fill="currentColor" /> <path d="M2397.09 1128.23C2397.37 1128.23 2397.59 1128.45 2397.59 1128.73C2397.59 1129 2397.37 1129.23 2397.09 1129.23H2387.46C2387.18 1129.23 2386.96 1129 2386.96 1128.73C2386.96 1128.45 2387.18 1128.23 2387.46 1128.23H2397.09Z" fill="currentColor" /> <path d="M2394.96 1116.51C2395.8 1116.27 2396.61 1117 2396.44 1117.86L2394.8 1126.37V1126.37C2394.75 1126.63 2394.52 1126.82 2394.25 1126.82H2390.29C2390.02 1126.82 2389.79 1126.62 2389.74 1126.35L2388.77 1120.63C2388.56 1119.38 2389.32 1118.16 2390.54 1117.8L2394.96 1116.51ZM2395.24 1117.48L2390.82 1118.77C2390.09 1118.98 2389.63 1119.71 2389.76 1120.46L2390.67 1125.82H2393.89L2395.46 1117.67C2395.48 1117.55 2395.36 1117.44 2395.24 1117.48Z" fill="currentColor" /> </g></symbol>
 <symbol id="ic-award-Stroke-32" viewBox="2379.43 1146.85 25.68 25.68"><g> <path d="M2397.25 1169.25V1166.47C2397.25 1166.32 2397.13 1166.2 2396.98 1166.2H2387.57C2387.42 1166.2 2387.3 1166.32 2387.3 1166.47V1169.25C2387.3 1169.7 2386.94 1170.06 2386.5 1170.06C2386.05 1170.06 2385.69 1169.7 2385.69 1169.25V1166.47C2385.69 1165.44 2386.53 1164.6 2387.57 1164.6H2396.98C2398.02 1164.6 2398.86 1165.44 2398.86 1166.47V1169.25C2398.86 1169.7 2398.5 1170.06 2398.05 1170.06C2397.61 1170.06 2397.25 1169.7 2397.25 1169.25Z" fill="currentColor" /> <path d="M2399.98 1168.45C2400.42 1168.45 2400.78 1168.81 2400.78 1169.25C2400.78 1169.7 2400.42 1170.06 2399.98 1170.06H2384.57C2384.13 1170.06 2383.77 1169.7 2383.77 1169.25C2383.77 1168.81 2384.13 1168.45 2384.57 1168.45H2399.98Z" fill="currentColor" /> <path d="M2396.58 1149.71C2397.92 1149.32 2399.2 1150.49 2398.94 1151.87L2396.32 1165.48L2396.32 1165.48C2396.24 1165.9 2395.87 1166.2 2395.44 1166.2H2389.11C2388.67 1166.2 2388.29 1165.89 2388.22 1165.46L2386.67 1156.3C2386.33 1154.29 2387.54 1152.35 2389.5 1151.78L2396.58 1149.71ZM2397.03 1151.25L2389.95 1153.32C2388.77 1153.66 2388.04 1154.83 2388.25 1156.03L2389.7 1164.6H2394.86L2397.36 1151.56C2397.4 1151.37 2397.22 1151.2 2397.03 1151.25Z" fill="currentColor" /> </g></symbol>
 <symbol id="ic-camera-Stroke-24" viewBox="2146.71 3614.09 19.26 19.26"><g> <path d="M2163.76 3620.51C2163.76 3619.96 2163.31 3619.51 2162.76 3619.51H2162.73C2162.06 3619.51 2161.42 3619.21 2161 3618.68L2160.36 3617.88C2160.17 3617.64 2159.88 3617.5 2159.58 3617.5H2157.11C2156.81 3617.5 2156.52 3617.64 2156.33 3617.88L2155.69 3618.68C2155.27 3619.21 2154.63 3619.51 2153.96 3619.51H2149.92C2149.36 3619.51 2148.92 3619.96 2148.92 3620.51V3628.94C2148.92 3629.49 2149.36 3629.94 2149.92 3629.94H2162.76C2163.31 3629.94 2163.76 3629.49 2163.76 3628.94V3620.51ZM2164.97 3628.94C2164.97 3630.16 2163.98 3631.15 2162.76 3631.15H2149.92C2148.7 3631.15 2147.71 3630.16 2147.71 3628.94V3620.51C2147.71 3619.3 2148.7 3618.31 2149.92 3618.31H2153.96C2154.27 3618.31 2154.55 3618.17 2154.75 3617.93L2155.39 3617.13C2155.81 3616.61 2156.44 3616.3 2157.11 3616.3H2159.58C2160.25 3616.3 2160.88 3616.61 2161.3 3617.13L2161.94 3617.93C2162.13 3618.17 2162.42 3618.31 2162.73 3618.31H2162.76C2163.98 3618.31 2164.97 3619.3 2164.97 3620.51V3628.94Z" fill="currentColor" /> <path d="M2152.33 3620.71C2152.66 3620.71 2152.93 3620.98 2152.93 3621.32C2152.93 3621.65 2152.66 3621.92 2152.33 3621.92H2150.72C2150.39 3621.92 2150.12 3621.65 2150.12 3621.32C2150.12 3620.98 2150.39 3620.71 2150.72 3620.71H2152.33Z" fill="currentColor" /> <path d="M2160.98 3624.53C2160.98 3623.09 2159.81 3621.92 2158.37 3621.92C2156.93 3621.92 2155.76 3623.09 2155.76 3624.53C2155.76 3625.97 2156.93 3627.13 2158.37 3627.13C2159.81 3627.13 2160.98 3625.97 2160.98 3624.53ZM2162.18 3624.53C2162.18 3626.63 2160.47 3628.34 2158.37 3628.34C2156.26 3628.34 2154.56 3626.63 2154.56 3624.53C2154.56 3622.42 2156.26 3620.71 2158.37 3620.71C2160.47 3620.71 2162.18 3622.42 2162.18 3624.53Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-clock-Stroke-16" viewBox="1678.04 3392.40 12.84 12.84"><g> <path d="M1688.88 3398.82C1688.88 3396.38 1686.9 3394.41 1684.46 3394.41C1682.03 3394.41 1680.05 3396.38 1680.05 3398.82C1680.05 3401.26 1682.03 3403.24 1684.46 3403.24C1686.9 3403.24 1688.88 3401.26 1688.88 3398.82ZM1689.68 3398.82C1689.68 3401.7 1687.34 3404.04 1684.46 3404.04C1681.58 3404.04 1679.25 3401.7 1679.25 3398.82C1679.25 3395.94 1681.58 3393.61 1684.46 3393.61C1687.34 3393.61 1689.68 3395.94 1689.68 3398.82Z" fill="currentColor" /> <path d="M1686.35 3396.37C1686.5 3396.21 1686.76 3396.21 1686.91 3396.37C1687.07 3396.53 1687.07 3396.78 1686.91 3396.94L1685.03 3398.82L1685.47 3399.26C1685.63 3399.42 1685.63 3399.67 1685.47 3399.83C1685.31 3399.98 1685.06 3399.98 1684.9 3399.83L1684.46 3399.39L1684.03 3399.83C1683.87 3399.98 1683.62 3399.98 1683.46 3399.83C1683.3 3399.67 1683.3 3399.42 1683.46 3399.26L1683.9 3398.82L1682.74 3397.66C1682.58 3397.5 1682.58 3397.25 1682.74 3397.09C1682.89 3396.94 1683.15 3396.94 1683.3 3397.09L1684.46 3398.25L1686.35 3396.37Z" fill="currentColor" /> </g></symbol>
 <symbol id="ic-close-without-circle-Stroke-20" viewBox="251.92 83.39 16.05 16.05"><g> <path d="M256.28 94.3741L259.236 91.4182L256.281 88.4629C256.085 88.267 256.085 87.9494 256.281 87.7535C256.476 87.5578 256.794 87.5577 256.99 87.7535L259.945 90.7089L262.901 87.7535C263.096 87.5577 263.414 87.5578 263.61 87.7535C263.806 87.9494 263.806 88.267 263.61 88.4629L260.655 91.4182L263.61 94.3741C263.806 94.5699 263.806 94.8876 263.61 95.0834C263.415 95.2792 263.097 95.2791 262.901 95.0834L259.945 92.1275L256.989 95.0834C256.793 95.2791 256.476 95.2792 256.28 95.0834C256.084 94.8876 256.084 94.5699 256.28 94.3741Z" fill="currentColor" /> </g></symbol>
 <symbol id="ic-download-Stroke-16" viewBox="2623.39 2364.39 12.84 12.84"><g> <path d="M2624.6 2374.55V2373.48C2624.6 2373.26 2624.78 2373.08 2625 2373.08C2625.22 2373.08 2625.4 2373.26 2625.4 2373.48V2374.55C2625.4 2374.92 2625.7 2375.22 2626.07 2375.22H2633.56C2633.93 2375.22 2634.23 2374.92 2634.23 2374.55V2373.48C2634.23 2373.26 2634.41 2373.08 2634.63 2373.08C2634.85 2373.08 2635.03 2373.26 2635.03 2373.48V2374.55C2635.03 2375.37 2634.38 2376.03 2633.56 2376.03H2626.07C2625.26 2376.03 2624.6 2375.37 2624.6 2374.55Z" fill="currentColor" /> <path d="M2629.42 2365.99C2629.42 2365.77 2629.6 2365.59 2629.82 2365.59C2630.04 2365.59 2630.22 2365.77 2630.22 2365.99V2372.15C2630.45 2371.97 2630.7 2371.77 2630.87 2371.6C2631.09 2371.38 2631.34 2371.06 2631.55 2370.79C2631.65 2370.66 2631.74 2370.54 2631.8 2370.45C2631.83 2370.41 2631.85 2370.37 2631.87 2370.35C2631.88 2370.34 2631.89 2370.33 2631.89 2370.32C2631.89 2370.32 2631.89 2370.32 2631.89 2370.32C2631.89 2370.31 2631.9 2370.31 2631.9 2370.31C2632.02 2370.13 2632.27 2370.09 2632.45 2370.21C2632.61 2370.32 2632.67 2370.53 2632.59 2370.7L2632.56 2370.77L2632.55 2370.77C2632.55 2370.77 2632.55 2370.77 2632.55 2370.77C2632.55 2370.77 2632.55 2370.78 2632.55 2370.78C2632.54 2370.79 2632.54 2370.8 2632.53 2370.81C2632.51 2370.84 2632.48 2370.87 2632.45 2370.92C2632.39 2371.01 2632.29 2371.13 2632.19 2371.28C2631.98 2371.55 2631.7 2371.91 2631.44 2372.16C2631.12 2372.48 2630.65 2372.84 2630.36 2373.06C2630.04 2373.29 2629.6 2373.29 2629.28 2373.06C2628.98 2372.84 2628.51 2372.48 2628.2 2372.16C2627.94 2371.91 2627.66 2371.55 2627.45 2371.28C2627.34 2371.13 2627.25 2371.01 2627.19 2370.92C2627.15 2370.87 2627.13 2370.84 2627.11 2370.81C2627.1 2370.8 2627.09 2370.79 2627.09 2370.78C2627.09 2370.78 2627.08 2370.77 2627.08 2370.77C2627.08 2370.77 2627.08 2370.77 2627.08 2370.77L2627.08 2370.77C2626.95 2370.59 2627 2370.34 2627.18 2370.21C2627.36 2370.09 2627.61 2370.13 2627.74 2370.31C2627.74 2370.31 2627.74 2370.31 2627.74 2370.32C2627.74 2370.32 2627.74 2370.32 2627.75 2370.32C2627.75 2370.33 2627.76 2370.34 2627.77 2370.35C2627.78 2370.37 2627.81 2370.41 2627.84 2370.45C2627.9 2370.54 2627.99 2370.66 2628.09 2370.79C2628.3 2371.06 2628.55 2371.38 2628.76 2371.6C2628.94 2371.77 2629.19 2371.97 2629.42 2372.15V2365.99Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-insights-Stroke-16" viewBox="2149.92 311.04 12.84 12.84"><g> <path d="M2153.26 317.191C2153.26 317.118 2153.2 317.057 2153.13 317.057H2152.06C2151.98 317.057 2151.92 317.118 2151.92 317.191V320.936C2151.92 321.01 2151.98 321.07 2152.06 321.07H2153.13C2153.2 321.07 2153.26 321.01 2153.26 320.936V317.191ZM2154.07 320.936C2154.07 321.453 2153.65 321.872 2153.13 321.872H2152.06C2151.54 321.872 2151.12 321.453 2151.12 320.936V317.191C2151.12 316.674 2151.54 316.255 2152.06 316.255H2153.13C2153.65 316.255 2154.07 316.674 2154.07 317.191V320.936Z" fill="currentColor" /> <path d="M2160.75 319.331C2160.75 319.258 2160.69 319.197 2160.62 319.197H2159.55C2159.47 319.197 2159.41 319.258 2159.41 319.331V320.936C2159.41 321.01 2159.48 321.07 2159.55 321.07H2160.62C2160.69 321.07 2160.75 321.01 2160.75 320.936V319.331ZM2161.56 320.936C2161.55 321.453 2161.14 321.872 2160.62 321.872H2159.55C2159.03 321.872 2158.61 321.453 2158.61 320.936V319.331C2158.61 318.814 2159.03 318.395 2159.55 318.395H2160.62C2161.14 318.395 2161.56 318.814 2161.56 319.331V320.936Z" fill="currentColor" /> <path d="M2157.01 313.981C2157.01 313.907 2156.95 313.847 2156.87 313.847H2155.8C2155.73 313.847 2155.67 313.907 2155.67 313.981V320.936C2155.67 321.01 2155.73 321.07 2155.8 321.07H2156.87C2156.95 321.07 2157.01 321.01 2157.01 320.936V313.981ZM2157.81 320.936C2157.81 321.453 2157.39 321.872 2156.87 321.872H2155.8C2155.29 321.872 2154.87 321.453 2154.87 320.936V313.981C2154.87 313.464 2155.29 313.045 2155.8 313.045H2156.87C2157.39 313.045 2157.81 313.464 2157.81 313.981V320.936Z" fill="currentColor" /> </g></symbol>
 <symbol id="ic-leather-ball-Stroke-20" viewBox="2621.79 851.26 16.05 16.05"><g> <path d="M2635.34 859.285C2635.34 856.238 2632.87 853.768 2629.82 853.768C2626.77 853.768 2624.3 856.238 2624.3 859.285C2624.3 862.332 2626.77 864.803 2629.82 864.803C2632.87 864.803 2635.34 862.332 2635.34 859.285ZM2636.34 859.285C2636.34 862.886 2633.42 865.806 2629.82 865.806C2626.22 865.806 2623.3 862.886 2623.3 859.285C2623.3 855.684 2626.22 852.765 2629.82 852.765C2633.42 852.765 2636.34 855.684 2636.34 859.285Z" fill="currentColor" /> <path d="M2629.32 865.304V853.266C2629.32 852.989 2629.54 852.765 2629.82 852.765C2630.1 852.765 2630.32 852.989 2630.32 853.266V865.304C2630.32 865.581 2630.1 865.806 2629.82 865.806C2629.54 865.806 2629.32 865.581 2629.32 865.304Z" fill="currentColor" /> <path d="M2627.31 864.97V864.259C2627.31 863.982 2627.53 863.758 2627.81 863.758C2628.09 863.758 2628.31 863.982 2628.31 864.259V864.97C2628.31 865.247 2628.09 865.471 2627.81 865.471C2627.53 865.471 2627.31 865.247 2627.31 864.97ZM2627.31 862.838V861.417C2627.31 861.14 2627.53 860.915 2627.81 860.915C2628.09 860.915 2628.31 861.14 2628.31 861.417V862.838C2628.31 863.115 2628.09 863.34 2627.81 863.34C2627.53 863.34 2627.31 863.115 2627.31 862.838ZM2627.31 859.996V858.575C2627.31 858.298 2627.53 858.073 2627.81 858.073C2628.09 858.073 2628.31 858.298 2628.31 858.575V859.996C2628.31 860.273 2628.09 860.497 2627.81 860.497C2627.53 860.497 2627.31 860.273 2627.31 859.996ZM2627.31 857.153V855.732C2627.31 855.455 2627.53 855.231 2627.81 855.231C2628.09 855.231 2628.31 855.455 2628.31 855.732V857.153C2628.31 857.43 2628.09 857.655 2627.81 857.655C2627.53 857.655 2627.31 857.43 2627.31 857.153ZM2627.31 854.312V853.601C2627.31 853.324 2627.53 853.099 2627.81 853.099C2628.09 853.099 2628.31 853.324 2628.31 853.601V854.312C2628.31 854.589 2628.09 854.813 2627.81 854.813C2627.53 854.813 2627.31 854.589 2627.31 854.312Z" fill="currentColor" /> <path d="M2631.32 864.97V864.259C2631.32 863.982 2631.55 863.758 2631.82 863.758C2632.1 863.758 2632.33 863.982 2632.33 864.259V864.97C2632.33 865.247 2632.1 865.471 2631.82 865.471C2631.55 865.471 2631.32 865.247 2631.32 864.97ZM2631.32 862.838V861.417C2631.32 861.14 2631.55 860.915 2631.82 860.915C2632.1 860.915 2632.33 861.14 2632.33 861.417V862.838C2632.33 863.115 2632.1 863.34 2631.82 863.34C2631.55 863.34 2631.32 863.115 2631.32 862.838ZM2631.32 859.996V858.575C2631.32 858.298 2631.55 858.073 2631.82 858.073C2632.1 858.073 2632.33 858.298 2632.33 858.575V859.996C2632.33 860.273 2632.1 860.497 2631.82 860.497C2631.55 860.497 2631.32 860.273 2631.32 859.996ZM2631.32 857.153V855.732C2631.32 855.455 2631.55 855.231 2631.82 855.231C2632.1 855.231 2632.33 855.455 2632.33 855.732V857.153C2632.33 857.43 2632.1 857.655 2631.82 857.655C2631.55 857.655 2631.32 857.43 2631.32 857.153ZM2631.32 854.312V853.601C2631.32 853.324 2631.55 853.099 2631.82 853.099C2632.1 853.099 2632.33 853.324 2632.33 853.601V854.312C2632.33 854.589 2632.1 854.813 2631.82 854.813C2631.55 854.813 2631.32 854.589 2631.32 854.312Z" fill="currentColor" /> </g></symbol>
 <symbol id="ic-leather-ball-Stroke-24" viewBox="2620.18 787.06 19.26 19.26"><g> <path d="M2636.44 796.69C2636.44 793.033 2633.47 790.069 2629.82 790.069C2626.16 790.069 2623.2 793.033 2623.2 796.69C2623.2 800.346 2626.16 803.31 2629.82 803.31C2633.47 803.31 2636.44 800.346 2636.44 796.69ZM2637.64 796.69C2637.64 801.011 2634.14 804.514 2629.82 804.514C2625.5 804.514 2621.99 801.011 2621.99 796.69C2621.99 792.368 2625.5 788.865 2629.82 788.865C2634.14 788.865 2637.64 792.368 2637.64 796.69Z" fill="currentColor" /> <path d="M2629.22 803.912V789.467C2629.22 789.135 2629.49 788.865 2629.82 788.865C2630.15 788.865 2630.42 789.135 2630.42 789.467V803.912C2630.42 804.245 2630.15 804.514 2629.82 804.514C2629.49 804.514 2629.22 804.245 2629.22 803.912Z" fill="currentColor" /> <path d="M2626.81 803.511V802.658C2626.81 802.326 2627.08 802.056 2627.41 802.056C2627.74 802.056 2628.01 802.326 2628.01 802.658V803.511C2628.01 803.843 2627.74 804.113 2627.41 804.113C2627.08 804.113 2626.81 803.843 2626.81 803.511ZM2626.81 800.953V799.248C2626.81 798.915 2627.08 798.646 2627.41 798.646C2627.74 798.646 2628.01 798.915 2628.01 799.248V800.953C2628.01 801.285 2627.74 801.555 2627.41 801.555C2627.08 801.555 2626.81 801.285 2626.81 800.953ZM2626.81 797.542V795.837C2626.81 795.505 2627.08 795.235 2627.41 795.235C2627.74 795.235 2628.01 795.505 2628.01 795.837V797.542C2628.01 797.875 2627.74 798.144 2627.41 798.144C2627.08 798.144 2626.81 797.875 2626.81 797.542ZM2626.81 794.132V792.426C2626.81 792.094 2627.08 791.824 2627.41 791.824C2627.74 791.824 2628.01 792.094 2628.01 792.426V794.132C2628.01 794.464 2627.74 794.734 2627.41 794.734C2627.08 794.734 2626.81 794.464 2626.81 794.132ZM2626.81 790.721V789.868C2626.81 789.536 2627.08 789.266 2627.41 789.266C2627.74 789.266 2628.01 789.536 2628.01 789.868V790.721C2628.01 791.053 2627.74 791.323 2627.41 791.323C2627.08 791.323 2626.81 791.053 2626.81 790.721Z" fill="currentColor" /> <path d="M2631.62 803.511V802.658C2631.62 802.326 2631.89 802.056 2632.23 802.056C2632.56 802.056 2632.83 802.326 2632.83 802.658V803.511C2632.83 803.843 2632.56 804.113 2632.23 804.113C2631.89 804.113 2631.62 803.843 2631.62 803.511ZM2631.62 800.953V799.248C2631.62 798.915 2631.89 798.646 2632.23 798.646C2632.56 798.646 2632.83 798.915 2632.83 799.248V800.953C2632.83 801.285 2632.56 801.555 2632.23 801.555C2631.89 801.555 2631.62 801.285 2631.62 800.953ZM2631.62 797.542V795.837C2631.62 795.505 2631.89 795.235 2632.23 795.235C2632.56 795.235 2632.83 795.505 2632.83 795.837V797.542C2632.83 797.875 2632.56 798.144 2632.23 798.144C2631.89 798.144 2631.62 797.875 2631.62 797.542ZM2631.62 794.132V792.426C2631.62 792.094 2631.89 791.824 2632.23 791.824C2632.56 791.824 2632.83 792.094 2632.83 792.426V794.132C2632.83 794.464 2632.56 794.734 2632.23 794.734C2631.89 794.734 2631.62 794.464 2631.62 794.132ZM2631.62 790.721V789.868C2631.62 789.536 2631.89 789.266 2632.23 789.266C2632.56 789.266 2632.83 789.536 2632.83 789.868V790.721C2632.83 791.053 2632.56 791.323 2632.23 791.323C2631.89 791.323 2631.62 791.053 2631.62 790.721Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-live-Stroke-16" viewBox="1202.16 1085.79 12.84 12.84"><g> <path d="M1210.85 1089.81C1210.85 1089.14 1210.31 1088.6 1209.65 1088.6H1204.83C1204.17 1088.6 1203.63 1089.14 1203.63 1089.81V1094.62C1203.63 1095.29 1204.17 1095.82 1204.83 1095.82H1209.65C1210.31 1095.82 1210.85 1095.29 1210.85 1094.62V1089.81ZM1211.65 1094.62C1211.65 1095.73 1210.75 1096.63 1209.65 1096.63H1204.83C1203.72 1096.63 1202.83 1095.73 1202.83 1094.62V1089.81C1202.83 1088.7 1203.72 1087.8 1204.83 1087.8H1209.65C1210.75 1087.8 1211.65 1088.7 1211.65 1089.81V1094.62Z" fill="currentColor" /> <path d="M1214.33 1094.51C1214.33 1094.94 1213.98 1095.29 1213.55 1095.29C1213.34 1095.29 1213.14 1095.21 1213 1095.06L1211.28 1093.35C1211.01 1093.07 1210.85 1092.69 1210.85 1092.3V1092.12C1210.85 1091.73 1211.01 1091.36 1211.28 1091.08L1213 1089.36L1213.05 1089.31C1213.19 1089.2 1213.37 1089.14 1213.55 1089.14L1213.63 1089.14C1214.02 1089.18 1214.33 1089.51 1214.33 1089.92V1094.51ZM1211.65 1092.3C1211.65 1092.48 1211.72 1092.65 1211.85 1092.78L1213.53 1094.45V1089.97L1211.85 1091.65C1211.72 1091.77 1211.65 1091.94 1211.65 1092.12V1092.3Z" fill="currentColor" /> <path d="M1207.24 1091.01C1207.9 1091.01 1208.44 1091.55 1208.44 1092.21C1208.44 1092.88 1207.9 1093.42 1207.24 1093.42C1206.57 1093.42 1206.04 1092.88 1206.04 1092.21C1206.04 1091.55 1206.57 1091.01 1207.24 1091.01Z" fill="currentColor" /> </g></symbol>
 <symbol id="ic-live-Stroke-24" viewBox="1198.94 1050.48 19.26 19.26"><g> <path d="M1211.99 1056.5C1211.99 1055.5 1211.18 1054.7 1210.18 1054.7H1202.96C1201.96 1054.7 1201.15 1055.5 1201.15 1056.5V1063.72C1201.15 1064.72 1201.96 1065.53 1202.96 1065.53H1210.18C1211.18 1065.53 1211.99 1064.72 1211.99 1063.72V1056.5ZM1213.19 1063.72C1213.19 1065.39 1211.84 1066.73 1210.18 1066.73H1202.96C1201.3 1066.73 1199.95 1065.39 1199.95 1063.72V1056.5C1199.95 1054.84 1201.3 1053.49 1202.96 1053.49H1210.18C1211.84 1053.49 1213.19 1054.84 1213.19 1056.5V1063.72Z" fill="currentColor" /> <path d="M1217.2 1063.56C1217.2 1064.2 1216.68 1064.73 1216.03 1064.73C1215.72 1064.73 1215.43 1064.6 1215.21 1064.38L1212.63 1061.81C1212.22 1061.4 1211.99 1060.84 1211.99 1060.25V1059.98C1211.99 1059.39 1212.22 1058.83 1212.63 1058.41L1215.21 1055.84L1215.29 1055.76C1215.5 1055.59 1215.76 1055.5 1216.03 1055.5L1216.15 1055.5C1216.74 1055.56 1217.2 1056.06 1217.2 1056.67V1063.56ZM1213.19 1060.25C1213.19 1060.52 1213.3 1060.77 1213.48 1060.96L1216 1063.48V1056.75L1213.48 1059.27C1213.3 1059.45 1213.19 1059.71 1213.19 1059.98V1060.25Z" fill="currentColor" /> <path d="M1206.57 1058.31C1207.57 1058.31 1208.38 1059.12 1208.38 1060.11C1208.38 1061.11 1207.57 1061.92 1206.57 1061.92C1205.57 1061.92 1204.76 1061.11 1204.76 1060.11C1204.76 1059.12 1205.57 1058.31 1206.57 1058.31Z" fill="currentColor" /> </g></symbol>
 <symbol id="ic-play-Solid-24" viewBox="292.92 2329.07 19.26 19.26"><g> <path d="M302.545 2330.88C306.867 2330.88 310.37 2334.39 310.37 2338.71C310.37 2343.03 306.867 2346.53 302.545 2346.53C298.224 2346.53 294.721 2343.03 294.721 2338.71C294.721 2334.39 298.224 2330.88 302.545 2330.88ZM301.901 2336.76C301.368 2336.49 300.74 2336.88 300.74 2337.48V2339.94C300.74 2340.53 301.368 2340.92 301.901 2340.66L304.36 2339.43C304.951 2339.13 304.951 2338.29 304.36 2337.99L301.901 2336.76Z" fill="currentColor" /> </g></symbol>
 <symbol id="ic-right-arrow-Stroke-20" viewBox="253.56 848.05 16.05 16.05"><path d="M259.226 851.741C259.403 851.529 259.72 851.5 259.933 851.677L259.936 851.68C259.938 851.682 259.941 851.684 259.944 851.687C259.952 851.694 259.964 851.704 259.979 851.716C260.009 851.741 260.052 851.778 260.107 851.824C260.218 851.918 260.376 852.052 260.566 852.215C260.944 852.54 261.449 852.983 261.956 853.447C262.461 853.91 262.975 854.402 263.365 854.825C263.559 855.036 263.733 855.239 263.861 855.421C263.925 855.511 263.985 855.607 264.031 855.703C264.073 855.789 264.125 855.922 264.125 856.075C264.125 856.228 264.073 856.361 264.031 856.447C263.985 856.543 263.925 856.639 263.861 856.73C263.733 856.911 263.559 857.115 263.365 857.325C262.975 857.748 262.461 858.24 261.956 858.703C261.449 859.167 260.944 859.61 260.565 859.936C260.376 860.099 260.218 860.233 260.107 860.326C260.052 860.373 260.009 860.409 259.979 860.434C259.964 860.447 259.952 860.457 259.944 860.463C259.941 860.466 259.938 860.469 259.936 860.47L259.933 860.473C259.72 860.651 259.403 860.622 259.226 860.409C259.048 860.196 259.077 859.879 259.29 859.702H259.291C259.291 859.702 259.292 859.701 259.293 859.7C259.295 859.698 259.298 859.696 259.301 859.694C259.308 859.687 259.319 859.677 259.334 859.665C259.363 859.641 259.406 859.605 259.46 859.56C259.569 859.468 259.725 859.335 259.911 859.175C260.285 858.853 260.783 858.418 261.279 857.963C261.777 857.507 262.267 857.037 262.629 856.645C262.81 856.448 262.95 856.281 263.042 856.151C263.062 856.123 263.075 856.096 263.088 856.075C263.075 856.054 263.062 856.028 263.042 855.999C262.95 855.87 262.81 855.703 262.629 855.505C262.267 855.113 261.777 854.644 261.279 854.187C260.783 853.733 260.285 853.297 259.911 852.976C259.725 852.815 259.569 852.683 259.46 852.591C259.406 852.545 259.363 852.509 259.334 852.485C259.319 852.473 259.308 852.463 259.301 852.457C259.298 852.454 259.295 852.452 259.293 852.451L259.291 852.448C259.078 852.271 259.048 851.954 259.226 851.741Z" fill="currentColor" /></symbol>
@@ -515,6 +638,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <li><a href="#s1b"><b>B</b>Big number</a></li>
         <li><a href="#s1c"><b>C</b>This over, centred</a></li>
         <li><a href="#s1d"><b>D</b>Scoring keypad</a></li>
+        <li><a href="#s1e"><b>E</b>Red banner, centred</a></li>
       </ul>
     </div>
     <div class="rv__opts">
@@ -617,6 +741,29 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
                 <span class="chb-key">3</span><span class="chb-key chb-key--bd">4</span><span class="chb-key chb-key--bd">6</span>
                 <span class="chb-key chb-key--x">Wd</span><span class="chb-key chb-key--x">NB</span><span class="chb-key chb-key--w">W</span>
               </div>
+            </div>
+          </aside>
+          <p>The calculator above does the maths for one match. Over a season, the app keeps every score in one place, so your net run rate is always up to&nbsp;date.</p>
+        </div>
+      </article>
+
+      <article class="rv__opt" id="s1e">
+        <div class="rv__opthead"><span class="rv__tag">Option E</span><h3 class="rv__optname">Red banner, centred</h3><a class="rv__dl" href="downloads/scoring-option-e.zip" download>Download<i class="ic" data-ic="download" data-s="16"></i></a>
+          <p class="rv__optidea">Built from the red card you shared: Scarlet fading into black with the red parabola, three feature chips and the DS teal button. Phones: the line under the title and the proof line drop, the chips&nbsp;wrap.</p></div>
+        <div class="rv__article">
+          <p>Net run rate decides more league tables than most teams expect. Two sides on the same points are split by how fast they scored and how fast they&nbsp;conceded.</p>
+          <aside class="chb chb-1e chb-darkbox" aria-labelledby="t1e">
+            <img class="chb-1e__arc" src="ds/parabola-red-dark.svg" alt="" width="1920" height="1080">
+            <h4 class="chb-h" id="t1e">Score all your matches for&nbsp;free</h4>
+            <p class="chb-p">From friendly matches to big tournaments, <b>CricHeroes</b> helps you score, stream and analyse your&nbsp;game.</p>
+            <ul class="chb-1e__chips">
+              <li><i class="ic" data-ic="clock" data-s="16"></i>Live scoring</li>
+              <li><i class="ic" data-ic="live" data-s="16"></i>Live streaming</li>
+              <li><i class="ic" data-ic="insights" data-s="16"></i>Analytics</li>
+            </ul>
+            <div class="chb-foot">
+              <a class="chb-btn" href="https://crhero.link/blog/RVjr" target="_blank" rel="noopener">Start scoring now<i class="ic" data-ic="right-arrow" data-s="20"></i></a>
+              <p class="chb-proof">Used by 49M+ cricketers around the&nbsp;world</p>
             </div>
           </aside>
           <p>The calculator above does the maths for one match. Over a season, the app keeps every score in one place, so your net run rate is always up to&nbsp;date.</p>
@@ -749,7 +896,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
                 <span class="chb-cert__t">Certificate of expertise</span>
                 <span class="chb-cert__s">CricHeroes cricket quiz</span>
                 <span class="chb-cert__name">Your name</span>
-                <span class="chb-cert__foot"><span>Score 9/10</span><span>15 Dec 2026</span></span>
+                <span class="chb-cert__foot"><span>Score 9/10</span><span class="chb-cert__date">15 Dec 2026</span></span>
               </div>
             </div>
             <button type="button" class="chb-x" aria-label="Close the quiz card"><i class="ic" data-ic="close-without-circle" data-s="20"></i></button>
@@ -926,7 +1073,8 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       card.querySelector('.chb-btn:not(.chb-btn--grey)').focus();
     });
   });
-  /* 2C: the stub shows today's date */
+  /* 2C and 2D: the stub and the certificate show today's date */
+  document.querySelectorAll('.chb-cert__date').forEach(function (e) { e.textContent = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).replace('Sept', 'Sep'); });
   (function () { var d = new Date(); document.querySelectorAll('.chb-qc__day').forEach(function (e) { e.textContent = d.getDate(); });
     document.querySelectorAll('.chb-qc__mon').forEach(function (e) { e.textContent = d.toLocaleString('en-GB', { month: 'short' }).replace('.', ''); }); })();
 </script>
